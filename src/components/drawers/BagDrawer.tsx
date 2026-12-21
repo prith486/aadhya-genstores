@@ -156,7 +156,7 @@ export function BagDrawer() {
                           : ''}
                       </p>
 
-                      <div className="mt-2.5 flex items-center justify-between gap-2">
+                      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                         <div className="inline-flex items-center border border-[#D2D1CC]">
                           <button
                             type="button"

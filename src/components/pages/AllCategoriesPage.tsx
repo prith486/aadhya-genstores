@@ -61,6 +61,7 @@ export function AllCategoriesPage() {
               >
                 <div className="w-full aspect-[1.12/1] overflow-hidden bg-[#F3F1EC] rounded-none">
                   <ProductImage
+                    loading="lazy"
                     src={dept.image}
                     alt={dept.title}
                     className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04] ${

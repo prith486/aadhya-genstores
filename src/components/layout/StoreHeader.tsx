@@ -355,7 +355,7 @@ export function StoreHeader() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search for anything..."
             aria-label="Search store catalogue"
-            className="w-full h-[40px] pl-9 pr-3 bg-white border border-[#D2D1CC] rounded-[2px] text-[14px] text-[#111110] placeholder:text-[#6B6A65] focus:outline-none focus:border-[#111110]"
+            className="w-full h-[40px] pl-9 pr-3 bg-white border border-[#D2D1CC] rounded-[2px] text-[16px] text-[#111110] placeholder:text-[#6B6A65] focus:outline-none focus:border-[#111110]"
           />
         </form>
       </div>
@@ -464,7 +464,7 @@ export function StoreHeader() {
 
       {/* Mobile Nav Panel */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#ECEBE6] border-b border-b-[#E5E4DF] bg-white px-4 py-3">
+        <div className="md:hidden max-h-[calc(100dvh-130px)] overflow-y-auto border-t border-[#ECEBE6] border-b border-b-[#E5E4DF] bg-white px-4 py-3">
           <div className="flex flex-col divide-y divide-[#F0EFEA]">
             <button
               type="button"

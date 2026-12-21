@@ -77,7 +77,7 @@ export function EverydayFavourites() {
                     className={`tabular-nums ${
                       priced
                         ? 'text-[16px] sm:text-[17px] font-bold text-[#111110]'
-                        : 'text-[13px] sm:text-[13.5px] font-semibold text-[#555450]'
+                        : 'text-[12px] min-[360px]:text-[13px] sm:text-[13.5px] font-semibold text-[#555450]'
                     }`}
                   >
                     {formatProductPrice(product)}
@@ -92,7 +92,7 @@ export function EverydayFavourites() {
                         : `Add ${product.name} to quote bag`
                     }
                     title={priced ? 'Add to bag' : 'Add for price quote'}
-                    className="p-1.5 -mr-1.5 text-[#1A1917] hover:text-[#C22719] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C22719]"
+                    className="shrink-0 p-1.5 sm:-mr-1.5 text-[#1A1917] hover:text-[#C22719] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C22719]"
                   >
                     <ShoppingCart className="w-[18px] h-[18px]" strokeWidth={1.65} />
                   </button>

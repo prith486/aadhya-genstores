@@ -5,12 +5,19 @@ interface ProductImageProps {
   src?: string | null;
   alt: string;
   className?: string;
+  loading?: 'lazy' | 'eager';
 }
 
-export function ProductImage({ src, alt, className = '' }: ProductImageProps) {
-  const [failed, setFailed] = useState(false);
+export function ProductImage(props: ProductImageProps) {
+  // A different product should always start with a fresh request.
+  return <ImageWithRetry key={props.src} {...props} />;
+}
 
-  if (!src || failed) {
+function ImageWithRetry({ src, alt, className = '', loading }: ProductImageProps) {
+  const [failures, setFailures] = useState(0);
+
+  if (!src || failures >= 2) {
+    if (!alt) return null;
     return (
       <div
         className={`flex flex-col items-center justify-center bg-[#F3F1EC] text-[#7A7872] px-3 text-center ${className}`}
@@ -27,10 +34,11 @@ export function ProductImage({ src, alt, className = '' }: ProductImageProps) {
 
   return (
     <img
-      src={src}
+      src={failures === 0 ? src : `${src}${src.includes('?') ? '&' : '?'}retry=1`}
+      loading={loading}
       alt={alt}
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={() => setFailures(count => count + 1)}
       className={className}
     />
   );
