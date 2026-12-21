@@ -1,0 +1,2730 @@
+[
+  {
+    "path": "/_next/static/media/247f518b374dfebf-s.woff2",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/_next/static/media/247f518b374dfebf-s.woff2",
+    "http_status": 200,
+    "bytes": 11244,
+    "content_type": "font/woff2",
+    "sha256": "5f0b6a188c6e7e0be0dae66440ebf35e9d2bb44975c087ca94031d43a97dbdbc"
+  },
+  {
+    "path": "/_next/static/media/586e57b3d60ee73a-s.p.woff2",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/_next/static/media/586e57b3d60ee73a-s.p.woff2",
+    "http_status": 200,
+    "bytes": 48260,
+    "content_type": "font/woff2",
+    "sha256": "b7d69bafd0704aab5f420a560e89d7d1d9794670d298c0f9c643313cc15fbe38"
+  },
+  {
+    "path": "/_next/static/media/5d8150c9c1980af3-s.woff2",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/_next/static/media/5d8150c9c1980af3-s.woff2",
+    "http_status": 200,
+    "bytes": 84800,
+    "content_type": "font/woff2",
+    "sha256": "67278d9f80ca49fbd23c1be15a0e541eb8fd4480ef4b48a4594ee48cf181039b"
+  },
+  {
+    "path": "/_next/static/media/636a5ac981f94f8b-s.p.woff2",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/_next/static/media/636a5ac981f94f8b-s.p.woff2",
+    "http_status": 200,
+    "bytes": 27272,
+    "content_type": "font/woff2",
+    "sha256": "cd8db90cd950e26bc8761f65d323588bd5cd112d326d6d322bc7c8ea86771215"
+  },
+  {
+    "path": "/_next/static/media/67d05234e2c78330-s.woff2",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/_next/static/media/67d05234e2c78330-s.woff2",
+    "http_status": 200,
+    "bytes": 10284,
+    "content_type": "font/woff2",
+    "sha256": "aa031584c23259a29684cd3a10827d44864fbcf3e1d60752e967ae296752a0dc"
+  },
+  {
+    "path": "/_next/static/media/6fe53d21e6e7ebd8-s.woff2",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/_next/static/media/6fe53d21e6e7ebd8-s.woff2",
+    "http_status": 200,
+    "bytes": 1716,
+    "content_type": "font/woff2",
+    "sha256": "a16f29d7d2a21a4f9b3249a82eb2725ed5bdb91500dfb5c4758977de27477f20"
+  },
+  {
+    "path": "/_next/static/media/8ebc6e9dde468c4a-s.woff2",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/_next/static/media/8ebc6e9dde468c4a-s.woff2",
+    "http_status": 200,
+    "bytes": 8292,
+    "content_type": "font/woff2",
+    "sha256": "5c913fc1b1f86f4b475e5df45a796aa480d1f7f0891ed6f1a5991d6d1be887c3"
+  },
+  {
+    "path": "/_next/static/media/9e7b0a821b9dfcb4-s.woff2",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/_next/static/media/9e7b0a821b9dfcb4-s.woff2",
+    "http_status": 200,
+    "bytes": 21688,
+    "content_type": "font/woff2",
+    "sha256": "0303e02b53b0298fb26a0193941a2e8754f0f9a9fce50d90b178d8da3424873f"
+  },
+  {
+    "path": "/_next/static/media/ab9845246b4c52db-s.woff2",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/_next/static/media/ab9845246b4c52db-s.woff2",
+    "http_status": 200,
+    "bytes": 25856,
+    "content_type": "font/woff2",
+    "sha256": "5c1368cd7e58bef125af1148b03939442a276e2d030c1482bd4515bd85f09e00"
+  },
+  {
+    "path": "/_next/static/media/cf0b9ca3797ca3ed-s.woff2",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/_next/static/media/cf0b9ca3797ca3ed-s.woff2",
+    "http_status": 200,
+    "bytes": 18540,
+    "content_type": "font/woff2",
+    "sha256": "b79dfca183e19e3577c90b4add05baa6a75716d5e58bf61af6630a7412f57602"
+  },
+  {
+    "path": "/_next/static/media/df744196b66eb53f-s.woff2",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/_next/static/media/df744196b66eb53f-s.woff2",
+    "http_status": 200,
+    "bytes": 18972,
+    "content_type": "font/woff2",
+    "sha256": "1932849ebef7791733ea0d5c776682404405972ca981bb307652585224b8d3c0"
+  },
+  {
+    "path": "/images/adhya-logo.png",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/images/adhya-logo.png",
+    "http_status": 200,
+    "bytes": 136653,
+    "content_type": "",
+    "sha256": "fc73b0cff22d95d36379dfc68c7af09ef83c94e1519e77920248048f7b015398"
+  },
+  {
+    "path": "/images/studio/beauty.svg",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/images/studio/beauty.svg",
+    "http_status": 200,
+    "bytes": 796,
+    "content_type": "image/svg+xml",
+    "sha256": "1f6174bf6a979b87590fd0f976952ba6e47026310cd6434f643f3dc4f5d52528"
+  },
+  {
+    "path": "/images/studio/custom.svg",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/images/studio/custom.svg",
+    "http_status": 200,
+    "bytes": 810,
+    "content_type": "image/svg+xml",
+    "sha256": "44818830e9f4cf82d3febf75ae35c822dd85de46ca924967226e1a1fb41f048e"
+  },
+  {
+    "path": "/images/studio/mobile.svg",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/images/studio/mobile.svg",
+    "http_status": 200,
+    "bytes": 857,
+    "content_type": "image/svg+xml",
+    "sha256": "729ba2a78ad27c48eed3f67e78373229eea28bdb0074fee18a488c6bd32041d3"
+  },
+  {
+    "path": "/images/studio/paper.svg",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/images/studio/paper.svg",
+    "http_status": 200,
+    "bytes": 827,
+    "content_type": "image/svg+xml",
+    "sha256": "be0164f562958520b5d85c2b1c6a72f784fe02aea3f335117671aaf4a1abacec"
+  },
+  {
+    "path": "/images/studio/printing.svg",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/images/studio/printing.svg",
+    "http_status": 200,
+    "bytes": 807,
+    "content_type": "image/svg+xml",
+    "sha256": "725d2ec02d9b440e63da1733c83fda944c1fe17cb987e15355f9f6be7bcd8be8"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_001.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_001.webp",
+    "http_status": 200,
+    "bytes": 31088,
+    "content_type": "image/webp",
+    "sha256": "e225e3f44515284a039fe769178f2da5cf038b2c867dfc0c88a6a1286a7f1186"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_002.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_002.webp",
+    "http_status": 200,
+    "bytes": 36432,
+    "content_type": "image/webp",
+    "sha256": "a7c18e0864265eb74b069d61a099d70c11894061f47648488d673f92026d82c9"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_003.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_003.webp",
+    "http_status": 200,
+    "bytes": 27446,
+    "content_type": "image/webp",
+    "sha256": "3d5cd0c601281692c49b480a1075f8f14caf03725525cd3600e65d537c2696d1"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_004.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_004.webp",
+    "http_status": 200,
+    "bytes": 31272,
+    "content_type": "image/webp",
+    "sha256": "b2f978efd409b20bf4587f24e569be9cbaab4ae81f2baaf37fe514d4dfc663db"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_005.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_005.webp",
+    "http_status": 200,
+    "bytes": 29718,
+    "content_type": "image/webp",
+    "sha256": "3318ba4111ab67a0c76ab1d7dc66093cd79bf93e71589cf8cbf516d3c70134e0"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_006.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_006.webp",
+    "http_status": 200,
+    "bytes": 72656,
+    "content_type": "image/webp",
+    "sha256": "1846996025d377e2ea5c9308ce5e9d2faba475851b18677ad878f6eeb55fe289"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_007.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_007.webp",
+    "http_status": 200,
+    "bytes": 28276,
+    "content_type": "image/webp",
+    "sha256": "8d566a5dc28ef80e5548c90b3d30d96424f88a4df0112b0681e28e8bcfa47f09"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_008.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_008.webp",
+    "http_status": 200,
+    "bytes": 39324,
+    "content_type": "image/webp",
+    "sha256": "ad9aa3789d3e94acf17bd7fcc7bee48c99cb987c087490c276d1bbce3e7a54ee"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_009.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_009.webp",
+    "http_status": 200,
+    "bytes": 25074,
+    "content_type": "image/webp",
+    "sha256": "8059123887387b26532fd9c3958f6951794ac47b36bc2794e597a74166d24c5f"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_010.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_010.webp",
+    "http_status": 200,
+    "bytes": 29764,
+    "content_type": "image/webp",
+    "sha256": "454439c907e10371584a08e2f7817ab82db84b6df6f2aa6944674d264fe15a1e"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_011.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_011.webp",
+    "http_status": 200,
+    "bytes": 64424,
+    "content_type": "image/webp",
+    "sha256": "1ff982665ade2a062d968d5bba24fd64e2151ccb53c03a61c8a2f8d3b7077f14"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_012.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_012.webp",
+    "http_status": 200,
+    "bytes": 34138,
+    "content_type": "image/webp",
+    "sha256": "bf7eb7644409364b4d204fec986cd1d40727164e6c28d4e1e86ccbc2e5990adf"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_013.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_013.webp",
+    "http_status": 200,
+    "bytes": 30872,
+    "content_type": "image/webp",
+    "sha256": "41fc58b293e6d69a472142dd05e89da86803d1cb3102f63c020e212388412ff2"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_014.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_014.webp",
+    "http_status": 200,
+    "bytes": 28450,
+    "content_type": "image/webp",
+    "sha256": "f705f92845752d9393b48b7d098176677739d9f4abaf6f42c2a793dc5d261b02"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_015.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_015.webp",
+    "http_status": 200,
+    "bytes": 80422,
+    "content_type": "image/webp",
+    "sha256": "a88cffb02602dd50a8818eb2c96e4ab0cf41a6f179d25d282afffdf417757ffa"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_016.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_016.webp",
+    "http_status": 200,
+    "bytes": 25014,
+    "content_type": "image/webp",
+    "sha256": "6a329513f1b8a73571fa8fff7be59462b9fc31649ce367a2f036c75c51de2498"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_017.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_017.webp",
+    "http_status": 200,
+    "bytes": 24438,
+    "content_type": "image/webp",
+    "sha256": "ddfb44b5553f5962672e183317ea3046f03041c3a4f64b4c12e05402b91d2285"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_018.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_018.webp",
+    "http_status": 200,
+    "bytes": 38646,
+    "content_type": "image/webp",
+    "sha256": "3b4136f3a09777a0da613e23d42e3bb21d7f590b90bd73cfffc2b9582b25bc49"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_019.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_019.webp",
+    "http_status": 200,
+    "bytes": 111908,
+    "content_type": "image/webp",
+    "sha256": "e4a5d1899dd87bbbe8d2b43d7f38303c760182d7122f103cd35eee6cc850acb9"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_020.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_020.webp",
+    "http_status": 200,
+    "bytes": 86816,
+    "content_type": "image/webp",
+    "sha256": "224d3a05944468c33b869df453d9cdba245cee0f5129b5161997af435a8d2bba"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_021.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_021.webp",
+    "http_status": 200,
+    "bytes": 92188,
+    "content_type": "image/webp",
+    "sha256": "d031fe6b4789a386a25c1489fad638e8e1e64b1eab93ea86d2e49b45a0e769b8"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_022.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_022.webp",
+    "http_status": 200,
+    "bytes": 72678,
+    "content_type": "image/webp",
+    "sha256": "329a99a2305dbfbfe7d28bebf6396a215d9373c24965738f61534dd18c324969"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_023.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_023.webp",
+    "http_status": 200,
+    "bytes": 36082,
+    "content_type": "image/webp",
+    "sha256": "f206554e0ee7d47f77223b0d08f964f5b6fae5a95f2d8f52b5f591e9df9b91f8"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_024.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_024.webp",
+    "http_status": 200,
+    "bytes": 34710,
+    "content_type": "image/webp",
+    "sha256": "27361af324a699afaa58baecdc16eb67dfa4146fea63643d3c69a8614fe913c0"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_025.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_025.webp",
+    "http_status": 200,
+    "bytes": 33792,
+    "content_type": "image/webp",
+    "sha256": "ab9d363a21559a5d8e16535d7ff75bc521e00a5189bafd32667c581aff2d93a3"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_026.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_026.webp",
+    "http_status": 200,
+    "bytes": 108080,
+    "content_type": "image/webp",
+    "sha256": "d78ec4e69ff8aedbd7b686d4dd9455ea32540becdc35afa98be944c999552ec5"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_027.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_027.webp",
+    "http_status": 200,
+    "bytes": 100652,
+    "content_type": "image/webp",
+    "sha256": "4b702ecce5b0b996936c5f0686e857b3909ee0308dd260abe3cfb7a5c8669161"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_028.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_028.webp",
+    "http_status": 200,
+    "bytes": 106400,
+    "content_type": "image/webp",
+    "sha256": "91bb3c025dce1bdccc57c4e608eee98ffc397fe5a46ddc3257dc5a7fc3add786"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_029.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_029.webp",
+    "http_status": 200,
+    "bytes": 65494,
+    "content_type": "image/webp",
+    "sha256": "b251dfa541dfe9f2d03bc973496bf80038773002c40d26a10698c9af0ffd49e5"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_030.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_030.webp",
+    "http_status": 200,
+    "bytes": 68612,
+    "content_type": "image/webp",
+    "sha256": "c75b30de3b57310b33ae51a184f3e2ab47fc671684b42a92cab69625730ace94"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_031.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_031.webp",
+    "http_status": 200,
+    "bytes": 74216,
+    "content_type": "image/webp",
+    "sha256": "2636feeea72aa6dd0cecce7ae6bad9c5ae3b395a755b0462878bbdb4f11ee23e"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_032.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_032.webp",
+    "http_status": 200,
+    "bytes": 148462,
+    "content_type": "image/webp",
+    "sha256": "adaeef843d36188ab76dac43a1b305ece00507eee097566561c50bfad6c5a91a"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_033.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_033.webp",
+    "http_status": 200,
+    "bytes": 154500,
+    "content_type": "image/webp",
+    "sha256": "442d940161bb3978bec944f30bda39a1aeb54790d33d640190c83ba01b6163eb"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_034.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_034.webp",
+    "http_status": 200,
+    "bytes": 136572,
+    "content_type": "image/webp",
+    "sha256": "7e26202b4fe7d4da8857842f2c0fb96b4fb13ba2b5dff1dd32fd03dfba4f837e"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_035.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_035.webp",
+    "http_status": 200,
+    "bytes": 143196,
+    "content_type": "image/webp",
+    "sha256": "420dec92ea5b5e28a9f3fade6078b963e9ec1e9d7613c65f35acd44b5605269d"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_036.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_036.webp",
+    "http_status": 200,
+    "bytes": 158962,
+    "content_type": "image/webp",
+    "sha256": "8018441d0de65f1baf2b8fcac95e76a7a78f5516cc5bffa028f763fe6a62eb5d"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_037.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_037.webp",
+    "http_status": 200,
+    "bytes": 142068,
+    "content_type": "image/webp",
+    "sha256": "e5ea5c21f79b6454de0fb2750f65629b649bf674d4fc00388ecf7239e75120ca"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_038.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_038.webp",
+    "http_status": 200,
+    "bytes": 148720,
+    "content_type": "image/webp",
+    "sha256": "d3fc27225cae31e06248dbb7b1ec4d4bc4401f796a3f9f1d8bdd24e6ba994361"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_039.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_039.webp",
+    "http_status": 200,
+    "bytes": 168048,
+    "content_type": "image/webp",
+    "sha256": "86cd0ce9e7387a1d55b188a0c2a8e0dfc7c667bf460b81dd7ff260cfd25ebd96"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_040.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_040.webp",
+    "http_status": 200,
+    "bytes": 152564,
+    "content_type": "image/webp",
+    "sha256": "65fcf39bdaa492485f3317313b0acf3f4c893cae7ae4c5bc3480455a35fe70b3"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_041.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_041.webp",
+    "http_status": 200,
+    "bytes": 174720,
+    "content_type": "image/webp",
+    "sha256": "cd19829f0009c9834d5896d9d1f2b3234e3710e62c904b96f674edafac191618"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_042.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_042.webp",
+    "http_status": 200,
+    "bytes": 127582,
+    "content_type": "image/webp",
+    "sha256": "425f4b2d4d98988bb2a53af113e291c185b28cbe94ec9be4f63c1c48efb8e00c"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_043.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_043.webp",
+    "http_status": 200,
+    "bytes": 125100,
+    "content_type": "image/webp",
+    "sha256": "ee72f290515db095e1f26f8c1ca7b09abc36fae58b3ff52ed7b952e8d021c1b4"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_044.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_044.webp",
+    "http_status": 200,
+    "bytes": 103632,
+    "content_type": "image/webp",
+    "sha256": "918046f63d5387b255f531b119befe9b6e95c74c8a8d36368b0961b777dbd63d"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_045.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_045.webp",
+    "http_status": 200,
+    "bytes": 145234,
+    "content_type": "image/webp",
+    "sha256": "239675f5cbc428f727fa4b52bbb1c50c06788b95a731951630fac8add50c1856"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_046.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_046.webp",
+    "http_status": 200,
+    "bytes": 146804,
+    "content_type": "image/webp",
+    "sha256": "502625aaa24afd3a72b45ae5f3cb133547d1b81b4080c8f25aa0eaca5454640d"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_047.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_047.webp",
+    "http_status": 200,
+    "bytes": 154876,
+    "content_type": "image/webp",
+    "sha256": "539322a50ab09aad01dbb9ce3cc6f23aa8623bb203ee9b0279ed846fd5f7b349"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_048.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_048.webp",
+    "http_status": 200,
+    "bytes": 153702,
+    "content_type": "image/webp",
+    "sha256": "6945ce9fdbb4b5806ba880ccc997a0d933296c63effe9f3ce28c8d989b81efae"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_049.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_049.webp",
+    "http_status": 200,
+    "bytes": 88486,
+    "content_type": "image/webp",
+    "sha256": "f7f13adec93c0e3538d3126dd0e939966cf0fb07f9ed373f9a895cdab2e3fc24"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_050.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_050.webp",
+    "http_status": 200,
+    "bytes": 79348,
+    "content_type": "image/webp",
+    "sha256": "b0c766d28ed05c032d231a7594a9a45e21f5f4bd3c9b79705459d8e80f412330"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_051.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_051.webp",
+    "http_status": 200,
+    "bytes": 68404,
+    "content_type": "image/webp",
+    "sha256": "1b6e470eaa672e8f5ca531c3d16c73cf03e681ddb9f19c4607eaae08cc5e7a17"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_052.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_052.webp",
+    "http_status": 200,
+    "bytes": 98684,
+    "content_type": "image/webp",
+    "sha256": "98324192a04371a796b2f50d36b630ee87f9923b01a6f48158842c63d46f35a9"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_053.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_053.webp",
+    "http_status": 200,
+    "bytes": 133026,
+    "content_type": "image/webp",
+    "sha256": "f954bc59a4819506652096e328cce0d962b88f68296a7c9e7fefebf7f8fb7511"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_054.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_054.webp",
+    "http_status": 200,
+    "bytes": 85320,
+    "content_type": "image/webp",
+    "sha256": "a7a65ddd5cc5904a9786ee2b17cb8916951f6579c0b798eec5b5c91a8982d810"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_055.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_055.webp",
+    "http_status": 200,
+    "bytes": 129794,
+    "content_type": "image/webp",
+    "sha256": "507155bbbdcd71f74e798d7219b1bfa8120c3b8ca8a6a2441c2b6e4e287d4ca8"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_056.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_056.webp",
+    "http_status": 200,
+    "bytes": 82080,
+    "content_type": "image/webp",
+    "sha256": "be799c53b776afdfd2fca7cefddadcb5279bf023addf4fe9ac3b91c35642c0e3"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_057.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_057.webp",
+    "http_status": 200,
+    "bytes": 158782,
+    "content_type": "image/webp",
+    "sha256": "37bdefc9301d4a98338e46f833ac50b88dea06a93a42ddf9fce82c6aa460280e"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_058.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_058.webp",
+    "http_status": 200,
+    "bytes": 107242,
+    "content_type": "image/webp",
+    "sha256": "58d60f896d7a8c93248fb4caf7abb412d3c1c031ddefbf5f4dfbea34b701a117"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_059.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_059.webp",
+    "http_status": 200,
+    "bytes": 77096,
+    "content_type": "image/webp",
+    "sha256": "e5c83f9fefacb79555f259d42ac5b62992b666408905b3bddb4e8726ea02eeac"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_060.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_060.webp",
+    "http_status": 200,
+    "bytes": 119618,
+    "content_type": "image/webp",
+    "sha256": "f68696fc5e0d7afd30b608354a35aa9b4bf80874dcb6f5b8e9b4f85005dd99a8"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_061.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_061.webp",
+    "http_status": 200,
+    "bytes": 134316,
+    "content_type": "image/webp",
+    "sha256": "e52fc52a9e0da21b139c55c41d96ccef2f3a0b7f6e9430430fbfc9ae08505f14"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_062.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_062.webp",
+    "http_status": 200,
+    "bytes": 132352,
+    "content_type": "image/webp",
+    "sha256": "82b6623e0f8212badaf658318f493961a005a9384fbb5b07d8d9726832c2a1d8"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_063.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_063.webp",
+    "http_status": 200,
+    "bytes": 90394,
+    "content_type": "image/webp",
+    "sha256": "b4f6e3be33e7ddd78aa0b21c9c810c9762bc9270b2c37d3a73f041602072caa4"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_064.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_064.webp",
+    "http_status": 200,
+    "bytes": 84446,
+    "content_type": "image/webp",
+    "sha256": "f2dfc969804021cd8849a860850324667056011fef584196c64769c286295310"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_065.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_065.webp",
+    "http_status": 200,
+    "bytes": 72100,
+    "content_type": "image/webp",
+    "sha256": "c7f8872486ea90ed3f09c193f15d10cbf925e45964b91ee55b6ba31e166283a7"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_066.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_066.webp",
+    "http_status": 200,
+    "bytes": 151154,
+    "content_type": "image/webp",
+    "sha256": "5362ec4a074531751913aaec4afb2b385d3c7fa37f2866718172667accc4ce3b"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_067.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_067.webp",
+    "http_status": 200,
+    "bytes": 48302,
+    "content_type": "image/webp",
+    "sha256": "b0dbae046d58efa15bc98231ce4394dc50ffd43b13630179322741b6e5876774"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_068.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_068.webp",
+    "http_status": 200,
+    "bytes": 83312,
+    "content_type": "image/webp",
+    "sha256": "875515debd6a796bf97a40e7de7b04ebbc9ec7dabaa8368f80674ab2aa65dd00"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_069.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_069.webp",
+    "http_status": 200,
+    "bytes": 94658,
+    "content_type": "image/webp",
+    "sha256": "73391be03444b7d15fd9c0d60f0aafeb59f9978c9b77d04fa75c12ecf0269b45"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_070.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_070.webp",
+    "http_status": 200,
+    "bytes": 120084,
+    "content_type": "image/webp",
+    "sha256": "5a70ad1c6d0dad71eac940149d2c7d2aa50cf6868bb645b15dd51a0607eef833"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_071.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_071.webp",
+    "http_status": 200,
+    "bytes": 123614,
+    "content_type": "image/webp",
+    "sha256": "d644d0bc88d6f76eabc79f7e2d29d47fbbc29acae8b7ebd63e679018f9ef60e1"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_072.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_072.webp",
+    "http_status": 200,
+    "bytes": 140494,
+    "content_type": "image/webp",
+    "sha256": "6087066f6955f14514dd4b89e36b0e22ef43eaa016885fd71e9d2464b6285500"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_073.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_073.webp",
+    "http_status": 200,
+    "bytes": 131232,
+    "content_type": "image/webp",
+    "sha256": "c01f5bea4640c8e20a814607cbc64020f8dc54d93e9ad786a70ae9cf6f3952e7"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_074.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_074.webp",
+    "http_status": 200,
+    "bytes": 127210,
+    "content_type": "image/webp",
+    "sha256": "2291e2526d520de96a6b73c5eb41b8c77b074993c4952fa27f3520508b7b7798"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_075.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_075.webp",
+    "http_status": 200,
+    "bytes": 142340,
+    "content_type": "image/webp",
+    "sha256": "b5f6fab235abdd98470089c0751ad97cd89d56760c705ff134859c64f920bdbe"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_076.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_076.webp",
+    "http_status": 200,
+    "bytes": 75298,
+    "content_type": "image/webp",
+    "sha256": "e4361c7168ef85f2ed2e5f9ff6df796677fad09992999aa11cfc9cec9c2ed9d4"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_077.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_077.webp",
+    "http_status": 200,
+    "bytes": 44762,
+    "content_type": "image/webp",
+    "sha256": "4830b77c2616425f1305e16657b1dfc56f36f3a96f83c47e1705a0155dfb62d9"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_078.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_078.webp",
+    "http_status": 200,
+    "bytes": 107480,
+    "content_type": "image/webp",
+    "sha256": "6a2d4e87a249050dc4d1fe57661dcefe51f6fcdc1d1f6351a930e35392784bd0"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_079.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_079.webp",
+    "http_status": 200,
+    "bytes": 145768,
+    "content_type": "image/webp",
+    "sha256": "616077bd19b946f2044edbc5e6a1e9745fa07c059554e9180a4088415d0211c2"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_080.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_080.webp",
+    "http_status": 200,
+    "bytes": 185882,
+    "content_type": "image/webp",
+    "sha256": "80155dd832a9d329f0b8b1c7ad3a1e2da2b3ebcedf8682303b1d11a4b8eddf62"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_081.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_081.webp",
+    "http_status": 200,
+    "bytes": 152742,
+    "content_type": "image/webp",
+    "sha256": "63493c7cb9dda629a6d3a86fdd03560610d30b28aa8c88d2764a6b037027cae2"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_082.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_082.webp",
+    "http_status": 200,
+    "bytes": 95716,
+    "content_type": "image/webp",
+    "sha256": "67b3e4ec58898e25c0e4cc8892c6e3b72b3038008a65787e9be1eb7225bd1088"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_083.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_083.webp",
+    "http_status": 200,
+    "bytes": 99410,
+    "content_type": "image/webp",
+    "sha256": "d1a1466f6e4bd9c3968258387975a0fb30ac8ab153831518418066de58b1333a"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_084.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_084.webp",
+    "http_status": 200,
+    "bytes": 61954,
+    "content_type": "image/webp",
+    "sha256": "21fd8898a38a3f10f5fce034032a8439533774603b0282937256d91b9b87b58e"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_085.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_085.webp",
+    "http_status": 200,
+    "bytes": 90476,
+    "content_type": "image/webp",
+    "sha256": "9611704d4c17f3ccbe06e16a2c4181191d5f5444d3a7507000f1052f7c5b031f"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_086.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_086.webp",
+    "http_status": 200,
+    "bytes": 101958,
+    "content_type": "image/webp",
+    "sha256": "eb9d456725a71dc3f73ed87a9633a0d65a587b97b8b873b474e29b29d23583a5"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_087.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_087.webp",
+    "http_status": 200,
+    "bytes": 97134,
+    "content_type": "image/webp",
+    "sha256": "739dd59d810ceb635464834b850f9e491e1c099b522917e3c2839554e87ffb88"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_088.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_088.webp",
+    "http_status": 200,
+    "bytes": 117734,
+    "content_type": "image/webp",
+    "sha256": "76ac21de4ffe317e670f710b6c0322878932ed9ff1a89bdc81507a386623d839"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_089.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_089.webp",
+    "http_status": 200,
+    "bytes": 128616,
+    "content_type": "image/webp",
+    "sha256": "32260c79a6703a17d739c3d872bdd67cc80ec6c0786ea316c03b838084bd208b"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_090.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_090.webp",
+    "http_status": 200,
+    "bytes": 90518,
+    "content_type": "image/webp",
+    "sha256": "4af618c92f6b37701d2df29e10574c946273ece02f1a5ddb500420dbc7ab20a7"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_091.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_091.webp",
+    "http_status": 200,
+    "bytes": 112564,
+    "content_type": "image/webp",
+    "sha256": "1131253d6ab91ee3b6533e53702e61634a573229b2b1afa54389501ba5cdd1d5"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_092.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_092.webp",
+    "http_status": 200,
+    "bytes": 73536,
+    "content_type": "image/webp",
+    "sha256": "5241c7abb8b2d3da97a8fcb6d80516b396b52cfa1b0e1873da8eca3c8727d080"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_093.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_093.webp",
+    "http_status": 200,
+    "bytes": 112242,
+    "content_type": "image/webp",
+    "sha256": "e0cbff6ed7fd5fc4d322ca726811cc4fe45a0b13fbbc93eae5559e38b0fdf223"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_094.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_094.webp",
+    "http_status": 200,
+    "bytes": 72398,
+    "content_type": "image/webp",
+    "sha256": "a75282de1a31951fb8c9e912543795c07b0ca5b66dc9a86da06d89c8559cf752"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_095.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_095.webp",
+    "http_status": 200,
+    "bytes": 146088,
+    "content_type": "image/webp",
+    "sha256": "7a19a3f9a2cec0a9ace34d0a5e7c2e531db2ba9bc3608b987bde1bf407d30cb5"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_096.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_096.webp",
+    "http_status": 200,
+    "bytes": 101004,
+    "content_type": "image/webp",
+    "sha256": "dd85c929734784b48c99a7fc5deb0027f1efa19ac0d51178a7ad9c91dec36c18"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_097.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_097.webp",
+    "http_status": 200,
+    "bytes": 101872,
+    "content_type": "image/webp",
+    "sha256": "7f3905029d167a2ce7ae24d5a4a56f26e0a21da1abeca851b0231927c80b89cf"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_098.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_098.webp",
+    "http_status": 200,
+    "bytes": 145684,
+    "content_type": "image/webp",
+    "sha256": "28ec29114e2db33425a089318d5e999d4b030e1b22cab03a252055997abe157a"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_099.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_099.webp",
+    "http_status": 200,
+    "bytes": 122448,
+    "content_type": "image/webp",
+    "sha256": "24da71d663ffc0390fbb6571423d7a9e76c944c7b5c9e19e68b82c572c6cfe20"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_100.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_100.webp",
+    "http_status": 200,
+    "bytes": 106934,
+    "content_type": "image/webp",
+    "sha256": "4557b10fb0911012d68b1fb2e10993d9aac283ee941d3968aeebd1e6d3198b15"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_101.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_101.webp",
+    "http_status": 200,
+    "bytes": 179124,
+    "content_type": "image/webp",
+    "sha256": "624722ac2e007a61d8e810e5af79d09a5a6a208567bed303b64e6eb6a0a62b7b"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_102.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_102.webp",
+    "http_status": 200,
+    "bytes": 162746,
+    "content_type": "image/webp",
+    "sha256": "84a882de3f73999474d582b3399bbc1350561dff49c2fc8a33ef547dd6cfee70"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_103.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_103.webp",
+    "http_status": 200,
+    "bytes": 221644,
+    "content_type": "image/webp",
+    "sha256": "c14276b846c93759c9401da365ee1283925dfeddc0c67b4c0447f4024485f808"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_104.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_104.webp",
+    "http_status": 200,
+    "bytes": 108930,
+    "content_type": "",
+    "sha256": "221e3e84c46fec6702871189fc0b718f2039daa7c8ed1548d4ea0b5b8762a989"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_105.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_105.webp",
+    "http_status": 200,
+    "bytes": 58294,
+    "content_type": "image/webp",
+    "sha256": "54fee9a06a63aa9d7063e4c82d6f2584c5e4f3a7752912077dfb1dc61fa597a4"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_106.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_106.webp",
+    "http_status": 200,
+    "bytes": 50472,
+    "content_type": "image/webp",
+    "sha256": "936d9a254b0322690118274535356baa0859841ba6e8abf3a66e69c362e59ed4"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_107.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_107.webp",
+    "http_status": 200,
+    "bytes": 147792,
+    "content_type": "image/webp",
+    "sha256": "40181cee5c219829bb9cac1c47a82daa2efac30f4ef52886c767f6d270de3ee4"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_108.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_108.webp",
+    "http_status": 200,
+    "bytes": 90662,
+    "content_type": "image/webp",
+    "sha256": "bc2116537a6e495cf9d4f33440814a59dca5e462d5cf2651cee58c0099cc6d11"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_109.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_109.webp",
+    "http_status": 200,
+    "bytes": 63284,
+    "content_type": "image/webp",
+    "sha256": "b9299e691236ebb30d4da0e526053b24614d9b682a7bfbe2f8350bde29ebc3a1"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_110.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_110.webp",
+    "http_status": 200,
+    "bytes": 70314,
+    "content_type": "image/webp",
+    "sha256": "22ef735c1f1f1ecd0e08f82bbc370cb17eb5579b4b5fa3f9b6de4d67f9b222b3"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_111.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_111.webp",
+    "http_status": 200,
+    "bytes": 75114,
+    "content_type": "image/webp",
+    "sha256": "b749933e8c2063d3d04f57893bf6ece1f99e3bd705ce9effc4aed5098d736aa4"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_112.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_112.webp",
+    "http_status": 200,
+    "bytes": 96518,
+    "content_type": "image/webp",
+    "sha256": "5ea5fc3a5d774af65c43d4f8b3ddf256cbd62f66998205f485c523baac32ffd1"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_113.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_113.webp",
+    "http_status": 200,
+    "bytes": 64842,
+    "content_type": "image/webp",
+    "sha256": "ebf34cc80eda9debc9cb0c17cd28e100d9d160afda9d36f2c3261648774ae1b8"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_114.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_114.webp",
+    "http_status": 200,
+    "bytes": 98384,
+    "content_type": "image/webp",
+    "sha256": "0a5da8701a6892589a0170623fff6ec3cd9fc6d285403b555dd65815c4b632de"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_115.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_115.webp",
+    "http_status": 200,
+    "bytes": 63642,
+    "content_type": "image/webp",
+    "sha256": "76148b8b866d4ce479351983024d3a0772db6714d8454103085c49342e95c7b0"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_116.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_116.webp",
+    "http_status": 200,
+    "bytes": 61780,
+    "content_type": "image/webp",
+    "sha256": "dc1818297f77c9220c13dd79a3b9d4ca939b90353cae7be7278b2ef35bc571a1"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_117.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_117.webp",
+    "http_status": 200,
+    "bytes": 71922,
+    "content_type": "image/webp",
+    "sha256": "1962f3e6b572b6376fecedb54309c2703b3cf667bfdd244861fe4eaf24675683"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_118.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_118.webp",
+    "http_status": 200,
+    "bytes": 122226,
+    "content_type": "image/webp",
+    "sha256": "123537011c13f0130e3af50956d7cc9ac76ce1508c638ad8569aecfa560d22a6"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_119.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_119.webp",
+    "http_status": 200,
+    "bytes": 72814,
+    "content_type": "image/webp",
+    "sha256": "0b4f9e193d3887c745c51ec941425342cd785b9e86e8e73a8e781b4b814aad38"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_120.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_120.webp",
+    "http_status": 200,
+    "bytes": 136274,
+    "content_type": "image/webp",
+    "sha256": "e23349889aa9dd701986d86dccd1621d8da4485ab39be676fef35753e8de9909"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_121.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_121.webp",
+    "http_status": 200,
+    "bytes": 73554,
+    "content_type": "image/webp",
+    "sha256": "60fec3551617eb24a2312606d32e5965f2601ea0b413fd85794328bcf620e9db"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_122.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_122.webp",
+    "http_status": 200,
+    "bytes": 59422,
+    "content_type": "image/webp",
+    "sha256": "314cce74f1e32e839ce2a3ba3b5536ea2262a0207d05f782c09569948e7dc2d1"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_123.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_123.webp",
+    "http_status": 200,
+    "bytes": 115552,
+    "content_type": "image/webp",
+    "sha256": "38bb2a06c57bf71ca37aead2949fd06546897a450b005e662282ff22781e9c35"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_124.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_124.webp",
+    "http_status": 200,
+    "bytes": 142236,
+    "content_type": "image/webp",
+    "sha256": "14d3c4d5c6119083c758c2b8d5c6406943666a66590b8c972b4257acc800b191"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_125.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_125.webp",
+    "http_status": 200,
+    "bytes": 68898,
+    "content_type": "image/webp",
+    "sha256": "55bbadeb4e5c5cefe26546585c17ba966747155f3d36f3d8102b320b4c6f52f6"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_126.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_126.webp",
+    "http_status": 200,
+    "bytes": 125686,
+    "content_type": "image/webp",
+    "sha256": "43196277a6c0dfa24dfd67daa753392e9883b01234b7cb3bb021eb0ed2103ad3"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_127.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_127.webp",
+    "http_status": 200,
+    "bytes": 145482,
+    "content_type": "image/webp",
+    "sha256": "adc7359eddeaea03baf923233e43377f7b14e32e33dfa49dd52db5ef3edec3eb"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_128.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_128.webp",
+    "http_status": 200,
+    "bytes": 163814,
+    "content_type": "image/webp",
+    "sha256": "26136fd0d4f4d667af191a25da1dc27f2d0e096090c4ec5288c2b646c66a2a59"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_129.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_129.webp",
+    "http_status": 200,
+    "bytes": 173358,
+    "content_type": "image/webp",
+    "sha256": "e7cdcee3861fc92f3ffbf785cd12fdc3a2e4584882083e9539e0a81e786cd19f"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_130.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_130.webp",
+    "http_status": 200,
+    "bytes": 150998,
+    "content_type": "image/webp",
+    "sha256": "3d1117dfe50d487bf85cb63a21e966b1df650c2f228c49c5a1a3d3558e056e74"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_131.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_131.webp",
+    "http_status": 200,
+    "bytes": 165608,
+    "content_type": "image/webp",
+    "sha256": "6a72181160526bd0f2eedbd6e969f5a379dbe3188d2e0ec7f0591b465381e4c6"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_132.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_132.webp",
+    "http_status": 200,
+    "bytes": 127352,
+    "content_type": "image/webp",
+    "sha256": "495e24ff00e467163083a089b0c1af0f474d2862e639d2349181586c6b4ef947"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_133.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_133.webp",
+    "http_status": 200,
+    "bytes": 164526,
+    "content_type": "image/webp",
+    "sha256": "c0445aa03a6c984663a37664465e07d0a6ff33cce845651714a941f99d6a60c4"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_134.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_134.webp",
+    "http_status": 200,
+    "bytes": 155892,
+    "content_type": "image/webp",
+    "sha256": "62a90855d6754487d33b2450d20d23bb00f79f9564d40d035cf38a44e0db2c0b"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_135.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_135.webp",
+    "http_status": 200,
+    "bytes": 156092,
+    "content_type": "image/webp",
+    "sha256": "d87f527fcd3cbbb630070a1d2c8a492542cf519aa04c0929eecacc50909e9fbd"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_136.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_136.webp",
+    "http_status": 200,
+    "bytes": 107520,
+    "content_type": "image/webp",
+    "sha256": "4c1dd5106c4b51ac0fcf2656866eb908620532a2aaf4aac74ac221a900bb6dc7"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_137.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_137.webp",
+    "http_status": 200,
+    "bytes": 134856,
+    "content_type": "image/webp",
+    "sha256": "96c835530a48aeb2ae3382f7406b449560b1b53be55b12adc3b24a28317792ad"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_138.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_138.webp",
+    "http_status": 200,
+    "bytes": 160226,
+    "content_type": "image/webp",
+    "sha256": "9c1ae7ca5e9cb700e39f658919381f90066bf798d7cd7b36e7494b8158076022"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_139.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_139.webp",
+    "http_status": 200,
+    "bytes": 143686,
+    "content_type": "image/webp",
+    "sha256": "7277577dc00cbe70ff00e9067bcec34874138c6ddea7fe71583073cf0ee9b4d0"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_140.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_140.webp",
+    "http_status": 200,
+    "bytes": 73368,
+    "content_type": "image/webp",
+    "sha256": "50eae3dc604d288e95d33e768d965c02d762e3192e7ec5c38208455c44a277a4"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_141.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_141.webp",
+    "http_status": 200,
+    "bytes": 92466,
+    "content_type": "image/webp",
+    "sha256": "5f0836fc383a9c4de1e67f4368ea2f9861aaf9a632da255406bdf322795c781f"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_142.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_142.webp",
+    "http_status": 200,
+    "bytes": 151380,
+    "content_type": "image/webp",
+    "sha256": "e973ebdaf5f609b5b8ea2dcae18697ebe5faff2dbf4c73295eeb5b7872328169"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_143.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_143.webp",
+    "http_status": 200,
+    "bytes": 187208,
+    "content_type": "image/webp",
+    "sha256": "e8422e612877483e5018c406b779173c33231f91ccec126e570e108821e7de6d"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_144.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_144.webp",
+    "http_status": 200,
+    "bytes": 134304,
+    "content_type": "image/webp",
+    "sha256": "d5a9673ade37e231322978af266898670400620843336f662bdcfb31b3945836"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_145.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_145.webp",
+    "http_status": 200,
+    "bytes": 69350,
+    "content_type": "image/webp",
+    "sha256": "f150403671059a9b16133bc1a45acc30fed6ab70639a4a85d39c4e819baa7d61"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_146.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_146.webp",
+    "http_status": 200,
+    "bytes": 122088,
+    "content_type": "image/webp",
+    "sha256": "9f417084c0351181981199cdbb11c1d8e98d540b9b411179e17a4e6abcaf2923"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_147.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_147.webp",
+    "http_status": 200,
+    "bytes": 151484,
+    "content_type": "image/webp",
+    "sha256": "0c65637b7fe73d06704d7714dd7928b6188c0b13f73c659bbd318d8b15ec3850"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_148.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_148.webp",
+    "http_status": 200,
+    "bytes": 93896,
+    "content_type": "image/webp",
+    "sha256": "1061825744889d1552c5c75fc2d2b18636aea5587babf0771e597e0f6bc7adbd"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_149.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_149.webp",
+    "http_status": 200,
+    "bytes": 132894,
+    "content_type": "image/webp",
+    "sha256": "a1cfbb5bdfb982ecb619421988bb7f2bf1d4d264c55b255c7608a4551956ad8f"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_150.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_150.webp",
+    "http_status": 200,
+    "bytes": 165984,
+    "content_type": "image/webp",
+    "sha256": "9ef77d4205cc11301141b85d92077ec28bdcb8cc58528d0399ad36272d310702"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_151.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_151.webp",
+    "http_status": 200,
+    "bytes": 221376,
+    "content_type": "image/webp",
+    "sha256": "dc57f7f912d6a743f84c99a2f99e22144b34b16c3428ca0a1d79aae2e114094f"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_152.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_152.webp",
+    "http_status": 200,
+    "bytes": 97208,
+    "content_type": "image/webp",
+    "sha256": "09a17f44cc700bebab7d6e3bc026ece1cc32b50c775d430ae03e552647e3e2a5"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_153.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_153.webp",
+    "http_status": 200,
+    "bytes": 100258,
+    "content_type": "image/webp",
+    "sha256": "04551bbc5feaef45070eb303e7627f759872f67d8c31391f1db4329b0755d16b"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_154.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_154.webp",
+    "http_status": 200,
+    "bytes": 100622,
+    "content_type": "image/webp",
+    "sha256": "b504b8e2f6e090b01fecfa2dc7e16f4bd37fcf79eb2a1818483e6137d725c318"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_155.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_155.webp",
+    "http_status": 200,
+    "bytes": 77664,
+    "content_type": "image/webp",
+    "sha256": "28c1bc620200c29cc6e5e0eaa72cb9345b8c09d7d4d6534f6149aac247fe1602"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_156.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_156.webp",
+    "http_status": 200,
+    "bytes": 72536,
+    "content_type": "image/webp",
+    "sha256": "863f7a72ace71e7f3e9d91a1b387e53eefc431538f653f852fa44f5f1757d5e4"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_157.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_157.webp",
+    "http_status": 200,
+    "bytes": 62792,
+    "content_type": "image/webp",
+    "sha256": "87c6ee595fc97556d9330dd4a143ef62dc5c2c1b007464689c0f359eba1451da"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_158.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_158.webp",
+    "http_status": 200,
+    "bytes": 84544,
+    "content_type": "image/webp",
+    "sha256": "d257bf695b731603bd63137058ee1e53bb8623f828e1328900adce0e77883456"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_159.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_159.webp",
+    "http_status": 200,
+    "bytes": 97160,
+    "content_type": "image/webp",
+    "sha256": "faa73ea4f3323c8949eeb93f1a84f6ad08d1395d1d6a2b41528f2360ce39cda8"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_160.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_160.webp",
+    "http_status": 200,
+    "bytes": 90038,
+    "content_type": "image/webp",
+    "sha256": "bae51c9c91a426553b415b9077daf7ffacd0b960eff85110fa023f05931830d0"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_161.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_161.webp",
+    "http_status": 200,
+    "bytes": 71376,
+    "content_type": "image/webp",
+    "sha256": "04733bedc073acc236947663e60962da7db4b0bd220623cdcb238369d0d10607"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_162.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_162.webp",
+    "http_status": 200,
+    "bytes": 67778,
+    "content_type": "image/webp",
+    "sha256": "cdd14966c53fc69bd08c27d7fdb15fdeeb126a0d2153ef8f4311e24d7d4e59ab"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_163.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_163.webp",
+    "http_status": 200,
+    "bytes": 71150,
+    "content_type": "image/webp",
+    "sha256": "0a74007d7eb0567fb50157a4e5c5305df9a981ef6ed15df3a997eaef84d888ae"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_164.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_164.webp",
+    "http_status": 200,
+    "bytes": 78984,
+    "content_type": "image/webp",
+    "sha256": "48aeeefebb343f530680a00d797774ca6f80f2f15e6f336b334379151e674640"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_165.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_165.webp",
+    "http_status": 200,
+    "bytes": 81280,
+    "content_type": "image/webp",
+    "sha256": "8b09c8fbae7e1a68a48a3ac5ad0ed3d2c506fd6341d57f05963aedf9766e34a5"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_166.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_166.webp",
+    "http_status": 200,
+    "bytes": 91656,
+    "content_type": "image/webp",
+    "sha256": "4de72077f790e70ba2c88b502f78c681390a00e47c093c53df785a7c1137fddd"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_167.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_167.webp",
+    "http_status": 200,
+    "bytes": 78638,
+    "content_type": "image/webp",
+    "sha256": "2f9c42ad5906352f4f050958e6946330e53db1c4886f318ea84bf46aab5e7ba9"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_168.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_168.webp",
+    "http_status": 200,
+    "bytes": 84064,
+    "content_type": "image/webp",
+    "sha256": "59050cbe5e954ab85ad6e98bb1ed9255c17552348858ab8fa44758c1ec569605"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_169.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_169.webp",
+    "http_status": 200,
+    "bytes": 79258,
+    "content_type": "image/webp",
+    "sha256": "5cd115e9853bc911ce56c744496889c836bae8d8dd9c736b25ae203040c51b2b"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_170.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_170.webp",
+    "http_status": 200,
+    "bytes": 66318,
+    "content_type": "image/webp",
+    "sha256": "8c0bf8588723b4f93ac2c30bc373b4b06e471ffbb18cd3abd0d489263bc02d19"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_171.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_171.webp",
+    "http_status": 200,
+    "bytes": 101192,
+    "content_type": "image/webp",
+    "sha256": "8c933e9777dc761785ba4adcf541db2e26c3ce50b6d8d7f477d19f7f5f01569e"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_172.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_172.webp",
+    "http_status": 200,
+    "bytes": 76560,
+    "content_type": "image/webp",
+    "sha256": "3524185f4564331d5436587941c2616bfb95dd0294cfbe5bd06426fe87c0d3ae"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_173.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_173.webp",
+    "http_status": 200,
+    "bytes": 87276,
+    "content_type": "image/webp",
+    "sha256": "b75e9d209aa920907d4bba636501b71e00b02f069df5fb90ae36d6534f4e2629"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_174.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_174.webp",
+    "http_status": 200,
+    "bytes": 103978,
+    "content_type": "image/webp",
+    "sha256": "829ab648ac43f34ff3dad3dffa5cd4cedcdb51bd19a81ec524936eadf8eac1e5"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_175.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_175.webp",
+    "http_status": 200,
+    "bytes": 106814,
+    "content_type": "image/webp",
+    "sha256": "f66bb0c09652efd7d02084aa1efb9e96e0d5fa5f80f3e398570b58b06a5825c2"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_176.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_176.webp",
+    "http_status": 200,
+    "bytes": 68276,
+    "content_type": "image/webp",
+    "sha256": "1fe909d45202ff12152327cbf2ed708e786e304e084ab2d0cd60c0b2a86331c6"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_177.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_177.webp",
+    "http_status": 200,
+    "bytes": 122124,
+    "content_type": "image/webp",
+    "sha256": "929dedddc63d38ec1be8a1829ab24f6fdfa47b3fe6831a1f0b4814823538d22d"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_178.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_178.webp",
+    "http_status": 200,
+    "bytes": 105180,
+    "content_type": "image/webp",
+    "sha256": "ce691420d7602d16f797990b1f3794b9178bc90225f1a894b1754f5af2f29da2"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_179.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_179.webp",
+    "http_status": 200,
+    "bytes": 115160,
+    "content_type": "image/webp",
+    "sha256": "375dd8e730fd75f66a70a1ca190a36585658f4561093ef2789aaaabe57300c29"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_180.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_180.webp",
+    "http_status": 200,
+    "bytes": 105468,
+    "content_type": "image/webp",
+    "sha256": "1703e5839a65be433e18eae866cb79a37538dece8a9ed179dcbf2ffce3d699c7"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_181.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_181.webp",
+    "http_status": 200,
+    "bytes": 102896,
+    "content_type": "image/webp",
+    "sha256": "fd9864b707cc4f749628b3e7f8bd5933c4a2858899fb48b7f8dc8b2b01ad155d"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_182.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_182.webp",
+    "http_status": 200,
+    "bytes": 112404,
+    "content_type": "image/webp",
+    "sha256": "12534efde75164de8c713860b16fd1f8a60ce70fd2827096dcf608716c46fdd7"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_183.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_183.webp",
+    "http_status": 200,
+    "bytes": 101270,
+    "content_type": "image/webp",
+    "sha256": "e97eaa4e203d4eea08f9094e5269ed8e3f69833678add41d9d9b6c37bd431b52"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_184.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_184.webp",
+    "http_status": 200,
+    "bytes": 102044,
+    "content_type": "image/webp",
+    "sha256": "038cccbe9e244eb06afbfa269ea1ac1f2912be6e626da44db5bc1f425ffa1e37"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_185.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_185.webp",
+    "http_status": 200,
+    "bytes": 81174,
+    "content_type": "",
+    "sha256": "30b1c2c1ba095691809d42b4d1ae6c7f7e869bb55f57df8c9154998fe5fe995a"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_186.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_186.webp",
+    "http_status": 200,
+    "bytes": 37484,
+    "content_type": "image/webp",
+    "sha256": "309662fd862ce16c98af152de050f645724628f6b5b18bff6ae9c1b1d930577c"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_187.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_187.webp",
+    "http_status": 200,
+    "bytes": 67824,
+    "content_type": "image/webp",
+    "sha256": "cdca08770e41b033b5e6c1a58c74494f66486b2729dd2a4a9d0840617e652628"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_188.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_188.webp",
+    "http_status": 200,
+    "bytes": 102282,
+    "content_type": "image/webp",
+    "sha256": "a01e6f7eb2c316e9932a20acbde4e5aa5c1f884cbba4cd7fad7f591b3b849b90"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_189.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_189.webp",
+    "http_status": 200,
+    "bytes": 85566,
+    "content_type": "image/webp",
+    "sha256": "2eed696ffe1ee619b1dc9b004362a2e5e4dd6ac14358f96e83ec2e5c31ac1152"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_190.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_190.webp",
+    "http_status": 200,
+    "bytes": 93322,
+    "content_type": "image/webp",
+    "sha256": "2597bf89e74e509d80006ef57c9bd948041eaf46b35d225f506a0f373df4c0d9"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_191.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_191.webp",
+    "http_status": 200,
+    "bytes": 68728,
+    "content_type": "image/webp",
+    "sha256": "6451657347c0a521d72d9d2e331991bae12e3a5e1275bb6c8e07e72c695b9a90"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_192.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_192.webp",
+    "http_status": 200,
+    "bytes": 93586,
+    "content_type": "image/webp",
+    "sha256": "7d8f261e22a3a32019a0eb759943dc639b3222a51fbdfeb14973e9b8b7816319"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_193.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_193.webp",
+    "http_status": 200,
+    "bytes": 161332,
+    "content_type": "image/webp",
+    "sha256": "a84dc4e9681fd7a99d366c4d2831ba0e1d325cf8fbd9005b08f50cf1cb88ce5d"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_194.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_194.webp",
+    "http_status": 200,
+    "bytes": 183388,
+    "content_type": "image/webp",
+    "sha256": "24917d14d863f29bd8da32f32f5b5c858d590ff2612fce7242061acdca6754e1"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_195.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_195.webp",
+    "http_status": 200,
+    "bytes": 78934,
+    "content_type": "image/webp",
+    "sha256": "18d48a035ca230c091162b0160f93f2d89857910b4f1fcf2e1864667823a3f75"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_196.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_196.webp",
+    "http_status": 200,
+    "bytes": 127998,
+    "content_type": "image/webp",
+    "sha256": "c2451d7cfbe93c85497cf94fc4ff49490d5100e56afc5231ac50f40a37e4f0ae"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_197.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_197.webp",
+    "http_status": 200,
+    "bytes": 155292,
+    "content_type": "image/webp",
+    "sha256": "65f387292b2cb461a0126433af1f086f43fba1b36b022a94102bb06248aaec3b"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_198.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_198.webp",
+    "http_status": 200,
+    "bytes": 167758,
+    "content_type": "image/webp",
+    "sha256": "1ae676b1b0572c750268422f479584248065af74599070bd762ded7918ec33b5"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_199.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_199.webp",
+    "http_status": 200,
+    "bytes": 104814,
+    "content_type": "image/webp",
+    "sha256": "efdf9c71064ad377a92b5af71e30b993c59a66b24ab44cf81f540f2c3ca81853"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_200.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_200.webp",
+    "http_status": 200,
+    "bytes": 174174,
+    "content_type": "image/webp",
+    "sha256": "13cd621b88eeacd34e488afdac98ae6003c1304714c0a3df5c658c14c5dc7267"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_201.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_201.webp",
+    "http_status": 200,
+    "bytes": 156256,
+    "content_type": "image/webp",
+    "sha256": "49ba5056c8975166d47f2ac3d590e57c2f2cd00298a11554a02ffe4c6cb4c3ad"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_202.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_202.webp",
+    "http_status": 200,
+    "bytes": 158482,
+    "content_type": "image/webp",
+    "sha256": "ad53b40a6be23907255a6d7c2b873680643788cb2951f3e573cc49c92f367300"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_203.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_203.webp",
+    "http_status": 200,
+    "bytes": 162838,
+    "content_type": "image/webp",
+    "sha256": "59139d09b54bffd01f00e3cccb31997ffa9f7189ac6d5d38fe893963b3635280"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_204.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_204.webp",
+    "http_status": 200,
+    "bytes": 157774,
+    "content_type": "image/webp",
+    "sha256": "0f50aec9def8540f78b3a6fa589201b2011d7e3dd504d5ff5b54f709ca2f4d55"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_205.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_205.webp",
+    "http_status": 200,
+    "bytes": 124542,
+    "content_type": "image/webp",
+    "sha256": "23632a7a2608f324c49f885cdc56ffcbc1dbc0a771230853a8723efbabe57829"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_206.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_206.webp",
+    "http_status": 200,
+    "bytes": 124942,
+    "content_type": "image/webp",
+    "sha256": "dbb1a666db0ca930f12628ae7499fffaa2f7b1685a85ab809456923477cde59f"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_207.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_207.webp",
+    "http_status": 200,
+    "bytes": 146030,
+    "content_type": "image/webp",
+    "sha256": "f5e2ee3b49db309e37b72f4dd94c2cd5c6a7623b1ebfeaff117114ba7f604315"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_208.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_208.webp",
+    "http_status": 200,
+    "bytes": 171612,
+    "content_type": "image/webp",
+    "sha256": "bcd46befc0d94e3d755b92fb82ea154552bb67a1a3b7e42b178a7d10b2077a57"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_209.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_209.webp",
+    "http_status": 200,
+    "bytes": 132744,
+    "content_type": "image/webp",
+    "sha256": "a17db68ecb02a0c6bb6ecbb4062d5498484235bc7f827a09c6397439665920c8"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_210.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_210.webp",
+    "http_status": 200,
+    "bytes": 127782,
+    "content_type": "image/webp",
+    "sha256": "ea8601d3dbb11f8a79784b4675c0f7fbe62bd24a19db8caa34700fb7f87867fa"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_211.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_211.webp",
+    "http_status": 200,
+    "bytes": 132450,
+    "content_type": "image/webp",
+    "sha256": "dc8a129907765c47806a89c2189734ad1c3d093ef5a3ce336c3943043cfb27bd"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_212.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_212.webp",
+    "http_status": 200,
+    "bytes": 119628,
+    "content_type": "image/webp",
+    "sha256": "af335967a607495b272d20e70b117ab0bdca68d617902fb45375d029dcbbf825"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_213.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_213.webp",
+    "http_status": 200,
+    "bytes": 148162,
+    "content_type": "image/webp",
+    "sha256": "d51e893edd00db0b8bfff9ade8bd1f9734d5366699db60d61d32ea7c8f66bca8"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_214.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_214.webp",
+    "http_status": 200,
+    "bytes": 150826,
+    "content_type": "image/webp",
+    "sha256": "d6f04ed0a790a6ef2be34aaa1fb527fd75e6992107b61267eb4ccc2d2bebaee2"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_215.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_215.webp",
+    "http_status": 200,
+    "bytes": 130986,
+    "content_type": "image/webp",
+    "sha256": "758b01cac3334d38bf15ec620907633f1dec50250a1dfabbc8ee1a94b90f1c3d"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_216.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_216.webp",
+    "http_status": 200,
+    "bytes": 128528,
+    "content_type": "image/webp",
+    "sha256": "82021291624087c145b9385d0c08b8e8e85c8a7b6114d701b68740cf0af97aab"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_217.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_217.webp",
+    "http_status": 200,
+    "bytes": 210066,
+    "content_type": "image/webp",
+    "sha256": "6e9d1b567ff6357030510c5f68110664ecd1b9399e4128b8a0a93349e4811627"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_218.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_218.webp",
+    "http_status": 200,
+    "bytes": 112554,
+    "content_type": "image/webp",
+    "sha256": "d798fd4b8aebd6294ecd09a8c6bc3a049ea0c3c705ee62d63b168a2c973c1b0e"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_219.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_219.webp",
+    "http_status": 200,
+    "bytes": 100334,
+    "content_type": "image/webp",
+    "sha256": "8cc469adbfa8f221746bfc5014d3fc9b871771d74032f14c9cc1684d001f630e"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_220.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_220.webp",
+    "http_status": 200,
+    "bytes": 104976,
+    "content_type": "image/webp",
+    "sha256": "a76788f4552f1a473db18422fd020e682cc24f265a95a97fb02e54856d0600ac"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_221.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_221.webp",
+    "http_status": 200,
+    "bytes": 194548,
+    "content_type": "image/webp",
+    "sha256": "e7a8324cbe281b62f378a8911280e295e3f593b32105d420e9ff3e259c74612e"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_222.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_222.webp",
+    "http_status": 200,
+    "bytes": 203472,
+    "content_type": "image/webp",
+    "sha256": "6ba4d9e69b263d03ebbfd289850cad89c0717ecb72aeb56cda62257a9caf35b7"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_223.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_223.webp",
+    "http_status": 200,
+    "bytes": 182082,
+    "content_type": "image/webp",
+    "sha256": "97f244fdc41c4a0d0a8cf1f10e1c8f22b3253f84ed9fbb5a836d09cefce7d04c"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_224.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_224.webp",
+    "http_status": 200,
+    "bytes": 197354,
+    "content_type": "image/webp",
+    "sha256": "d5645e32677a23e48123a832c58f87fe2dda8dc6c0e86b67d82de59ad71f7d8e"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_225.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_225.webp",
+    "http_status": 200,
+    "bytes": 99060,
+    "content_type": "image/webp",
+    "sha256": "c218b03baebbe14226629ee3ad94271e21adc90b839eba74524e2267a314d4a2"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_226.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_226.webp",
+    "http_status": 200,
+    "bytes": 92060,
+    "content_type": "image/webp",
+    "sha256": "e2b2ace68f137ae06725f55ae82b527a7e61a3737b38b49a7ead06e0059c28b0"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_227.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_227.webp",
+    "http_status": 200,
+    "bytes": 185660,
+    "content_type": "image/webp",
+    "sha256": "e9a1933f6bbe9ee5e963c309650e1346253156588c3e4d6c25c85afcc206525d"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_228.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_228.webp",
+    "http_status": 200,
+    "bytes": 181910,
+    "content_type": "image/webp",
+    "sha256": "8637039a764f888cff0a3b496d4d9406adfb86c46b7ae412f72f1e544cccfd4c"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_229.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_229.webp",
+    "http_status": 200,
+    "bytes": 126680,
+    "content_type": "image/webp",
+    "sha256": "a3533fd5393bdab7b0195936ad4b4aa52b6bfc34f5da9baa958625e2319c72fa"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_230.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_230.webp",
+    "http_status": 200,
+    "bytes": 137712,
+    "content_type": "image/webp",
+    "sha256": "5bfb9a459affc469c1be7ae059318af7f519c5368a8adb19f00ef699121e6841"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_231.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_231.webp",
+    "http_status": 200,
+    "bytes": 107990,
+    "content_type": "image/webp",
+    "sha256": "083348af57e3c6048256305e7803ddc6c3d7869ecc7dce84dce5ad94f7be9dc5"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_232.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_232.webp",
+    "http_status": 200,
+    "bytes": 139164,
+    "content_type": "image/webp",
+    "sha256": "4db134518669c50ea2f6e5d0a60e1f34a2646354437e4af60144e39b9e99ac59"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_233.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_233.webp",
+    "http_status": 200,
+    "bytes": 87806,
+    "content_type": "image/webp",
+    "sha256": "45a1c1887f2e2503bb8d7d7acc78f4a520be9efdb3828fbdcc6043dc1bcce77b"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_234.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_234.webp",
+    "http_status": 200,
+    "bytes": 91784,
+    "content_type": "image/webp",
+    "sha256": "6088a853b13ff6c89f832b836804f2c91c14e17346239fbf61a962287880aaab"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_235.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_235.webp",
+    "http_status": 200,
+    "bytes": 89988,
+    "content_type": "image/webp",
+    "sha256": "1e61688f57c4faae931f8b4cdaf6cd82d53df8f9f64a90000444d87ec492a440"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_236.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_236.webp",
+    "http_status": 200,
+    "bytes": 133710,
+    "content_type": "image/webp",
+    "sha256": "1b941c0eb39b194d7e6470f6eaca4cc7636f348e5dcd0fe0f8519e7596f1c9b5"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_237.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_237.webp",
+    "http_status": 200,
+    "bytes": 111478,
+    "content_type": "image/webp",
+    "sha256": "e5013a59bf495638ae4025139ea89dd69fe27a8afe90349f3e1f459a8bd43586"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_238.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_238.webp",
+    "http_status": 200,
+    "bytes": 114064,
+    "content_type": "image/webp",
+    "sha256": "00956cbdf271007b86746bbcfb536fc0808c1ccff2c0d89a2dee99ea7943357a"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_239.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_239.webp",
+    "http_status": 200,
+    "bytes": 98734,
+    "content_type": "image/webp",
+    "sha256": "d1a3657332ad410f6e95fb756f7ab626a6f22d09b2054cdddf0345abf37b5c93"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_240.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_240.webp",
+    "http_status": 200,
+    "bytes": 96310,
+    "content_type": "image/webp",
+    "sha256": "5a3a6fa4f151584533b05630dad2d23e22b5ed0a1a2b5b2ad393b9f3702eaa03"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_241.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_241.webp",
+    "http_status": 200,
+    "bytes": 73076,
+    "content_type": "image/webp",
+    "sha256": "262955817ae926287f3bb08940487071ced60f72aaaada57198b29a3bfae4c84"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_242.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_242.webp",
+    "http_status": 200,
+    "bytes": 77574,
+    "content_type": "image/webp",
+    "sha256": "ab5975ed0522a919901b76af9961e28e86b312e0c05068e4cb8361f7155da564"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_243.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_243.webp",
+    "http_status": 200,
+    "bytes": 79444,
+    "content_type": "image/webp",
+    "sha256": "736b38d52a16a5c77410c52ca24ea4eac5a33fa9b59c26c5287fe98860f517f8"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_244.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_244.webp",
+    "http_status": 200,
+    "bytes": 71132,
+    "content_type": "image/webp",
+    "sha256": "671057440637a65db9aa13a8922f0275a1ff00f305fb22dd7fa159da7375a639"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_245.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_245.webp",
+    "http_status": 200,
+    "bytes": 73038,
+    "content_type": "image/webp",
+    "sha256": "3cc16c4525072ca2ded94ed5396f6c0d36eb58cf30d20422e2dfe772cd69b6f4"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_246.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_246.webp",
+    "http_status": 200,
+    "bytes": 71334,
+    "content_type": "image/webp",
+    "sha256": "e66d2553a17a7b43b3365afdf2c6684e9fcc40045c2cc9faa272cb0731a2cb8d"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_247.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_247.webp",
+    "http_status": 200,
+    "bytes": 83976,
+    "content_type": "image/webp",
+    "sha256": "5130af89b0afbdf24f8032b6c11d9f4bf5613464d3669e095d45da611c54768f"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_248.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_248.webp",
+    "http_status": 200,
+    "bytes": 75174,
+    "content_type": "image/webp",
+    "sha256": "3e77ac1bc145e78bd5ea8404afdd84e5f919c0297f1456162ec8a0568baf9c93"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_249.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_249.webp",
+    "http_status": 200,
+    "bytes": 145170,
+    "content_type": "image/webp",
+    "sha256": "0816939156ac5c856ba2c48771f4976b30130719ba60467f4f57d7f935c8ef6d"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_250.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_250.webp",
+    "http_status": 200,
+    "bytes": 149608,
+    "content_type": "image/webp",
+    "sha256": "be38e29fc9d4ff26e761209f10ea6469cee3baeb7d3013b67f4ffc09f30fef8f"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_251.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_251.webp",
+    "http_status": 200,
+    "bytes": 146108,
+    "content_type": "image/webp",
+    "sha256": "1c6c47af2d6b0775877663a9c9723d812dc5ca134aab69fd798281b8854af9cd"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_252.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_252.webp",
+    "http_status": 200,
+    "bytes": 165312,
+    "content_type": "image/webp",
+    "sha256": "c116c6a690c25503fdf8b882cfe4a50cdde6fd5c49fafd8a747ccd3676bf184b"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_253.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_253.webp",
+    "http_status": 200,
+    "bytes": 113490,
+    "content_type": "image/webp",
+    "sha256": "eae072b4a9158196ecfdf823f2c9738604e242bfd98eba4557a4159b4c61c048"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_254.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_254.webp",
+    "http_status": 200,
+    "bytes": 113552,
+    "content_type": "image/webp",
+    "sha256": "23efe5b4b8c1d96b8b06914d846564ba7577797bdc6b74ea459774aaf41d196e"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_255.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_255.webp",
+    "http_status": 200,
+    "bytes": 168786,
+    "content_type": "image/webp",
+    "sha256": "74f327b8ae2da8043656af08b4e71fed4f6468217deb0759d2ddb8280ad41c57"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_256.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_256.webp",
+    "http_status": 200,
+    "bytes": 140614,
+    "content_type": "image/webp",
+    "sha256": "a0ed20fc83da35ba251867a4fb33f91dbb62f9a6810f44d88588fd3f9fd17a46"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_257.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_257.webp",
+    "http_status": 200,
+    "bytes": 77682,
+    "content_type": "image/webp",
+    "sha256": "f4c3ac5a53c7a3a8a69d42a82cb84590c5be2bcb2d548a8fd96f0a9d974524ef"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_258.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_258.webp",
+    "http_status": 200,
+    "bytes": 78456,
+    "content_type": "image/webp",
+    "sha256": "6bb61a4f582b8283f6cb0cda0b2e0f11ad586c09d36cbd2a8881a8f3b9fa2ee3"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_259.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_259.webp",
+    "http_status": 200,
+    "bytes": 103820,
+    "content_type": "image/webp",
+    "sha256": "985d775263f1f4337b75eb63b94b5219974ac7dfa7d809a66522d10b09c1b018"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_260.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_260.webp",
+    "http_status": 200,
+    "bytes": 68546,
+    "content_type": "image/webp",
+    "sha256": "f20feea5cb1f2ba2a43d61900877df9bc433f5a1739956776028b1db702866e9"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_261.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_261.webp",
+    "http_status": 200,
+    "bytes": 65780,
+    "content_type": "image/webp",
+    "sha256": "d67dc1c7134d90d728c2b2e492679085cd7cfd0c9358e5efa4de50fd03cd526a"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_262.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_262.webp",
+    "http_status": 200,
+    "bytes": 67000,
+    "content_type": "image/webp",
+    "sha256": "b408702c0d033d7dc4bcb4ef440a27da031324e8203e54f3bce51fae783bf83b"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_263.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_263.webp",
+    "http_status": 200,
+    "bytes": 84984,
+    "content_type": "image/webp",
+    "sha256": "11e62e9f10510a2ab1d937d07ff669b3ae99b8692a77a10e07cc4dbe3b11bca9"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_264.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_264.webp",
+    "http_status": 200,
+    "bytes": 83300,
+    "content_type": "image/webp",
+    "sha256": "64ea8595402489065ed634827e01e2057605139fd62ac8159db979875a881c7e"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_265.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_265.webp",
+    "http_status": 200,
+    "bytes": 74416,
+    "content_type": "image/webp",
+    "sha256": "85db41a76a3615e6aba21e3aad7ab80d2624930fc42caa578bdca15e35eed76a"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_266.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_266.webp",
+    "http_status": 200,
+    "bytes": 74028,
+    "content_type": "image/webp",
+    "sha256": "b388c66ec0b0a285ed4a99daa059f1abdb1546913ca2327c5608b193e1e90ace"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_267.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_267.webp",
+    "http_status": 200,
+    "bytes": 75984,
+    "content_type": "image/webp",
+    "sha256": "052c020c9529c0f74c253d43e71ba6cc6dc06b6eb140e0d8b6ef044956092d7d"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_268.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_268.webp",
+    "http_status": 200,
+    "bytes": 81674,
+    "content_type": "image/webp",
+    "sha256": "6af54484a6bf2fb62683323523ba4dd4073ab27a9ab9e82b77b12f5beb84449c"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_269.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_269.webp",
+    "http_status": 200,
+    "bytes": 189550,
+    "content_type": "image/webp",
+    "sha256": "3c61b0f87db2cfecdd038fb6fcb09b933c53b35c5729c35d0472a285775534e4"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_270.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_270.webp",
+    "http_status": 200,
+    "bytes": 187666,
+    "content_type": "image/webp",
+    "sha256": "dc32818dfc6a99a8b4c262ee9ceee840b4356321eb078c07dcf73a6657eb991b"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_271.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_271.webp",
+    "http_status": 200,
+    "bytes": 203210,
+    "content_type": "image/webp",
+    "sha256": "2b6ee297800786980c5ba74efd34c9205670fdb5ce6210ce6fe4d6b6ba1ef843"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_272.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_272.webp",
+    "http_status": 200,
+    "bytes": 70886,
+    "content_type": "image/webp",
+    "sha256": "60f19454bbdcb5db0d0f5810e7940645ef46a4ec32bf77c3865ebbe983b1c576"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_273.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_273.webp",
+    "http_status": 200,
+    "bytes": 212588,
+    "content_type": "image/webp",
+    "sha256": "41afe8be118a7246086c51d1ee833cc318ae3e22f4a556ea23b50215dadd83e3"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_274.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_274.webp",
+    "http_status": 200,
+    "bytes": 219146,
+    "content_type": "image/webp",
+    "sha256": "41937c7f60f288381b48d9993cc1bd240c97c9f7eebb62a5a2508cd017c21bf1"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_275.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_275.webp",
+    "http_status": 200,
+    "bytes": 197628,
+    "content_type": "image/webp",
+    "sha256": "1c596bc9eb96c2a8d1b83c59417460540fdeb6722ba317d519979c89ed2c874f"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_276.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_276.webp",
+    "http_status": 200,
+    "bytes": 204524,
+    "content_type": "image/webp",
+    "sha256": "c843ba5ffb5e07b32f244eaa63e711332d1167a1875066c183929423192cadd4"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_277.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_277.webp",
+    "http_status": 200,
+    "bytes": 74816,
+    "content_type": "image/webp",
+    "sha256": "aed6fba2bd18786592ebf7ac2e8cadea99a6f444672dff5ad804a7b3b86dc01a"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_278.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_278.webp",
+    "http_status": 200,
+    "bytes": 78492,
+    "content_type": "image/webp",
+    "sha256": "d8c9ed16f0bac4e849ba3e846e91b061420e7e3ae1c9e70f97400895421410b3"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_279.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_279.webp",
+    "http_status": 200,
+    "bytes": 223224,
+    "content_type": "image/webp",
+    "sha256": "29382a77db4286621bd2e800a945e99c094ecdafa9be39668b0c8e31a5139311"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_280.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_280.webp",
+    "http_status": 200,
+    "bytes": 70228,
+    "content_type": "image/webp",
+    "sha256": "507ef6b47f2cb9e5858b8d3d17a98bc814741be635902b801f4766ef9ed5b68d"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_281.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_281.webp",
+    "http_status": 200,
+    "bytes": 152854,
+    "content_type": "image/webp",
+    "sha256": "c0c4a0b6bcc59a4ac1653c0e20666ea05b243fe7fae78485bb4519f728ce9ad0"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_282.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_282.webp",
+    "http_status": 200,
+    "bytes": 157870,
+    "content_type": "image/webp",
+    "sha256": "37cd2ac8955a12a47fd492a05e5292b755dfeff280ec45e0df3ff7a884a30bf3"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_283.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_283.webp",
+    "http_status": 200,
+    "bytes": 72824,
+    "content_type": "image/webp",
+    "sha256": "49706aebeda22c8ce03343ac94ebb98e2977084b30c37c63b01d72a7fa0675ad"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_284.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_284.webp",
+    "http_status": 200,
+    "bytes": 62656,
+    "content_type": "image/webp",
+    "sha256": "5c839bba6f24214bdb50895a8ea5136944c523332f1b8e2c0bdb84288bfc0aba"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_285.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_285.webp",
+    "http_status": 200,
+    "bytes": 104082,
+    "content_type": "image/webp",
+    "sha256": "86cb52e7ffc7eaf26f0323e54bd7d93873da05e03268179b7c5d657bf36d5381"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_286.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_286.webp",
+    "http_status": 200,
+    "bytes": 137628,
+    "content_type": "image/webp",
+    "sha256": "ab34e51d68d8d1d4f477ee8e540b6a3e89a8ea187241b9b4492fea33a700bbfb"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_287.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_287.webp",
+    "http_status": 200,
+    "bytes": 159842,
+    "content_type": "image/webp",
+    "sha256": "94b8a26feba90456b5ba07e9d42980661107af0c6cef0e6eea505cdffbc3b0ff"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_288.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_288.webp",
+    "http_status": 200,
+    "bytes": 170408,
+    "content_type": "image/webp",
+    "sha256": "c03062c4e6735ebc7308d52d622221572211cc6a7397ff97d46e1b26540fdb40"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_289.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_289.webp",
+    "http_status": 200,
+    "bytes": 81368,
+    "content_type": "image/webp",
+    "sha256": "b7ba859a91ace73a1491386175b1cb11aeeae68fc78c90ac22df9d5837a0a1d9"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_290.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_290.webp",
+    "http_status": 200,
+    "bytes": 74848,
+    "content_type": "image/webp",
+    "sha256": "36a2913fdc8feab6e50a600a8277375ae1e7ac26315e0a7f346c29ed22965b45"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_291.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_291.webp",
+    "http_status": 200,
+    "bytes": 152916,
+    "content_type": "image/webp",
+    "sha256": "4aea0573e2763ee3ae367ede31f27269daf8769208a857ea51bfdefb493d73b8"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_292.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_292.webp",
+    "http_status": 200,
+    "bytes": 141998,
+    "content_type": "image/webp",
+    "sha256": "256308a10b72fb4dbbac4f201033ea1f445a97b34573c35d01e6cd543a57d087"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_293.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_293.webp",
+    "http_status": 200,
+    "bytes": 98662,
+    "content_type": "image/webp",
+    "sha256": "b046a9697458cad862a8452724444f48f0d2dff6adb4e695040de237627d64d5"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_294.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_294.webp",
+    "http_status": 200,
+    "bytes": 92672,
+    "content_type": "image/webp",
+    "sha256": "9218f7bcdd8c6e65f943712f590bb94aaf4e7bfe1962c20392148da5e8eff67b"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_295.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_295.webp",
+    "http_status": 200,
+    "bytes": 73736,
+    "content_type": "image/webp",
+    "sha256": "27b73a14850776d8c911b6d7ed35d536710f731a3f2d16e5eab34649142ef0f4"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_296.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_296.webp",
+    "http_status": 200,
+    "bytes": 70348,
+    "content_type": "image/webp",
+    "sha256": "c9ee6524fa6cbf8ad8d84dacec1b22c8206433ee9c6fed476054cf4fb93b618d"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_297.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_297.webp",
+    "http_status": 200,
+    "bytes": 63798,
+    "content_type": "image/webp",
+    "sha256": "fd66fe36316da49817466757fbba2f607f2ff7dfd23f8c9293cfe352341a400f"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_298.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_298.webp",
+    "http_status": 200,
+    "bytes": 188624,
+    "content_type": "image/webp",
+    "sha256": "fde1f58f6a0ffcdc6847d33a689eaa8d98273cfb515164e1beb094959ec2ace0"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_299.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_299.webp",
+    "http_status": 200,
+    "bytes": 167432,
+    "content_type": "image/webp",
+    "sha256": "dcf58f06d7dbe422b17b10fe5f4efb3784ac1eb9aaf0ec19de0603ea577d14d2"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_300.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_300.webp",
+    "http_status": 200,
+    "bytes": 67204,
+    "content_type": "image/webp",
+    "sha256": "db682095d39ebfc0f63f92ba9044c480663ce94d0ffafca0704a1aa44ddb6ab9"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_301.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_301.webp",
+    "http_status": 200,
+    "bytes": 82244,
+    "content_type": "image/webp",
+    "sha256": "354f27ba3e6c5100dc77b959a17dc98b33070c614e07ce22b6acaa127306f60c"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_302.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_302.webp",
+    "http_status": 200,
+    "bytes": 107232,
+    "content_type": "image/webp",
+    "sha256": "44ee5835942414b433e2483cf6954276960fdcc90f9e53b9c1b93f03e0990650"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_303.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_303.webp",
+    "http_status": 200,
+    "bytes": 88442,
+    "content_type": "image/webp",
+    "sha256": "2050c495e5db6874871e9af1870688dfc2219badc2866cde3a3a860c0c9df7f7"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_304.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_304.webp",
+    "http_status": 200,
+    "bytes": 101970,
+    "content_type": "image/webp",
+    "sha256": "4236c1940392a805dac9679dfabef8372127d05dc5deb574ab3f21c3632780d1"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_305.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_305.webp",
+    "http_status": 200,
+    "bytes": 78304,
+    "content_type": "image/webp",
+    "sha256": "c128576798390d700701b0a91c733499672f2a942f08bc7aac4d152a2bf055c4"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_306.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_306.webp",
+    "http_status": 200,
+    "bytes": 77850,
+    "content_type": "image/webp",
+    "sha256": "3f614966dedd3388fe3581ee5d408e80c23b167ffc5ea00a314d553835818456"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_307.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_307.webp",
+    "http_status": 200,
+    "bytes": 77626,
+    "content_type": "image/webp",
+    "sha256": "d6bb5c0a6a22b02648ad225fe872544122d4b90ef1190f4677f55c0ada1701df"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_308.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_308.webp",
+    "http_status": 200,
+    "bytes": 72122,
+    "content_type": "image/webp",
+    "sha256": "a8faf3ef827cc3e39e69a6ddd64f463b77f4d3b7ffef40fe463e76caf15fb741"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_309.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_309.webp",
+    "http_status": 200,
+    "bytes": 109506,
+    "content_type": "image/webp",
+    "sha256": "12542102020b5d4d1b48d019cdedcbb9fe566d4b6875d69133d608c6a1cb7ae7"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_310.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_310.webp",
+    "http_status": 200,
+    "bytes": 109312,
+    "content_type": "image/webp",
+    "sha256": "2c4c228e13ff42fb32a5d3056cf4ac00e59eb1dac8f74213ac21a9b3e8732124"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_311.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_311.webp",
+    "http_status": 200,
+    "bytes": 79920,
+    "content_type": "image/webp",
+    "sha256": "cf2325b073821374413f46a856eeaa3773b2863542a91186cc39b1e6e10b4921"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_312.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_312.webp",
+    "http_status": 200,
+    "bytes": 79762,
+    "content_type": "image/webp",
+    "sha256": "2e3b996896abb4622692a0418b732816d4d950c193af2351ff98c56193b64fe6"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_313.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_313.webp",
+    "http_status": 200,
+    "bytes": 76804,
+    "content_type": "image/webp",
+    "sha256": "362f75eca2ccfbdaecec3f89d63ccc0d4c99d885d3d63e1cea4c656b8f2ce73c"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_314.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_314.webp",
+    "http_status": 200,
+    "bytes": 82362,
+    "content_type": "image/webp",
+    "sha256": "d8afc715cbdc8a6628378772b1ff8ea7c2863deb90db606cf5867c32c4de6812"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_315.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_315.webp",
+    "http_status": 200,
+    "bytes": 103944,
+    "content_type": "image/webp",
+    "sha256": "13cca41662d368516eaefe8080b13b72040fc4449335152c9e5880abb61d5924"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_316.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_316.webp",
+    "http_status": 200,
+    "bytes": 106376,
+    "content_type": "image/webp",
+    "sha256": "e8c9f530163706448fab86885c3d35c8c4426f6257a5d7285dc0c7f75572a716"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_317.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_317.webp",
+    "http_status": 200,
+    "bytes": 71620,
+    "content_type": "image/webp",
+    "sha256": "65259d7c5c2758ca05a815a8be23de1f0431d6bcb0eff5dbcfb32884d217efb4"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_318.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_318.webp",
+    "http_status": 200,
+    "bytes": 84520,
+    "content_type": "image/webp",
+    "sha256": "19fa6295bfe9858292b70222bb70e2da413f3dfd513e3b9f81fda2939723ce64"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_319.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_319.webp",
+    "http_status": 200,
+    "bytes": 71032,
+    "content_type": "image/webp",
+    "sha256": "a5c99ddbd851407fcb54884a0c0024212dc6bf07e4b9f917bb9f141f8472260f"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_320.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_320.webp",
+    "http_status": 200,
+    "bytes": 78894,
+    "content_type": "image/webp",
+    "sha256": "f12cbc5fa9b46a298c646d6d9aef4961cc7e33e73420a7f72fdbf318b41005fc"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_321.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_321.webp",
+    "http_status": 200,
+    "bytes": 166716,
+    "content_type": "image/webp",
+    "sha256": "6d1867f31fe45a2534cff620e003f69cd3990db7822ba5530da8308954ccdb00"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_322.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_322.webp",
+    "http_status": 200,
+    "bytes": 169336,
+    "content_type": "image/webp",
+    "sha256": "111a2aa2e540ce24a7ff2de5391dde7a8d0d26c1d1394d2fbbc9969a49f19a1c"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_323.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_323.webp",
+    "http_status": 200,
+    "bytes": 200292,
+    "content_type": "image/webp",
+    "sha256": "8da824847cf6c922252cd984d1cd5e19252152dde2353f1d94a50e83ed71ca62"
+  },
+  {
+    "path": "/media/product-images/pdf-catalogue/page_324.webp",
+    "url": "https://adhya-fancy-and-general-store.vercel.app/media/product-images/pdf-catalogue/page_324.webp",
+    "http_status": 200,
+    "bytes": 180180,
+    "content_type": "",
+    "sha256": "14914ff5a389dd7dd600e48b662971a0b90d69f5496057a8b17366e817bcabe3"
+  }
+]

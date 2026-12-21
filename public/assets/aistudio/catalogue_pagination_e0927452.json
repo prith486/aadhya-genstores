@@ -1,0 +1,25 @@
+{
+  "total": 324,
+  "pages": [
+    {
+      "page": 1,
+      "page_size": 100,
+      "returned_items": 100
+    },
+    {
+      "page": 2,
+      "page_size": 100,
+      "returned_items": 100
+    },
+    {
+      "page": 3,
+      "page_size": 100,
+      "returned_items": 100
+    },
+    {
+      "page": 4,
+      "page_size": 100,
+      "returned_items": 24
+    }
+  ]
+}

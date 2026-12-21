@@ -1,0 +1,6 @@
+{
+  "name": "Adhya Fancy & General Store",
+  "description": "Official storefront for Adhya Fancy & General Store, Yaranadahalli — bangles, jewellery, pooja essentials, stationery, printing & custom gifts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

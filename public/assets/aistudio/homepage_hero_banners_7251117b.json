@@ -1,0 +1,38 @@
+[
+  {
+    "tag": "Bridal & Temple Jewellery",
+    "title": "Antique & Gold-Plated Bridal Sets",
+    "subtitle": "Authentic MFS designs, Panchaloha harams, and Kemp bangles straight from our store catalogue.",
+    "cta": "Shop Bridal Collection",
+    "href": "/categories/bangles-fashion-accessories-6",
+    "image": "/media/product-images/pdf-catalogue/page_053.webp",
+    "bg": "from-[#153E75] via-[#2563EB] to-[#06B6D4]"
+  },
+  {
+    "tag": "Sparkling Glass & AD Bangles",
+    "title": "Stone-Studded & AD Bangles",
+    "subtitle": "Vibrant glass bangle sets, box packs, and American Diamond kadas in sizes 2.4, 2.6, and 2.8.",
+    "cta": "Explore Bangles",
+    "href": "/categories/bangles-fashion-accessories-1",
+    "image": "/media/product-images/pdf-catalogue/page_049.webp",
+    "bg": "from-[#7C3AED] via-[#6D28D9] to-[#EC4899]"
+  },
+  {
+    "tag": "Pooja & Festival Essentials",
+    "title": "Decorated Ammavari Face Masks",
+    "subtitle": "Traditional gold & silver Varalakshmi mukhotas and devotional festival kits.",
+    "cta": "Shop Pooja Items",
+    "href": "/categories/pooja-devotional-items-4",
+    "image": "/media/product-images/pdf-catalogue/page_194.webp",
+    "bg": "from-[#D97706] via-[#F59E0B] to-[#EA580C]"
+  },
+  {
+    "tag": "Printing & Custom Gifts",
+    "title": "Document Printing & Photo Gifts",
+    "subtitle": "Fast B&W/colour Xerox, lamination, spiral binding, and personalized mugs & frames.",
+    "cta": "Explore Printing",
+    "href": "/printing",
+    "image": "/media/product-images/pdf-catalogue/page_080.webp",
+    "bg": "from-[#0F766E] via-[#059669] to-[#14B8A6]"
+  }
+]

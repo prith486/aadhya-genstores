@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-adhya-red: #C22719;
+  --color-adhya-red-hover: #A61F13;
+  --color-adhya-ink: #111110;
+  --color-adhya-ink-muted: #555450;
+  --color-adhya-ink-subtle: #7A7872;
+  --color-adhya-canvas: #FFFFFF;
+  --color-adhya-hero: #F6F5EE;
+  --color-adhya-surface: #F3F1EC;
+  --color-adhya-border: #E5E4DF;
+  --color-adhya-input-border: #D2D1CC;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "DM Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-adhya-canvas);
+    color: var(--color-adhya-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-adhya-canvas);
+    color: var(--color-adhya-ink);
+    overflow-x: hidden;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle horizontal scrollbar hide for category rail on narrow screens */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom minimalist dual-thumb price slider */
+.adhya-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.adhya-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #c22719;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.adhya-range::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #c22719;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
