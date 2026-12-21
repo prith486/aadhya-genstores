@@ -1,13 +1,13 @@
 import { ArrowRight } from 'lucide-react';
+import { DEPARTMENT_VISUAL_MAP } from '../../data/departmentMeta';
 import { useStore } from '../../context/StoreContext';
 import { ProductImage } from '../common/ProductImage';
 
 interface CategoryTile {
   label: string;
   slug: string;
-  image?: string;
+  image: string;
   imageClassName?: string;
-  customVisual?: 'mobile';
 }
 
 const HOMEPAGE_CATEGORY_TILES: CategoryTile[] = [
@@ -50,100 +50,9 @@ const HOMEPAGE_CATEGORY_TILES: CategoryTile[] = [
   {
     label: 'Mobile accessories',
     slug: 'mobile-accessories-electronics',
-    customVisual: 'mobile',
+    image: DEPARTMENT_VISUAL_MAP['mobile-accessories-electronics'].image,
   },
 ];
-
-function MobileAccessoryStudioTile() {
-  return (
-    <div
-      className="w-full h-full bg-[#EFECE7] flex items-center justify-center"
-      aria-hidden="true"
-    >
-      <svg
-        viewBox="0 0 180 180"
-        className="w-full h-full"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {/* Subtle studio surface shadow */}
-        <ellipse cx="94" cy="128" rx="58" ry="12" fill="#DDD9D1" />
-        <ellipse cx="78" cy="79" rx="34" ry="8" fill="#D8D4CB" />
-        {/* Minimalist coiled charging cable */}
-        <rect
-          x="52"
-          y="96"
-          width="82"
-          height="32"
-          rx="16"
-          fill="#FAF9F7"
-          stroke="#C8C4BC"
-          strokeWidth="2.5"
-        />
-        <rect
-          x="58"
-          y="102"
-          width="70"
-          height="20"
-          rx="10"
-          fill="#EFEDE8"
-          stroke="#D3CFC7"
-          strokeWidth="2"
-        />
-        <rect
-          x="65"
-          y="108"
-          width="56"
-          height="8"
-          rx="4"
-          fill="#FAF9F7"
-          stroke="#D3CFC7"
-          strokeWidth="1.5"
-        />
-        {/* Cable tip */}
-        <rect
-          x="130"
-          y="109"
-          width="11"
-          height="6"
-          rx="1.5"
-          fill="#C9C7C2"
-        />
-        <rect
-          x="118"
-          y="107"
-          width="13"
-          height="10"
-          rx="2"
-          fill="#FAF9F7"
-          stroke="#C8C4BC"
-          strokeWidth="1.5"
-        />
-        {/* Wall adapter prongs */}
-        <rect x="97" y="54" width="16" height="4" rx="1.5" fill="#B5B3AE" />
-        <rect x="97" y="64" width="16" height="4" rx="1.5" fill="#B5B3AE" />
-        {/* White charger body */}
-        <rect
-          x="49"
-          y="46"
-          width="50"
-          height="32"
-          rx="5"
-          fill="#FCFCFA"
-          stroke="#CFCBC3"
-          strokeWidth="2"
-        />
-        <path
-          d="M50 62H98"
-          stroke="#E4E1DA"
-          strokeWidth="1.5"
-        />
-        {/* Subtle side USB slot */}
-        <rect x="57" y="58" width="9" height="4" rx="1" fill="#D5D2CA" />
-      </svg>
-    </div>
-  );
-}
 
 export function CategoryRow() {
   const { categories, navigate } = useStore();
@@ -170,12 +79,12 @@ export function CategoryRow() {
           onClick={() => navigate('/categories')}
           className="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14.5px] font-semibold text-[#C22719] hover:text-[#A61F13] transition-colors whitespace-nowrap shrink-0"
         >
-          <span>View all {categories.length || 16} categories</span>
+          <span>View all<span className="max-sm:sr-only"> {categories.length || 16} categories</span></span>
           <ArrowRight className="w-4 h-4" strokeWidth={2} />
         </button>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3.5 sm:gap-4">
+      <div className="grid items-start grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3.5 sm:gap-4">
         {HOMEPAGE_CATEGORY_TILES.map((tile) => (
           <button
             key={tile.slug}
@@ -184,19 +93,13 @@ export function CategoryRow() {
             className="group text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C22719]"
           >
             <div className="aspect-square w-full overflow-hidden bg-[#F3F1EC] rounded-none">
-              {tile.customVisual === 'mobile' ? (
-                <div className="w-full h-full transition-transform duration-300 group-hover:scale-[1.04]">
-                  <MobileAccessoryStudioTile />
-                </div>
-              ) : (
-                <ProductImage
-                  src={tile.image}
-                  alt={tile.label}
-                  className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04] ${
-                    tile.imageClassName || ''
-                  }`}
-                />
-              )}
+              <ProductImage
+                src={tile.image}
+                alt={tile.label}
+                className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04] ${
+                  tile.imageClassName || ''
+                }`}
+              />
             </div>
             <p className="mt-2.5 text-[13px] sm:text-[13.5px] font-semibold leading-[1.28] text-[#141413] group-hover:text-[#C22719] transition-colors">
               {tile.label}

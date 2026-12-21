@@ -221,6 +221,7 @@ export function DepartmentBrowseDrawer() {
                         className="aspect-square w-full overflow-hidden bg-[#F3F1EC] text-left"
                       >
                         <ProductImage
+                          loading="lazy"
                           src={getLocalProductImage(product)}
                           alt={product.name}
                           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"

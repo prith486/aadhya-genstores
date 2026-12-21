@@ -1,3 +1,4 @@
+import { ProductImage } from '../common/ProductImage';
 import { ArrowRight } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 
@@ -39,7 +40,7 @@ export function ServiceSplitBanners() {
             className="w-full aspect-[4/3] overflow-hidden bg-[#F3F1EC] rounded-none group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C22719]"
             aria-label="Explore personalized gifts"
           >
-            <img
+            <ProductImage
               src="/src/assets/images/promo_custom_mug_1797837465637.jpg"
               alt="Personalized ceramic mug with kraft gift box tied in red ribbon"
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -74,7 +75,7 @@ export function ServiceSplitBanners() {
             className="w-full aspect-[4/3] overflow-hidden bg-[#F3F1EC] rounded-none group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C22719]"
             aria-label="View print and Xerox services"
           >
-            <img
+            <ProductImage
               src="/src/assets/images/promo_print_xerox_1797837468066.jpg"
               alt="Office printer outputting a freshly printed document"
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"

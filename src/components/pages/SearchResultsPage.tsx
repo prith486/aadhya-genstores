@@ -868,7 +868,7 @@ export function SearchResultsPage() {
                       return (
                         <li
                           key={`dept-${d.slug}`}
-                          className="py-4 flex items-center gap-4 sm:gap-6"
+                          className="py-4 grid grid-cols-[5rem_1fr] gap-x-3 gap-y-2 sm:flex sm:items-center sm:gap-6"
                         >
                           <button
                             type="button"
@@ -877,7 +877,7 @@ export function SearchResultsPage() {
                                 ? setEnquiryType(d.serviceModal!)
                                 : navigate(`/categories/${d.slug}`)
                             }
-                            className="w-24 h-24 bg-[#F3F1EC] shrink-0 overflow-hidden"
+                            className="row-span-2 w-20 h-20 sm:w-24 sm:h-24 bg-[#F3F1EC] shrink-0 overflow-hidden"
                           >
                             <ProductImage
                               src={d.image}
@@ -916,12 +916,12 @@ export function SearchResultsPage() {
                     return (
                       <li
                         key={product.id}
-                        className="py-4 flex items-center gap-4 sm:gap-6"
+                        className="py-4 grid grid-cols-[5rem_1fr] gap-x-3 gap-y-2 sm:flex sm:items-center sm:gap-6"
                       >
                         <button
                           type="button"
                           onClick={() => openProduct(product)}
-                          className="w-24 h-24 bg-[#F3F1EC] shrink-0 overflow-hidden"
+                          className="row-span-2 w-20 h-20 sm:w-24 sm:h-24 bg-[#F3F1EC] shrink-0 overflow-hidden"
                         >
                           <ProductImage
                             src={getLocalProductImage(product)}

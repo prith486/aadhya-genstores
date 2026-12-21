@@ -711,7 +711,7 @@ export function CategoryListingPage({ slug }: { slug: string }) {
           {/* 2-Column Editorial Hero */}
           <div className="mt-4 sm:mt-5 grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] items-center gap-6 lg:gap-10 pb-6 sm:pb-7">
             <div>
-              <h1 className="font-display font-extrabold text-[40px] sm:text-[52px] lg:text-[62px] leading-[1.0] tracking-[-0.04em] text-[#0E0E0D]">
+              <h1 className="font-display font-extrabold text-[clamp(30px,9.5vw,40px)] sm:text-[52px] lg:text-[62px] leading-[1.0] tracking-[-0.04em] text-[#0E0E0D]">
                 {meta.heroTitle}
               </h1>
               <p className="mt-3 sm:mt-3.5 text-[16px] sm:text-[19px] text-[#1F1E1C] font-normal">
@@ -922,6 +922,7 @@ export function CategoryListingPage({ slug }: { slug: string }) {
                             className="w-full h-full block text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C22719]"
                           >
                             <ProductImage
+                              loading="lazy"
                               src={getLocalProductImage(product)}
                               alt={product.name}
                               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -975,7 +976,7 @@ export function CategoryListingPage({ slug }: { slug: string }) {
                                 ? `Add ${product.name} to bag`
                                 : `Add ${product.name} to quote bag`
                             }
-                            className="p-1 -mr-1 text-[#111110] hover:text-[#C22719] transition-colors"
+                            className="shrink-0 p-1 sm:-mr-1 text-[#111110] hover:text-[#C22719] transition-colors"
                           >
                             <ShoppingCart
                               className="w-[18px] h-[18px]"
@@ -995,14 +996,15 @@ export function CategoryListingPage({ slug }: { slug: string }) {
                     return (
                       <li
                         key={product.id}
-                        className="py-4 flex items-center gap-4 sm:gap-6"
+                        className="py-4 grid grid-cols-[5rem_1fr] gap-x-3 gap-y-2 sm:flex sm:items-center sm:gap-6"
                       >
                         <button
                           type="button"
                           onClick={() => openProduct(product)}
-                          className="w-24 h-24 sm:w-28 sm:h-28 bg-[#F3F1EC] shrink-0 overflow-hidden"
+                          className="row-span-2 w-20 h-20 sm:w-28 sm:h-28 bg-[#F3F1EC] shrink-0 overflow-hidden"
                         >
                           <ProductImage
+                            loading="lazy"
                             src={getLocalProductImage(product)}
                             alt={product.name}
                             className="w-full h-full object-cover"
@@ -1063,7 +1065,7 @@ export function CategoryListingPage({ slug }: { slug: string }) {
               {totalPages > 1 && (
                 <nav
                   aria-label="Pagination"
-                  className="mt-10 flex items-center justify-center gap-2 sm:gap-3"
+                  className="mt-10 flex items-center justify-center gap-0.5 sm:gap-3"
                 >
                   {safePage > 1 && (
                     <button
@@ -1072,10 +1074,10 @@ export function CategoryListingPage({ slug }: { slug: string }) {
                         setPage(safePage - 1);
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      className="inline-flex items-center gap-1.5 px-2.5 h-9 text-[13.5px] font-semibold text-[#111110] hover:text-[#C22719] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-1 sm:px-2.5 h-9 text-[13.5px] font-semibold text-[#111110] hover:text-[#C22719] transition-colors"
                     >
                       <ArrowLeft className="w-4 h-4" />
-                      <span>Prev</span>
+                      <span className="max-sm:sr-only">Prev</span>
                     </button>
                   )}
 
@@ -1115,9 +1117,9 @@ export function CategoryListingPage({ slug }: { slug: string }) {
                         setPage(safePage + 1);
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      className="inline-flex items-center gap-1.5 px-2.5 h-9 text-[14px] font-bold text-[#111110] hover:text-[#C22719] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-1 sm:px-2.5 h-9 text-[14px] font-bold text-[#111110] hover:text-[#C22719] transition-colors"
                     >
-                      <span>Next</span>
+                      <span className="max-sm:sr-only">Next</span>
                       <ArrowRight className="w-4 h-4" strokeWidth={2} />
                     </button>
                   )}

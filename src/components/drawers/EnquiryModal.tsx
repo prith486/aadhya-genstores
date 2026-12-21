@@ -78,7 +78,7 @@ export function EnquiryModal() {
         }}
       />
 
-      <div className="relative z-10 w-full max-w-[480px] bg-white shadow-2xl p-6 sm:p-7">
+      <div className="relative z-10 w-full max-w-[480px] max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white shadow-2xl p-6 sm:p-7">
         <button
           type="button"
           onClick={() => {

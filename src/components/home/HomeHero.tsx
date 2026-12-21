@@ -1,3 +1,4 @@
+import { ProductImage } from '../common/ProductImage';
 import { ArrowRight } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 
@@ -17,7 +18,7 @@ export function HomeHero() {
           className="hidden md:block absolute inset-0 pointer-events-none select-none overflow-hidden"
           aria-hidden="true"
         >
-          <img
+          <ProductImage
             src="/src/assets/images/hero_adhya_still_life_1797837467254.jpg"
             alt=""
             className="w-full h-full object-cover object-[right_62%]"
@@ -34,7 +35,7 @@ export function HomeHero() {
         {/* Editorial Headline Column */}
         <div className="relative z-10 w-full px-6 sm:px-8 lg:px-10 py-14 sm:py-16 md:py-16 lg:py-20">
           <div className="max-w-[520px] mx-auto md:mx-0 flex flex-col items-center md:items-start text-center md:text-left">
-            <h1 className="font-display font-extrabold text-[44px] sm:text-[56px] lg:text-[72px] leading-[0.98] tracking-[-0.04em] text-[#0E0E0D]">
+            <h1 className="font-display font-extrabold text-[clamp(36px,11.6vw,44px)] sm:text-[56px] md:text-[clamp(44px,6.5vw,56px)] lg:text-[72px] leading-[0.98] tracking-[-0.04em] text-[#0E0E0D]">
               Little things.
               <br />
               Big everyday
@@ -42,7 +43,7 @@ export function HomeHero() {
               joys.
             </h1>
 
-            <p className="mt-5 sm:mt-6 max-w-[340px] md:max-w-[390px] text-[15.5px] sm:text-[16px] leading-[1.52] text-[#2B2A27] font-normal">
+            <p className="mt-5 sm:mt-6 max-w-[340px] md:max-w-[43vw] lg:max-w-[390px] text-[15.5px] sm:text-[16px] leading-[1.52] text-[#2B2A27] font-normal">
               From daily essentials to thoughtful gifts, everything you need in
               one happy store.
             </p>
