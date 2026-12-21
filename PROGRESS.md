@@ -21,6 +21,23 @@
    - **Real Sidebar Filters (`CategoryListingPage`)**: Collapsible `Category` checkboxes with real subcategory counts, dual-thumb brick-red `Price` slider (`₹0 – ₹1,500`), 2×5 `Colour` swatches matching real `specifications.colour` values, `Brand` checkboxes with real recovered counts (`Mfs`, `Mayco Gold`, `Riya Shree`, `Pawan Shree`, etc.), and honest `Availability` filters (`In stock`, `Price listed`, `Confirm with store`), plus mobile filter drawer.
    - **Product Grid, Sorting & Pagination**: 4-column sharp-edged product grid with wishlist hearts, real tabular prices / `Price on request`, cart/quote buttons, grid/list toggle, `Sort by` dropdown, and brick-red active pagination (`16` items per page). Reused cleanly across all 16 departments.
 
+4. **Product Detail Page (`/products/:slug`)** — Reference image: `image_b3486517.png`
+   - **Active Nav State & Breadcrumb**: Highlights parent department in `StoreHeader`; clickable `Home / Department / Subcategory / Product` breadcrumb.
+   - **Gallery & Sticky Purchase Module (`ProductDetailPage`)**: Left thumbnail rail + large sharp-edged main photo using real recovered local `.webp` assets; right sticky purchase module with real category kicker, bold title, configured INR price or `Price on request`, GST/price status note, real sibling colour swatch linking (for multi-colour series like `Stone-Studded Glass Bangles - *`), parsed real size selectors + Indian Bangle Size Guide modal, quantity stepper, brick-red `Add to bag` / `Add for quote`, wishlist heart, `Buy now` / WhatsApp quote link, local PIN code checker anchored to store PIN `560105`, and honest availability/pickup lines.
+   - **Tabs & Related Products**: `Product details` table (SKU, Dept, Subcategory, Brand, Set includes, Colour, Size, GST rate, Price status), `Care instructions`, `Delivery & returns` (authentic store address & hours), 4-column `You may also like` real related products, and `StoreFooter`.
+   - **Site-Wide Wiring**: Every product card, search suggestion, bag item, saved item, and browse drawer card navigates to `/products/:slug`.
+
+5. **Search Results Page (`/search?q=...`)** — Reference image: `image_ab55f75a.png`
+   - **Routing & Header Sync (`StoreContext`, `StoreHeader`)**: History API support for `/search?q=...`, syncing the header search input with the active query and routing Enter submissions and `"View all X results →"` to the Search Results page.
+   - **Header & Tabs (`SearchResultsPage`)**: Breadcrumb (`Home / Search`), bold `Results for “{query}”` title, live result count across matching categories, `Suggested:` quick search links, and underlined tab rail (`All results`, `Products`, `Departments & services`) with `2px` `#C22719` active underline.
+   - **Sidebar Filters & Mobile Drawer**: Collapsible `Department` checkboxes with live counts, dual-thumb brick-red `Price` slider (`₹0 – ₹2,000`), honest `Availability` filters (`In stock`, `Price listed`, `Confirm with store`), clear-all reset, and mobile slide-over filter drawer.
+   - **Results Grid, Sorting & Pagination**: 4-column sharp-edged grid (with grid/list view toggle) displaying matching departments/services (`Explore →` / `Customize →`) alongside real recovered product cards (wishlist heart, INR price or `Price on request`, bag/quote icon button), `Sort by` dropdown (`Relevance`, `Price: Low to High`, `Price: High to Low`, `Name: A–Z`), pagination (`12` per page), empty-state WhatsApp enquiry fallback, and `StoreFooter`.
+
+6. **Wishlist Page (`/wishlist`)** — Reference image: `image_e9a1c013.png`
+   - **Routing & Entry Point (`StoreContext`, `AccountDrawer`)**: Registered `/wishlist` History API route and added a `View wishlist` link inside `AccountDrawer` next to `Saved items (N)`.
+   - **Header Row (`WishlistPage`)**: Breadcrumb (`Home / Wishlist`), bold `Your wishlist` title, live saved item count, and right-aligned underlined `Continue shopping →` link to `/categories`.
+   - **3-Column Saved Items Grid**: Sharp-edged square product cards using real local `.webp` assets, top-right filled red heart remove button, product title, real INR price or `Price on request`, concise `|`-separated recovered specifications (pack/size/colour/brand/SKU), honest availability dot (`In stock` vs `Confirm availability with store`), full-width outlined `Add to bag` / `Add for quote` button aligned across rows, centered underlined `Remove` action, loading skeletons, empty state with CTAs to `/categories` and Bangles & accessories, and `StoreFooter`.
+
 ## Interactive Drawers & Modals (Shared)
 - `BagDrawer` — Persistent `localStorage` shopping/quote bag, quantity steppers, configured subtotal vs quote-required count, WhatsApp confirmation link (`7676997703`).
 - `CategoriesDrawer` — All 16 departments and 87 subcategories with live product counts.
@@ -35,7 +52,7 @@
 - `src/context/StoreContext.tsx` — Centralized store state, persistent bag/wishlist, and drawer/modal controls.
 
 ## Pending Pages (Awaiting Reference Images)
-- Approximately 17 remaining reference pages (e.g., Full Categories Directory, Category/Subcategory Listing Page, Product Detail Page, Search Results, Cart, Checkout, Account/Auth, Orders, Wishlist, Printing & Xerox Services, Customized Gifts, Wholesale/Bulk Quotes, Offers/Deals, About, Contact, Policy pages).
+- Approximately 12 remaining reference pages (e.g., Cart, Checkout, Account/Auth, Orders, Printing & Xerox Services, Customized Gifts, Wholesale/Bulk Quotes, Offers/Deals, About, Contact, Policy pages).
 
 ## Known Gaps / Configuration Pending
 - Original `/images/adhya-logo.png`, 5 studio SVGs (`beauty.svg`, `custom.svg`, `mobile.svg`, `paper.svg`, `printing.svg`), and 11 `.woff2` fonts were not present in `/public/assets/aistudio/`. The `adhya.` wordmark is reproduced typographically in `Plus Jakarta Sans`.

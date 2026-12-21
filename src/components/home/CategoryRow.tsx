@@ -157,10 +157,10 @@ export function CategoryRow() {
       aria-labelledby="shop-by-category-heading"
       className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 pt-10 sm:pt-12 pb-8 sm:pb-10"
     >
-      <div className="flex items-baseline justify-between gap-4 mb-5 sm:mb-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 mb-5 sm:mb-6">
         <h2
           id="shop-by-category-heading"
-          className="font-display font-extrabold text-[26px] sm:text-[34px] leading-[1.08] tracking-[-0.03em] text-[#111110]"
+          className="font-display font-extrabold text-[24px] sm:text-[34px] leading-[1.08] tracking-[-0.03em] text-[#111110]"
         >
           Shop by category
         </h2>

@@ -161,6 +161,15 @@ export function StoreFooter() {
                   Offers
                 </button>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigate('/wishlist')}
+                  className="hover:text-[#C22719] transition-colors"
+                >
+                  Wishlist
+                </button>
+              </li>
             </ul>
           </div>
 

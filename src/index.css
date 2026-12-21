@@ -86,3 +86,187 @@
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
+/* First-load Ink-Line Wordmark Intro Reveal */
+@keyframes adhya-letter-rise {
+  0% {
+    transform: translateY(115%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes adhya-dot-pop {
+  0% {
+    transform: translateY(-14px) scale(0);
+    opacity: 0;
+  }
+  65% {
+    transform: translateY(2px) scale(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes adhya-rule-draw {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes adhya-sub-fade {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+    letter-spacing: 0.34em;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+    letter-spacing: 0.24em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adhya-intro-letter,
+  .adhya-intro-dot,
+  .adhya-intro-rule,
+  .adhya-intro-sub {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Hyper-tactile realistic primary button (beveled glass sheen + hover sweep) */
+.adhya-btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 130, 112, 0.34) 0%, rgba(255, 130, 112, 0) 58%),
+    linear-gradient(180deg, #e03b2a 0%, #c8291b 46%, #a61c10 100%);
+  border: 0;
+  border-radius: 11px;
+  color: #ffffff;
+  text-shadow: 0 1px 1.5px rgba(72, 8, 4, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 2px 6px rgba(255, 210, 204, 0.16),
+    inset 0 -2px 0 rgba(78, 8, 4, 0.44),
+    0 0 0 1px rgba(124, 15, 7, 0.52),
+    0 2px 3px rgba(17, 17, 16, 0.2),
+    0 8px 18px -5px rgba(194, 39, 25, 0.48),
+    0 18px 34px -14px rgba(194, 39, 25, 0.36);
+  transition:
+    transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 180ms ease;
+}
+
+/* Soft upper glass highlight */
+.adhya-btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 1px 1px 52% 1px;
+  border-radius: 10px 10px 45% 45%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Animated diagonal specular light sweep on hover */
+.adhya-btn-primary::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -40%;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  transition: transform 0ms linear;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.adhya-btn-primary > * {
+  position: relative;
+  z-index: 2;
+}
+
+.adhya-btn-primary:hover {
+  transform: translateY(-2.5px) scale(1.018);
+  filter: brightness(1.05) saturate(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.56),
+    inset 0 2px 8px rgba(255, 224, 218, 0.2),
+    inset 0 -2px 0 rgba(78, 8, 4, 0.46),
+    0 0 0 1px rgba(124, 15, 7, 0.56),
+    0 4px 8px rgba(17, 17, 16, 0.2),
+    0 14px 28px -6px rgba(194, 39, 25, 0.56),
+    0 24px 44px -14px rgba(194, 39, 25, 0.42);
+}
+
+.adhya-btn-primary:hover::after {
+  transform: translateX(460%) skewX(-20deg);
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.adhya-btn-primary:active {
+  transform: translateY(1px) scale(0.975);
+  filter: brightness(0.95);
+  box-shadow:
+    inset 0 2px 5px rgba(62, 6, 2, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 1px rgba(112, 12, 5, 0.62),
+    0 1px 2px rgba(17, 17, 16, 0.22),
+    0 4px 10px -4px rgba(194, 39, 25, 0.42);
+  transition:
+    transform 90ms ease-out,
+    box-shadow 90ms ease-out;
+}
+
+.adhya-btn-primary:focus-visible {
+  outline: 2px solid #c22719;
+  outline-offset: 3px;
+}
+
+/* Smaller lifted accent state for active pagination / size chips */
+.adhya-chip-active {
+  background: linear-gradient(180deg, #df3827 0%, #c22719 52%, #a11b0f 100%);
+  border: 1px solid rgba(124, 15, 7, 0.5);
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgba(72, 8, 4, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1.5px 0 rgba(78, 8, 4, 0.36),
+    0 2px 6px -1px rgba(194, 39, 25, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adhya-btn-primary,
+  .adhya-btn-primary::after {
+    transition: none !important;
+  }
+}
+

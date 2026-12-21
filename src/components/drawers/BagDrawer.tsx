@@ -21,7 +21,7 @@ export function BagDrawer() {
     removeFromBag,
     clearBag,
     settings,
-    setActiveProduct,
+    openProduct,
   } = useStore();
 
   if (!isBagOpen) return null;
@@ -96,7 +96,7 @@ export function BagDrawer() {
               <button
                 type="button"
                 onClick={() => setBagOpen(false)}
-                className="mt-6 px-5 py-2.5 bg-[#C22719] hover:bg-[#A61F13] text-white text-[13.5px] font-semibold rounded-[3px] transition-colors"
+                className="adhya-btn-primary mt-6 px-5 py-2.5 text-[13.5px] font-semibold"
               >
                 Continue shopping
               </button>
@@ -114,7 +114,7 @@ export function BagDrawer() {
                       type="button"
                       onClick={() => {
                         setBagOpen(false);
-                        setActiveProduct(item.product);
+                        openProduct(item.product);
                       }}
                       className="w-20 h-20 bg-[#F3F1EC] shrink-0 overflow-hidden"
                     >
@@ -131,7 +131,7 @@ export function BagDrawer() {
                           type="button"
                           onClick={() => {
                             setBagOpen(false);
-                            setActiveProduct(item.product);
+                            openProduct(item.product);
                           }}
                           className="text-left text-[13.5px] font-semibold text-[#111110] hover:text-[#C22719] line-clamp-2 leading-snug"
                         >
@@ -228,7 +228,7 @@ export function BagDrawer() {
               href={getWhatsAppUrl(whatsappNumber, orderMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center bg-[#C22719] hover:bg-[#A61F13] text-white font-semibold text-[14px] py-3 px-4 rounded-[3px] transition-colors"
+              className="adhya-btn-primary w-full inline-flex items-center justify-center font-semibold text-[14px] py-3 px-4"
             >
               Confirm availability on WhatsApp
             </a>

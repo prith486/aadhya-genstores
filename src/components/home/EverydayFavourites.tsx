@@ -12,7 +12,7 @@ import { ProductImage } from '../common/ProductImage';
 const EVERYDAY_FAVOURITE_IDS = [240, 380, 389, 247];
 
 export function EverydayFavourites() {
-  const { products, loading, addToBag, setActiveProduct } = useStore();
+  const { products, loading, addToBag, openProduct } = useStore();
 
   const favouriteProducts = useMemo(() => {
     if (products.length === 0) return [];
@@ -54,7 +54,7 @@ export function EverydayFavourites() {
               <article key={product.id} className="group flex flex-col">
                 <button
                   type="button"
-                  onClick={() => setActiveProduct(product)}
+                  onClick={() => openProduct(product)}
                   className="aspect-square w-full overflow-hidden bg-[#F3F1EC] rounded-none text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C22719]"
                 >
                   <ProductImage
@@ -66,7 +66,7 @@ export function EverydayFavourites() {
 
                 <button
                   type="button"
-                  onClick={() => setActiveProduct(product)}
+                  onClick={() => openProduct(product)}
                   className="mt-3 text-left text-[13.5px] sm:text-[14px] font-semibold leading-[1.32] text-[#141413] hover:text-[#C22719] transition-colors line-clamp-2 min-h-[2.64em]"
                 >
                   {product.name}

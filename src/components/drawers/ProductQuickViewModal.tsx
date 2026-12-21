@@ -147,7 +147,7 @@ export function ProductQuickViewModal() {
                   addToBag(activeProduct, 1);
                   setActiveProduct(null);
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-2 bg-[#C22719] hover:bg-[#A61F13] text-white font-semibold text-[14px] py-3 px-4 rounded-[3px] transition-colors"
+                className="adhya-btn-primary flex-1 inline-flex items-center justify-center gap-2 font-semibold text-[14px] py-3 px-4"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>{priced ? 'Add to bag' : 'Add for quote'}</span>

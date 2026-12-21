@@ -24,7 +24,11 @@ export type AppRoute = string;
 interface StoreContextValue {
   route: AppRoute;
   activeCategorySlug: string | null;
+  activeProductSlug: string | null;
+  searchQuery: string;
   navigate: (path: string) => void;
+  openProduct: (product: Product) => void;
+  openSearch: (query: string) => void;
 
   settings: StoreSettings | null;
   categories: Category[];
@@ -88,17 +92,35 @@ function readLocalJson<T>(key: string, fallback: T): T {
 function readCurrentRoute(): AppRoute {
   if (typeof window === 'undefined') return '/';
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
-  if (path === '/categories' || path.startsWith('/categories/')) {
+  if (
+    path === '/categories' ||
+    path === '/search' ||
+    path === '/wishlist' ||
+    path.startsWith('/categories/') ||
+    path.startsWith('/products/')
+  ) {
     return path;
   }
   return '/';
 }
 
+function readSearchQuery(): string {
+  if (typeof window === 'undefined') return '';
+  return new URLSearchParams(window.location.search).get('q') || '';
+}
+
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [route, setRoute] = useState<AppRoute>(() => readCurrentRoute());
+  const [searchQuery, setSearchQuery] = useState<string>(() => readSearchQuery());
   const activeCategorySlug = useMemo(() => {
     if (route.startsWith('/categories/')) {
       return decodeURIComponent(route.slice('/categories/'.length)).split('/')[0] || null;
+    }
+    return null;
+  }, [route]);
+  const activeProductSlug = useMemo(() => {
+    if (route.startsWith('/products/')) {
+      return decodeURIComponent(route.slice('/products/'.length)).split('/')[0] || null;
     }
     return null;
   }, [route]);
@@ -128,15 +150,39 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const navigate = useCallback((path: string) => {
     const normalized = path.replace(/\/+$/, '') || '/';
-    if (window.location.pathname !== normalized) {
+    if (window.location.pathname + window.location.search !== normalized) {
       window.history.pushState({}, '', normalized);
     }
     setRoute(normalized);
+    setSearchQuery('');
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
+  const openSearch = useCallback((q: string) => {
+    const trimmed = q.trim();
+    const target = trimmed
+      ? `/search?q=${encodeURIComponent(trimmed)}`
+      : '/search';
+    if (window.location.pathname + window.location.search !== target) {
+      window.history.pushState({}, '', target);
+    }
+    setRoute('/search');
+    setSearchQuery(trimmed);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const openProduct = useCallback(
+    (product: Product) => {
+      navigate(`/products/${encodeURIComponent(product.slug)}`);
+    },
+    [navigate]
+  );
+
   useEffect(() => {
-    const onPopState = () => setRoute(readCurrentRoute());
+    const onPopState = () => {
+      setRoute(readCurrentRoute());
+      setSearchQuery(readSearchQuery());
+    };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
@@ -320,7 +366,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     () => ({
       route,
       activeCategorySlug,
+      activeProductSlug,
+      searchQuery,
       navigate,
+      openProduct,
+      openSearch,
       settings,
       categories,
       products,
@@ -357,7 +407,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [
       route,
       activeCategorySlug,
+      activeProductSlug,
+      searchQuery,
       navigate,
+      openProduct,
+      openSearch,
       settings,
       categories,
       products,

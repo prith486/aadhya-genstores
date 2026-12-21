@@ -7,6 +7,9 @@ import { EverydayFavourites } from './components/home/EverydayFavourites';
 import { ServiceSplitBanners } from './components/home/ServiceSplitBanners';
 import { AllCategoriesPage } from './components/pages/AllCategoriesPage';
 import { CategoryListingPage } from './components/pages/CategoryListingPage';
+import { ProductDetailPage } from './components/pages/ProductDetailPage';
+import { SearchResultsPage } from './components/pages/SearchResultsPage';
+import { WishlistPage } from './components/pages/WishlistPage';
 import { BagDrawer } from './components/drawers/BagDrawer';
 import { CategoriesDrawer } from './components/drawers/CategoriesDrawer';
 import { DepartmentBrowseDrawer } from './components/drawers/DepartmentBrowseDrawer';
@@ -14,9 +17,10 @@ import { ProductQuickViewModal } from './components/drawers/ProductQuickViewModa
 import { AccountDrawer } from './components/drawers/AccountDrawer';
 import { EnquiryModal } from './components/drawers/EnquiryModal';
 import { ToastNotice } from './components/common/ToastNotice';
+import { IntroSplash } from './components/common/IntroSplash';
 
 function AppShell() {
-  const { route, activeCategorySlug, error } = useStore();
+  const { route, activeCategorySlug, activeProductSlug, error } = useStore();
 
   return (
     <div className="min-h-screen bg-white text-[#111110] flex flex-col">
@@ -32,8 +36,14 @@ function AppShell() {
         </div>
       )}
 
-      {activeCategorySlug ? (
+      {activeProductSlug ? (
+        <ProductDetailPage slug={activeProductSlug} />
+      ) : activeCategorySlug ? (
         <CategoryListingPage slug={activeCategorySlug} />
+      ) : route === '/search' ? (
+        <SearchResultsPage />
+      ) : route === '/wishlist' ? (
+        <WishlistPage />
       ) : route === '/categories' ? (
         <AllCategoriesPage />
       ) : (
@@ -53,6 +63,7 @@ function AppShell() {
       <AccountDrawer />
       <EnquiryModal />
       <ToastNotice />
+      <IntroSplash />
     </div>
   );
 }

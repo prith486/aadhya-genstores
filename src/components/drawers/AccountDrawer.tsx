@@ -13,7 +13,8 @@ export function AccountDrawer() {
     wishlistIds,
     products,
     toggleWishlist,
-    setActiveProduct,
+    openProduct,
+    navigate,
     settings,
   } = useStore();
 
@@ -66,6 +67,16 @@ export function AccountDrawer() {
                 <Heart className="w-4 h-4 text-[#C22719]" />
                 <span>Saved items ({savedProducts.length})</span>
               </h3>
+              <button
+                type="button"
+                onClick={() => {
+                  setAccountOpen(false);
+                  navigate('/wishlist');
+                }}
+                className="text-[12.5px] font-medium text-[#111110] underline underline-offset-4 hover:text-[#C22719] transition-colors"
+              >
+                View wishlist
+              </button>
             </div>
 
             {savedProducts.length === 0 ? (
@@ -80,7 +91,7 @@ export function AccountDrawer() {
                       type="button"
                       onClick={() => {
                         setAccountOpen(false);
-                        setActiveProduct(p);
+                        openProduct(p);
                       }}
                       className="w-14 h-14 bg-[#F3F1EC] shrink-0 overflow-hidden"
                     >
@@ -95,7 +106,7 @@ export function AccountDrawer() {
                         type="button"
                         onClick={() => {
                           setAccountOpen(false);
-                          setActiveProduct(p);
+                          openProduct(p);
                         }}
                         className="text-left text-[13px] font-semibold text-[#111110] hover:text-[#C22719] line-clamp-1"
                       >

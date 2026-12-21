@@ -18,7 +18,7 @@ export function DepartmentBrowseDrawer() {
     products,
     selections,
     addToBag,
-    setActiveProduct,
+    openProduct,
     settings,
   } = useStore();
 
@@ -200,7 +200,7 @@ export function DepartmentBrowseDrawer() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center justify-center px-5 py-2.5 bg-[#C22719] hover:bg-[#A61F13] text-white text-[13.5px] font-semibold rounded-[3px] transition-colors"
+                className="adhya-btn-primary mt-5 inline-flex items-center justify-center px-5 py-2.5 text-[13.5px] font-semibold"
               >
                 Enquire on WhatsApp
               </a>
@@ -214,7 +214,10 @@ export function DepartmentBrowseDrawer() {
                     <article key={product.id} className="group flex flex-col">
                       <button
                         type="button"
-                        onClick={() => setActiveProduct(product)}
+                        onClick={() => {
+                          closeBrowse();
+                          openProduct(product);
+                        }}
                         className="aspect-square w-full overflow-hidden bg-[#F3F1EC] text-left"
                       >
                         <ProductImage
@@ -226,7 +229,10 @@ export function DepartmentBrowseDrawer() {
 
                       <button
                         type="button"
-                        onClick={() => setActiveProduct(product)}
+                        onClick={() => {
+                          closeBrowse();
+                          openProduct(product);
+                        }}
                         className="mt-2.5 text-left text-[13px] font-semibold leading-[1.3] text-[#141413] hover:text-[#C22719] line-clamp-2 min-h-[2.6em]"
                       >
                         {product.name}

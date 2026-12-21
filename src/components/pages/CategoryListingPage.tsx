@@ -136,7 +136,7 @@ export function CategoryListingPage({ slug }: { slug: string }) {
     addToBag,
     toggleWishlist,
     isWishlisted,
-    setActiveProduct,
+    openProduct,
     setEnquiryType,
   } = useStore();
 
@@ -881,7 +881,7 @@ export function CategoryListingPage({ slug }: { slug: string }) {
                       <button
                         type="button"
                         onClick={clearAllFilters}
-                        className="px-5 py-2.5 bg-[#C22719] hover:bg-[#A61F13] text-white text-[13.5px] font-semibold rounded-[3px] transition-colors"
+                        className="adhya-btn-primary px-5 py-2.5 text-[13.5px] font-semibold"
                       >
                         Clear all filters
                       </button>
@@ -889,7 +889,7 @@ export function CategoryListingPage({ slug }: { slug: string }) {
                       <button
                         type="button"
                         onClick={() => setEnquiryType(meta.serviceModal!)}
-                        className="px-5 py-2.5 bg-[#C22719] hover:bg-[#A61F13] text-white text-[13.5px] font-semibold rounded-[3px] transition-colors"
+                        className="adhya-btn-primary px-5 py-2.5 text-[13.5px] font-semibold"
                       >
                         Request service quote
                       </button>
@@ -918,7 +918,7 @@ export function CategoryListingPage({ slug }: { slug: string }) {
                         <div className="relative aspect-square w-full overflow-hidden bg-[#F3F1EC] rounded-none">
                           <button
                             type="button"
-                            onClick={() => setActiveProduct(product)}
+                            onClick={() => openProduct(product)}
                             className="w-full h-full block text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C22719]"
                           >
                             <ProductImage
@@ -950,7 +950,7 @@ export function CategoryListingPage({ slug }: { slug: string }) {
 
                         <button
                           type="button"
-                          onClick={() => setActiveProduct(product)}
+                          onClick={() => openProduct(product)}
                           className="mt-2.5 text-left text-[13.5px] sm:text-[14px] font-bold leading-[1.3] text-[#111110] hover:text-[#C22719] transition-colors line-clamp-2 min-h-[2.6em]"
                         >
                           {product.name}
@@ -999,7 +999,7 @@ export function CategoryListingPage({ slug }: { slug: string }) {
                       >
                         <button
                           type="button"
-                          onClick={() => setActiveProduct(product)}
+                          onClick={() => openProduct(product)}
                           className="w-24 h-24 sm:w-28 sm:h-28 bg-[#F3F1EC] shrink-0 overflow-hidden"
                         >
                           <ProductImage
@@ -1012,7 +1012,7 @@ export function CategoryListingPage({ slug }: { slug: string }) {
                         <div className="flex-1 min-w-0">
                           <button
                             type="button"
-                            onClick={() => setActiveProduct(product)}
+                            onClick={() => openProduct(product)}
                             className="text-left text-[15px] font-bold text-[#111110] hover:text-[#C22719] line-clamp-2"
                           >
                             {product.name}
@@ -1048,7 +1048,7 @@ export function CategoryListingPage({ slug }: { slug: string }) {
                           <button
                             type="button"
                             onClick={() => addToBag(product, 1)}
-                            className="px-4 py-2 bg-[#C22719] hover:bg-[#A61F13] text-white text-[13px] font-semibold rounded-[3px] whitespace-nowrap"
+                            className="adhya-btn-primary px-4 py-2 text-[13px] font-semibold whitespace-nowrap"
                           >
                             {priced ? 'Add to bag' : 'Quote'}
                           </button>
@@ -1097,9 +1097,9 @@ export function CategoryListingPage({ slug }: { slug: string }) {
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
                           aria-current={token === safePage ? 'page' : undefined}
-                          className={`w-9 h-9 text-[14px] font-bold tabular-nums rounded-[4px] transition-colors ${
+                          className={`w-9 h-9 text-[14px] font-bold tabular-nums rounded-[7px] transition-all ${
                             token === safePage
-                              ? 'bg-[#C22719] text-white'
+                              ? 'adhya-chip-active'
                               : 'text-[#111110] hover:bg-[#F3F1EC]'
                           }`}
                         >
@@ -1155,7 +1155,7 @@ export function CategoryListingPage({ slug }: { slug: string }) {
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(false)}
-              className="mt-6 w-full py-3 bg-[#C22719] text-white text-[14px] font-semibold rounded-[3px]"
+              className="adhya-btn-primary mt-6 w-full py-3 text-[14px] font-semibold"
             >
               Show {filteredProducts.length} products
             </button>

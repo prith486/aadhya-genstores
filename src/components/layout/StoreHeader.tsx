@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronDown,
+  Heart,
   Menu,
   Search,
   ShoppingBag,
@@ -18,18 +19,28 @@ export function StoreHeader() {
   const {
     route,
     activeCategorySlug,
+    activeProductSlug,
+    searchQuery,
     navigate,
+    openProduct,
+    openSearch,
     categories,
     products,
     bagCount,
+    wishlistIds,
     setBagOpen,
     setAccountOpen,
-    setActiveProduct,
     openBrowse,
     setEnquiryType,
   } = useStore();
 
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(searchQuery);
+
+  useEffect(() => {
+    if (route === '/search') {
+      setQuery(searchQuery);
+    }
+  }, [route, searchQuery]);
   const [searchFocused, setSearchFocused] = useState(false);
   const [shopAllOpen, setShopAllOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -87,6 +98,14 @@ export function StoreHeader() {
       .slice(0, 6);
   }, [products, query]);
 
+  const activeNavDepartmentSlug = useMemo(() => {
+    if (activeCategorySlug) return activeCategorySlug;
+    if (activeProductSlug) {
+      return products.find((p) => p.slug === activeProductSlug)?.category_slug || null;
+    }
+    return null;
+  }, [activeCategorySlug, activeProductSlug, products]);
+
   const totalMatches = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
     if (!trimmed) return 0;
@@ -110,12 +129,7 @@ export function StoreHeader() {
     const trimmed = query.trim();
     if (!trimmed) return;
     setSearchFocused(false);
-    openBrowse({
-      title: `Search: "${trimmed}"`,
-      subtitle: `${totalMatches} matching items from our catalogue`,
-      mode: 'search',
-      query: trimmed,
-    });
+    openSearch(trimmed);
   };
 
   const navItems: Array<{
@@ -252,7 +266,7 @@ export function StoreHeader() {
                           type="button"
                           onClick={() => {
                             setSearchFocused(false);
-                            setActiveProduct(product);
+                            openProduct(product);
                           }}
                           className="w-full flex items-center gap-3.5 px-3.5 py-2.5 text-left hover:bg-[#F7F6F2] transition-colors"
                         >
@@ -282,12 +296,7 @@ export function StoreHeader() {
                       onClick={() => {
                         const trimmed = query.trim();
                         setSearchFocused(false);
-                        openBrowse({
-                          title: `Search: "${trimmed}"`,
-                          subtitle: `${totalMatches} matching items from our catalogue`,
-                          mode: 'search',
-                          query: trimmed,
-                        });
+                        openSearch(trimmed);
                       }}
                       className="w-full py-2.5 text-[13px] font-semibold text-[#C22719] border-t border-[#ECEBE6] hover:bg-[#FAF9F6] transition-colors"
                     >
@@ -301,11 +310,11 @@ export function StoreHeader() {
         </div>
 
         {/* Utility Actions */}
-        <div className="flex items-center gap-4 sm:gap-7 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-7 shrink-0">
           <button
             type="button"
             onClick={() => setAccountOpen(true)}
-            className="flex items-center gap-2 text-[14px] font-medium text-[#111110] hover:text-[#C22719] transition-colors whitespace-nowrap shrink-0 py-2"
+            className="flex items-center gap-2 text-[14px] font-medium text-[#111110] hover:text-[#C22719] transition-colors whitespace-nowrap shrink-0 p-1.5 sm:px-0 sm:py-2"
             aria-label="Account"
           >
             <User className="w-[19px] h-[19px]" strokeWidth={1.65} />
@@ -314,8 +323,32 @@ export function StoreHeader() {
 
           <button
             type="button"
+            onClick={() => navigate('/wishlist')}
+            className={`flex items-center gap-2 text-[14px] font-medium transition-colors whitespace-nowrap shrink-0 p-1.5 sm:px-0 sm:py-2 relative ${
+              route === '/wishlist'
+                ? 'text-[#C22719]'
+                : 'text-[#111110] hover:text-[#C22719]'
+            }`}
+            aria-label={`Wishlist${wishlistIds.length > 0 ? `, ${wishlistIds.length} saved items` : ''}`}
+          >
+            <Heart
+              className={`w-[19px] h-[19px] ${
+                route === '/wishlist' ? 'fill-[#C22719]' : ''
+              }`}
+              strokeWidth={1.65}
+            />
+            <span className="hidden sm:inline">Wishlist</span>
+            {wishlistIds.length > 0 && (
+              <span className="text-[11px] font-bold tabular-nums bg-[#C22719] text-white min-w-[18px] h-[18px] px-1 rounded-full inline-flex items-center justify-center leading-none">
+                {wishlistIds.length}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
             onClick={() => setBagOpen(true)}
-            className="flex items-center gap-2 text-[14px] font-medium text-[#111110] hover:text-[#C22719] transition-colors whitespace-nowrap shrink-0 py-2 relative"
+            className="flex items-center gap-2 text-[14px] font-medium text-[#111110] hover:text-[#C22719] transition-colors whitespace-nowrap shrink-0 p-1.5 sm:px-0 sm:py-2 relative"
             aria-label={`Shopping bag${bagCount > 0 ? `, ${bagCount} items` : ''}`}
           >
             <ShoppingBag className="w-[19px] h-[19px]" strokeWidth={1.65} />
@@ -434,7 +467,7 @@ export function StoreHeader() {
 
           {navItems.map((item) => {
             const isActive = Boolean(
-              item.slug && activeCategorySlug === item.slug
+              item.slug && activeNavDepartmentSlug === item.slug
             );
             return (
               <button
