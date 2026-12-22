@@ -49,7 +49,7 @@ export function AccountDrawer() {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+        <div data-lenis-prevent className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
           <div className="border border-[#E5E4DF] p-4 bg-[#FAF9F6]">
             <p className="text-[13.5px] font-semibold text-[#111110]">
               Customer Sign-In Coming with Account Page

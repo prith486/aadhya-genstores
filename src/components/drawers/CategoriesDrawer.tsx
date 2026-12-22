@@ -44,7 +44,7 @@ export function CategoriesDrawer() {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-5 divide-y divide-[#ECEBE6]">
+        <div data-lenis-prevent className="flex-1 overflow-y-auto px-6 py-5 divide-y divide-[#ECEBE6]">
           {categories.map((cat) => (
             <div key={cat.id} className="py-5 first:pt-1">
               <div className="flex items-baseline justify-between gap-4">

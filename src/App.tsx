@@ -1,8 +1,13 @@
 import { StoreProvider, useStore } from './context/StoreContext';
 import { StoreHeader } from './components/layout/StoreHeader';
+import { StoreFooter } from './components/layout/StoreFooter';
+import { MobileBottomNav } from './components/layout/MobileBottomNav';
 import { HomeHero } from './components/home/HomeHero';
 import { TrustStrip } from './components/home/TrustStrip';
-import { CategoryRow } from './components/home/CategoryRow';
+import {
+  CategoryRow,
+  MobileConvenienceBanner,
+} from './components/home/CategoryRow';
 import { EverydayFavourites } from './components/home/EverydayFavourites';
 import { ServiceSplitBanners } from './components/home/ServiceSplitBanners';
 import { AllCategoriesPage } from './components/pages/AllCategoriesPage';
@@ -18,12 +23,13 @@ import { AccountDrawer } from './components/drawers/AccountDrawer';
 import { EnquiryModal } from './components/drawers/EnquiryModal';
 import { ToastNotice } from './components/common/ToastNotice';
 import { IntroSplash } from './components/common/IntroSplash';
+import { SmoothScroll } from './components/common/SmoothScroll';
 
 function AppShell() {
   const { route, activeCategorySlug, activeProductSlug, error } = useStore();
 
   return (
-    <div className="min-h-screen bg-white text-[#111110] flex flex-col">
+    <div className="min-h-screen bg-white text-[#111110] flex flex-col pb-[56px] md:pb-0">
       <StoreHeader />
 
       {error && (
@@ -47,13 +53,22 @@ function AppShell() {
       ) : route === '/categories' ? (
         <AllCategoriesPage />
       ) : (
-        <main className="flex-1">
-          <HomeHero />
-          <TrustStrip />
-          <CategoryRow />
-          <EverydayFavourites />
-          <ServiceSplitBanners />
-        </main>
+        <>
+          <main className="flex-1">
+            {/* Mobile-only first-screen frame: keeps Hero + Trust Strip + 4 category cards balanced above the bottom bar; promo banner starts on scroll */}
+            <div className="flex flex-col min-h-[calc(100svh-164px-env(safe-area-inset-bottom))] sm:min-h-[calc(100svh-184px-env(safe-area-inset-bottom))] md:min-h-0 md:block bg-[#FCF8F1] md:bg-transparent">
+              <HomeHero />
+              <div className="mt-auto shrink-0 flex flex-col md:contents">
+                <TrustStrip />
+                <CategoryRow />
+              </div>
+            </div>
+            <MobileConvenienceBanner />
+            <EverydayFavourites />
+            <ServiceSplitBanners />
+          </main>
+          <StoreFooter />
+        </>
       )}
 
       <BagDrawer />
@@ -64,6 +79,8 @@ function AppShell() {
       <EnquiryModal />
       <ToastNotice />
       <IntroSplash />
+      <SmoothScroll />
+      <MobileBottomNav />
     </div>
   );
 }

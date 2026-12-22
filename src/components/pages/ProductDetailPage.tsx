@@ -415,9 +415,16 @@ export function ProductDetailPage({ slug }: { slug: string }) {
                     {formatProductPrice(product)}
                   </span>
                   {priced && product.mrp > product.selling_price && (
-                    <span className="text-[16px] text-[#7A7872] line-through tabular-nums">
-                      ₹{product.mrp}
-                    </span>
+                    <>
+                      <span className="text-[16px] text-[#7A7872] line-through tabular-nums">
+                        ₹{product.mrp}
+                      </span>
+                      {product.discount_percentage > 0 && (
+                        <span className="text-[13.5px] font-bold text-[#C22719] tabular-nums">
+                          {product.discount_percentage}% off
+                        </span>
+                      )}
+                    </>
                   )}
                 </div>
                 <p className="text-[12.5px] text-[#555450] mt-0.5">

@@ -1,4 +1,10 @@
-import { ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  CircleEllipsis,
+  Gift,
+  PencilRuler,
+  ShoppingBag,
+} from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { ProductImage } from '../common/ProductImage';
 
@@ -54,6 +60,29 @@ const HOMEPAGE_CATEGORY_TILES: CategoryTile[] = [
   },
 ];
 
+const MOBILE_ICON_CATEGORIES = [
+  {
+    label: 'Bangles',
+    icon: ShoppingBag,
+    to: '/categories/bangles-fashion-accessories',
+  },
+  {
+    label: 'Gifts',
+    icon: Gift,
+    to: '/categories/customized-gifts-photo-printing',
+  },
+  {
+    label: 'Stationery',
+    icon: PencilRuler,
+    to: '/categories/stationery-writing-materials',
+  },
+  {
+    label: 'More',
+    icon: CircleEllipsis,
+    to: '/categories',
+  },
+];
+
 function MobileAccessoryStudioTile() {
   return (
     <div
@@ -66,10 +95,8 @@ function MobileAccessoryStudioTile() {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* Subtle studio surface shadow */}
         <ellipse cx="94" cy="128" rx="58" ry="12" fill="#DDD9D1" />
         <ellipse cx="78" cy="79" rx="34" ry="8" fill="#D8D4CB" />
-        {/* Minimalist coiled charging cable */}
         <rect
           x="52"
           y="96"
@@ -100,15 +127,7 @@ function MobileAccessoryStudioTile() {
           stroke="#D3CFC7"
           strokeWidth="1.5"
         />
-        {/* Cable tip */}
-        <rect
-          x="130"
-          y="109"
-          width="11"
-          height="6"
-          rx="1.5"
-          fill="#C9C7C2"
-        />
+        <rect x="130" y="109" width="11" height="6" rx="1.5" fill="#C9C7C2" />
         <rect
           x="118"
           y="107"
@@ -119,10 +138,8 @@ function MobileAccessoryStudioTile() {
           stroke="#C8C4BC"
           strokeWidth="1.5"
         />
-        {/* Wall adapter prongs */}
         <rect x="97" y="54" width="16" height="4" rx="1.5" fill="#B5B3AE" />
         <rect x="97" y="64" width="16" height="4" rx="1.5" fill="#B5B3AE" />
-        {/* White charger body */}
         <rect
           x="49"
           y="46"
@@ -133,12 +150,7 @@ function MobileAccessoryStudioTile() {
           stroke="#CFCBC3"
           strokeWidth="2"
         />
-        <path
-          d="M50 62H98"
-          stroke="#E4E1DA"
-          strokeWidth="1.5"
-        />
-        {/* Subtle side USB slot */}
+        <path d="M50 62H98" stroke="#E4E1DA" strokeWidth="1.5" />
         <rect x="57" y="58" width="9" height="4" rx="1" fill="#D5D2CA" />
       </svg>
     </div>
@@ -155,55 +167,149 @@ export function CategoryRow() {
   return (
     <section
       aria-labelledby="shop-by-category-heading"
-      className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 pt-10 sm:pt-12 pb-8 sm:pb-10"
+      className="w-full bg-[#FCF8F1] md:bg-white"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 mb-5 sm:mb-6">
-        <h2
-          id="shop-by-category-heading"
-          className="font-display font-extrabold text-[24px] sm:text-[34px] leading-[1.08] tracking-[-0.03em] text-[#111110]"
-        >
-          Shop by category
-        </h2>
+      {/* Mobile-only Shop by Category (4 spacious single-line icon cards) */}
+      <div className="md:hidden px-4 pt-4 pb-5">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-serif-editorial text-[24px] min-[400px]:text-[26px] leading-tight tracking-[-0.02em] font-medium text-[#1A1612]">
+            Shop by category
+          </h2>
 
-        <button
-          type="button"
-          onClick={() => navigate('/categories')}
-          className="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14.5px] font-semibold text-[#C22719] hover:text-[#A61F13] transition-colors whitespace-nowrap shrink-0"
-        >
-          <span>View all {categories.length || 16} categories</span>
-          <ArrowRight className="w-4 h-4" strokeWidth={2} />
-        </button>
-      </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3.5 sm:gap-4">
-        {HOMEPAGE_CATEGORY_TILES.map((tile) => (
           <button
-            key={tile.slug}
             type="button"
-            onClick={() => handleTileClick(tile)}
-            className="group text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C22719]"
+            onClick={() => navigate('/categories')}
+            className="inline-flex items-center gap-1 text-[13px] min-[400px]:text-[13.5px] font-semibold text-[#8E1616] whitespace-nowrap shrink-0"
           >
-            <div className="aspect-square w-full overflow-hidden bg-[#F3F1EC] rounded-none">
-              {tile.customVisual === 'mobile' ? (
-                <div className="w-full h-full transition-transform duration-300 group-hover:scale-[1.04]">
-                  <MobileAccessoryStudioTile />
-                </div>
-              ) : (
-                <ProductImage
-                  src={tile.image}
-                  alt={tile.label}
-                  className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04] ${
-                    tile.imageClassName || ''
-                  }`}
-                />
-              )}
-            </div>
-            <p className="mt-2.5 text-[13px] sm:text-[13.5px] font-semibold leading-[1.28] text-[#141413] group-hover:text-[#C22719] transition-colors">
-              {tile.label}
-            </p>
+            <span>View all</span>
+            <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
           </button>
-        ))}
+        </div>
+
+        {/* 4 spacious single-line icon cards */}
+        <div className="mt-3.5 grid grid-cols-4 gap-2.5">
+          {MOBILE_ICON_CATEGORIES.map(({ label, icon: Icon, to }) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => navigate(to)}
+              className="group bg-[#FAF4EA] border border-[#E4D8C7] hover:border-[#C2A487] rounded-[14px] py-4 px-1 flex flex-col items-center justify-center gap-2 text-center transition-all active:scale-95"
+            >
+              <Icon
+                className="w-[23px] h-[23px] text-[#1D1916] group-hover:text-[#8E1616] transition-colors shrink-0"
+                strokeWidth={1.65}
+              />
+              <span className="text-[11.5px] min-[400px]:text-[12px] font-medium text-[#2A241E] leading-tight whitespace-nowrap">
+                {label}
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
+
+      {/* Desktop / Tablet: original 8-column square photo grid (unchanged) */}
+      <div className="hidden md:block max-w-[1440px] mx-auto px-8 lg:px-10 pt-12 pb-10">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 mb-6">
+          <h2
+            id="shop-by-category-heading"
+            className="font-display font-extrabold text-[34px] leading-[1.08] tracking-[-0.03em] text-[#111110]"
+          >
+            Shop by category
+          </h2>
+
+          <button
+            type="button"
+            onClick={() => navigate('/categories')}
+            className="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-[#C22719] hover:text-[#A61F13] transition-colors whitespace-nowrap shrink-0"
+          >
+            <span>View all {categories.length || 16} categories</span>
+            <ArrowRight className="w-4 h-4" strokeWidth={2} />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-4 lg:grid-cols-8 gap-4">
+          {HOMEPAGE_CATEGORY_TILES.map((tile) => (
+            <button
+              key={tile.slug}
+              type="button"
+              onClick={() => handleTileClick(tile)}
+              className="group text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C22719]"
+            >
+              <div className="aspect-square w-full overflow-hidden bg-[#F3F1EC] rounded-none">
+                {tile.customVisual === 'mobile' ? (
+                  <div className="w-full h-full transition-transform duration-300 group-hover:scale-[1.04]">
+                    <MobileAccessoryStudioTile />
+                  </div>
+                ) : (
+                  <ProductImage
+                    src={tile.image}
+                    alt={tile.label}
+                    className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04] ${
+                      tile.imageClassName || ''
+                    }`}
+                  />
+                )}
+              </div>
+              <p className="mt-2.5 text-[13.5px] font-semibold leading-[1.28] text-[#141413] group-hover:text-[#C22719] transition-colors">
+                {tile.label}
+              </p>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function MobileConvenienceBanner() {
+  const { navigate } = useStore();
+
+  return (
+    <section
+      aria-label="Store convenience highlight"
+      className="md:hidden w-full bg-[#FCF8F1] border-t border-[#EFE5D6] border-b border-b-[#ECE2D3] px-4 py-5"
+    >
+      <button
+        type="button"
+        onClick={() => navigate('/categories/stationery-writing-materials')}
+        className="group relative w-full h-[112px] min-[400px]:h-[120px] rounded-[16px] overflow-hidden border border-[#E5D7C6] text-left block active:scale-[0.99] transition-transform"
+        aria-label="Small store. Big convenience. Browse stationery"
+      >
+        <img
+          src="/src/assets/images/mobile_promo_pens_1797937688558.jpg"
+          alt="Ceramic pen holder with minimalist black and gold pens"
+          className="absolute inset-0 w-full h-full object-cover object-right transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+
+        {/* Sculpted burgundy curve + fine antique gold edge */}
+        <svg
+          viewBox="0 0 360 116"
+          preserveAspectRatio="none"
+          className="absolute inset-0 w-full h-full pointer-events-none"
+          aria-hidden="true"
+        >
+          <path d="M0 0 H156 C184 32 198 72 204 116 H0 Z" fill="#8B0D0F" />
+          <path
+            d="M170 0 C196 34 210 74 218 116"
+            fill="none"
+            stroke="#C9A567"
+            strokeWidth="1.2"
+            opacity="0.72"
+          />
+        </svg>
+
+        <div className="relative z-10 h-full flex flex-col justify-center px-5 max-w-[60%]">
+          <p className="font-serif-editorial text-[20px] min-[400px]:text-[22px] leading-[1.08] font-medium text-white tracking-[-0.015em]">
+            Small store.
+            <br />
+            Big convenience.
+          </p>
+          <span
+            className="mt-2.5 w-9 h-[1.5px] bg-[#E3C9A3]/80 rounded-full"
+            aria-hidden="true"
+          />
+        </div>
+      </button>
     </section>
   );
 }
