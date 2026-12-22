@@ -25,7 +25,7 @@ export function EverydayFavourites() {
   return (
     <section
       aria-labelledby="everyday-favourites-heading"
-      className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 pt-2 sm:pt-4 pb-10 sm:pb-12"
+      className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 pt-6 sm:pt-4 pb-10 sm:pb-12"
     >
       <div className="mb-5 sm:mb-6">
         <h2

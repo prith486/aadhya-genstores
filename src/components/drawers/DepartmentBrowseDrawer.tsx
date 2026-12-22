@@ -182,7 +182,7 @@ export function DepartmentBrowseDrawer() {
         </div>
 
         {/* Products Grid */}
-        <div className="flex-1 overflow-y-auto px-6 py-6">
+        <div data-lenis-prevent className="flex-1 overflow-y-auto px-6 py-6">
           {filteredProducts.length === 0 ? (
             <div className="py-16 text-center max-w-[420px] mx-auto">
               <p className="text-[16px] font-semibold text-[#111110]">

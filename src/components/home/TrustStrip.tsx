@@ -1,26 +1,53 @@
-import { Headphones, Store, Truck, Zap } from 'lucide-react';
+import { Headphones, ShieldCheck, Store, Truck, Zap } from 'lucide-react';
 
-const TRUST_ITEMS = [
+const DESKTOP_TRUST_ITEMS = [
   { icon: Truck, label: 'Free shipping above ₹499' },
   { icon: Zap, label: 'Same-day local delivery*' },
   { icon: Store, label: 'In-store pickup available' },
   { icon: Headphones, label: 'Support: 10 AM – 9 PM' },
 ];
 
+const MOBILE_TRUST_ITEMS = [
+  { icon: Truck, line1: 'Free delivery', line2: 'above ₹499' },
+  { icon: Zap, line1: 'Same-day', line2: 'local delivery*' },
+  { icon: ShieldCheck, line1: 'In-store', line2: 'pickup ready' },
+];
+
 export function TrustStrip() {
   return (
     <section
       aria-label="Store service highlights"
-      className="w-full bg-white border-y border-[#E5E4DF]"
+      className="w-full bg-[#FCF8F1] md:bg-white md:border-y md:border-[#E5E4DF]"
     >
-      <div className="max-w-[1440px] mx-auto px-0 sm:px-8 lg:px-10">
+      {/* Mobile-only 3-column rounded pill strip — airy stacked layout */}
+      <div className="md:hidden px-4 pt-4 pb-2">
+        <div className="bg-[#FBF6EE] border border-[#E5DACB] rounded-[14px] py-3.5 px-1.5 grid grid-cols-3 divide-x divide-[#DFD4C4]">
+          {MOBILE_TRUST_ITEMS.map(({ icon: Icon, line1, line2 }) => (
+            <div
+              key={line1}
+              className="flex flex-col items-center justify-center gap-1.5 px-1.5 text-center min-w-0"
+            >
+              <Icon
+                className="w-[18px] h-[18px] text-[#1D1916] shrink-0"
+                strokeWidth={1.65}
+              />
+              <span className="text-[11px] min-[400px]:text-[11.5px] font-medium text-[#1D1916] leading-[1.24] whitespace-nowrap">
+                {line1}
+                <br />
+                <span className="text-[#5C5349] font-normal">{line2}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Desktop / Tablet: original 4-column hairline-divided strip (unchanged) */}
+      <div className="hidden md:block max-w-[1440px] mx-auto px-8 lg:px-10">
         <div className="grid grid-cols-2 lg:grid-cols-4">
-          {TRUST_ITEMS.map(({ icon: Icon, label }, idx) => (
+          {DESKTOP_TRUST_ITEMS.map(({ icon: Icon, label }, idx) => (
             <div
               key={label}
-              className={`relative flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 py-4 sm:py-[18px] px-3 sm:px-4 text-center ${
-                idx < 2 ? 'border-b border-[#ECEBE6] lg:border-b-0' : ''
-              } ${idx % 2 === 1 ? 'border-l border-[#ECEBE6] lg:border-l-0' : ''}`}
+              className="relative flex items-center justify-center gap-2.5 px-4 py-[18px] text-center"
             >
               {idx > 0 && (
                 <span
@@ -32,7 +59,7 @@ export function TrustStrip() {
                 className="w-[18px] h-[18px] text-[#1C1B19] shrink-0"
                 strokeWidth={1.65}
               />
-              <span className="text-[12px] sm:text-[13.5px] font-medium text-[#1A1917] leading-[1.3] sm:whitespace-nowrap">
+              <span className="text-[13.5px] font-medium text-[#1A1917] leading-[1.24] whitespace-nowrap">
                 {label}
               </span>
             </div>

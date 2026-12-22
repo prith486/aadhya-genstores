@@ -1,4 +1,5 @@
 import { resolveProductImage } from './assetMap';
+import { NEW_BANGLE_PRODUCTS } from './newBangles';
 import type {
   Category,
   Product,
@@ -66,12 +67,40 @@ export function loadCatalog(): Promise<LoadedCatalog> {
         return r.json() as Promise<StorefrontSelections>;
       }
     ),
-  ]).then(([settings, categoriesPayload, products, selections]) => ({
-    settings,
-    categories: categoriesPayload.categories,
-    products,
-    selections,
-  }));
+  ]).then(([settings, categoriesPayload, baseProducts, selections]) => {
+    const products = [...NEW_BANGLE_PRODUCTS, ...baseProducts];
+
+    const catCounts = new Map<string, number>();
+    const subCounts = new Map<string, number>();
+    for (const product of products) {
+      catCounts.set(
+        product.category_slug,
+        (catCounts.get(product.category_slug) || 0) + 1
+      );
+      if (product.subcategory_slug) {
+        subCounts.set(
+          product.subcategory_slug,
+          (subCounts.get(product.subcategory_slug) || 0) + 1
+        );
+      }
+    }
+
+    const categories: Category[] = categoriesPayload.categories.map((cat) => ({
+      ...cat,
+      product_count: catCounts.get(cat.slug) ?? cat.product_count,
+      subcategories: cat.subcategories.map((sub) => ({
+        ...sub,
+        product_count: subCounts.get(sub.slug) ?? sub.product_count,
+      })),
+    }));
+
+    return {
+      settings,
+      categories,
+      products,
+      selections,
+    };
+  });
 
   return cachedCatalogPromise;
 }

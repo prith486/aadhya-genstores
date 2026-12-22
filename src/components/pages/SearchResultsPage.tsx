@@ -1038,7 +1038,7 @@ export function SearchResultsPage() {
             className="fixed inset-0 bg-black/40"
             onClick={() => setMobileFiltersOpen(false)}
           />
-          <aside className="relative z-10 w-[86%] max-w-[340px] bg-white h-full overflow-y-auto p-6 shadow-2xl">
+          <aside data-lenis-prevent className="relative z-10 w-[86%] max-w-[340px] bg-white h-full overflow-y-auto p-6 shadow-2xl">
             <div className="flex justify-end mb-2">
               <button
                 type="button"

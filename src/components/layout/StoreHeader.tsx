@@ -186,7 +186,7 @@ export function StoreHeader() {
   return (
     <header className="sticky top-0 z-40 bg-white">
       {/* Row 1: Wordmark, Search, Account & Bag */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 h-[68px] sm:h-[78px] flex items-center justify-between gap-4 sm:gap-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 h-[58px] sm:h-[78px] flex items-center justify-between gap-4 sm:gap-8">
         {/* Brand Wordmark */}
         <a
           href="/"
@@ -339,7 +339,7 @@ export function StoreHeader() {
             />
             <span className="hidden sm:inline">Wishlist</span>
             {wishlistIds.length > 0 && (
-              <span className="max-md:absolute max-md:-top-1 max-md:-right-1 text-[11px] font-bold tabular-nums bg-[#C22719] text-white min-w-[18px] h-[18px] px-1 rounded-full inline-flex items-center justify-center leading-none">
+              <span className="text-[11px] font-bold tabular-nums bg-[#C22719] text-white min-w-[18px] h-[18px] px-1 rounded-full inline-flex items-center justify-center leading-none">
                 {wishlistIds.length}
               </span>
             )}
@@ -354,7 +354,7 @@ export function StoreHeader() {
             <ShoppingBag className="w-[19px] h-[19px]" strokeWidth={1.65} />
             <span className="hidden sm:inline">Bag</span>
             {bagCount > 0 && (
-              <span className="max-md:absolute max-md:-top-1 max-md:-right-1 text-[11px] font-bold tabular-nums bg-[#C22719] text-white min-w-[18px] h-[18px] px-1 rounded-full inline-flex items-center justify-center leading-none">
+              <span className="text-[11px] font-bold tabular-nums bg-[#C22719] text-white min-w-[18px] h-[18px] px-1 rounded-full inline-flex items-center justify-center leading-none">
                 {bagCount}
               </span>
             )}
@@ -376,7 +376,7 @@ export function StoreHeader() {
       </div>
 
       {/* Mobile Search Bar */}
-      <div className="md:hidden px-4 pb-3">
+      <div className="md:hidden px-4 pb-2.5 border-b border-[#ECEBE6]">
         <form onSubmit={handleSearchSubmit} className="relative">
           <Search
             className="w-4 h-4 text-[#353431] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -388,7 +388,7 @@ export function StoreHeader() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search for anything..."
             aria-label="Search store catalogue"
-            className="w-full h-[40px] pl-9 pr-3 bg-white border border-[#D2D1CC] rounded-[2px] text-[16px] text-[#111110] placeholder:text-[#6B6A65] focus:outline-none focus:border-[#111110]"
+            className="w-full h-[38px] pl-9 pr-3 bg-white border border-[#D2D1CC] rounded-[2px] text-[16px] text-[#111110] placeholder:text-[#6B6A65] focus:outline-none focus:border-[#111110]"
           />
         </form>
       </div>
@@ -497,7 +497,7 @@ export function StoreHeader() {
 
       {/* Mobile Nav Panel */}
       {mobileMenuOpen && (
-        <div className="md:hidden max-h-[calc(100dvh-130px)] overflow-y-auto border-t border-[#ECEBE6] border-b border-b-[#E5E4DF] bg-white px-4 py-3">
+        <div className="md:hidden border-t border-[#ECEBE6] border-b border-b-[#E5E4DF] bg-white px-4 py-3">
           <div className="flex flex-col divide-y divide-[#F0EFEA]">
             <button
               type="button"

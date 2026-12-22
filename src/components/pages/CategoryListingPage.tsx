@@ -958,15 +958,29 @@ export function CategoryListingPage({ slug }: { slug: string }) {
                         </button>
 
                         <div className="mt-1.5 flex items-center justify-between gap-2 pt-0.5">
-                          <span
-                            className={`tabular-nums ${
-                              priced
-                                ? 'text-[16px] font-extrabold text-[#111110]'
-                                : 'text-[12.5px] sm:text-[13px] font-semibold text-[#555450]'
-                            }`}
-                          >
-                            {formatProductPrice(product)}
-                          </span>
+                          <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0">
+                            <span
+                              className={`tabular-nums ${
+                                priced
+                                  ? 'text-[16px] font-extrabold text-[#111110]'
+                                  : 'text-[12.5px] sm:text-[13px] font-semibold text-[#555450]'
+                              }`}
+                            >
+                              {formatProductPrice(product)}
+                            </span>
+                            {priced && product.mrp > product.selling_price && (
+                              <>
+                                <span className="text-[12px] text-[#7A7872] line-through tabular-nums">
+                                  ₹{product.mrp}
+                                </span>
+                                {product.discount_percentage > 0 && (
+                                  <span className="text-[11px] font-bold text-[#C22719] tabular-nums">
+                                    {product.discount_percentage}% off
+                                  </span>
+                                )}
+                              </>
+                            )}
+                          </div>
 
                           <button
                             type="button"
@@ -1028,9 +1042,23 @@ export function CategoryListingPage({ slug }: { slug: string }) {
                               ? ` · ${product.brand_name}`
                               : ''}
                           </p>
-                          <p className="mt-2 text-[15px] font-extrabold tabular-nums text-[#111110]">
-                            {formatProductPrice(product)}
-                          </p>
+                          <div className="mt-2 flex flex-wrap items-baseline gap-2">
+                            <span className="text-[15px] font-extrabold tabular-nums text-[#111110]">
+                              {formatProductPrice(product)}
+                            </span>
+                            {priced && product.mrp > product.selling_price && (
+                              <>
+                                <span className="text-[12.5px] text-[#7A7872] line-through tabular-nums">
+                                  ₹{product.mrp}
+                                </span>
+                                {product.discount_percentage > 0 && (
+                                  <span className="text-[11.5px] font-bold text-[#C22719] tabular-nums">
+                                    {product.discount_percentage}% off
+                                  </span>
+                                )}
+                              </>
+                            )}
+                          </div>
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0">
@@ -1142,7 +1170,7 @@ export function CategoryListingPage({ slug }: { slug: string }) {
             className="fixed inset-0 bg-black/40"
             onClick={() => setMobileFiltersOpen(false)}
           />
-          <aside className="relative z-10 w-[86%] max-w-[340px] bg-white h-full overflow-y-auto p-6 shadow-2xl">
+          <aside data-lenis-prevent className="relative z-10 w-[86%] max-w-[340px] bg-white h-full overflow-y-auto p-6 shadow-2xl">
             <div className="flex justify-end mb-2">
               <button
                 type="button"

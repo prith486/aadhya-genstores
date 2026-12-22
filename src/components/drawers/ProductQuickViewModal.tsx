@@ -74,7 +74,7 @@ export function ProductQuickViewModal() {
         onClick={() => setActiveProduct(null)}
       />
 
-      <div className="relative z-10 w-full max-w-[820px] max-h-[90vh] bg-white shadow-2xl overflow-y-auto grid grid-cols-1 md:grid-cols-2">
+      <div data-lenis-prevent className="relative z-10 w-full max-w-[820px] max-h-[90vh] bg-white shadow-2xl overflow-y-auto grid grid-cols-1 md:grid-cols-2">
         <button
           type="button"
           onClick={() => setActiveProduct(null)}
