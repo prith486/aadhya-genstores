@@ -1,5 +1,6 @@
 import { resolveProductImage } from './assetMap';
 import { NEW_BANGLE_PRODUCTS } from './newBangles';
+import { NEW_UPLOAD_PRODUCTS } from './newUploads';
 import type {
   Category,
   Product,
@@ -68,7 +69,39 @@ export function loadCatalog(): Promise<LoadedCatalog> {
       }
     ),
   ]).then(([settings, categoriesPayload, baseProducts, selections]) => {
-    const products = [...NEW_BANGLE_PRODUCTS, ...baseProducts];
+    const studioUpgrades: Record<number, { url: string; alt: string }> = {
+      375: {
+        url: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_8.21.42_PM__1__07deaea5.jpeg',
+        alt: 'Gold-Wire Pendant Necklace - Green Stone studio view (₹350)',
+      },
+      377: {
+        url: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_8.21.43_PM_80df2597.jpeg',
+        alt: 'Gold-Wire Pendant Necklace - Maroon Stone studio view (₹350)',
+      },
+    };
+
+    const upgradedBaseProducts = baseProducts.map((product) => {
+      const upgrade = studioUpgrades[product.id];
+      if (!upgrade) return product;
+      return {
+        ...product,
+        images: [
+          {
+            id: product.id * 100 + 1,
+            url: upgrade.url,
+            alt_text: upgrade.alt,
+            is_primary: true,
+          },
+          ...product.images.map((img) => ({ ...img, is_primary: false })),
+        ],
+      };
+    });
+
+    const products = [
+      ...NEW_BANGLE_PRODUCTS,
+      ...NEW_UPLOAD_PRODUCTS,
+      ...upgradedBaseProducts,
+    ];
 
     const catCounts = new Map<string, number>();
     const subCounts = new Map<string, number>();

@@ -168,7 +168,7 @@ export function CategoryRow() {
   return (
     <section
       aria-labelledby="shop-by-category-heading"
-      className="w-full bg-[#FCF8F1] md:bg-white"
+      className="w-full bg-white md:bg-white"
     >
       {/* Mobile-only Shop by Category (4 spacious single-line icon cards) */}
       <div className="md:hidden px-4 pt-4 pb-5">
@@ -194,7 +194,7 @@ export function CategoryRow() {
               key={label}
               type="button"
               onClick={() => navigate(to)}
-              className="group bg-[#FAF4EA] border border-[#E4D8C7] hover:border-[#C2A487] rounded-[14px] py-4 px-1 flex flex-col items-center justify-center gap-2 text-center transition-all active:scale-95"
+              className="group bg-[#FAFAFA] border border-[#E5E5E2] hover:border-[#BDBDB8] rounded-[14px] py-4 px-1 flex flex-col items-center justify-center gap-2 text-center transition-all active:scale-95"
             >
               <Icon
                 className="w-[23px] h-[23px] text-[#1D1916] group-hover:text-[#8E1616] transition-colors shrink-0"
@@ -268,12 +268,12 @@ export function MobileConvenienceBanner() {
   return (
     <section
       aria-label="Store convenience highlight"
-      className="md:hidden w-full bg-[#FCF8F1] border-t border-[#EFE5D6] border-b border-b-[#ECE2D3] px-4 py-5"
+      className="md:hidden w-full bg-white border-t border-[#E8E8E4] border-b border-b-[#E8E8E4] px-4 py-5"
     >
       <button
         type="button"
         onClick={() => navigate('/categories/stationery-writing-materials')}
-        className="group relative w-full h-[112px] min-[400px]:h-[120px] rounded-[16px] overflow-hidden border border-[#E5D7C6] text-left block active:scale-[0.99] transition-transform"
+        className="group relative w-full h-[112px] min-[400px]:h-[120px] rounded-[16px] overflow-hidden border border-[#E5E5E2] text-left block active:scale-[0.99] transition-transform"
         aria-label="Small store. Big convenience. Browse stationery"
       >
         <img

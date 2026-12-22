@@ -17,11 +17,11 @@ export function TrustStrip() {
   return (
     <section
       aria-label="Store service highlights"
-      className="w-full bg-[#FCF8F1] md:bg-white md:border-y md:border-[#E5E4DF]"
+      className="w-full bg-white md:bg-white md:border-y md:border-[#E5E4DF]"
     >
       {/* Mobile-only 3-column rounded pill strip — airy stacked layout */}
       <div className="md:hidden px-4 pt-4 pb-2">
-        <div className="bg-[#FBF6EE] border border-[#E5DACB] rounded-[14px] py-3.5 px-1.5 grid grid-cols-3 divide-x divide-[#DFD4C4]">
+        <div className="bg-[#FAFAFA] border border-[#E5E5E2] rounded-[14px] py-3.5 px-1.5 grid grid-cols-3 divide-x divide-[#E5E5E2]">
           {MOBILE_TRUST_ITEMS.map(({ icon: Icon, line1, line2 }) => (
             <div
               key={line1}

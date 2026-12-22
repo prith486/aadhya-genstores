@@ -15,6 +15,7 @@ import { CategoryListingPage } from './components/pages/CategoryListingPage';
 import { ProductDetailPage } from './components/pages/ProductDetailPage';
 import { SearchResultsPage } from './components/pages/SearchResultsPage';
 import { WishlistPage } from './components/pages/WishlistPage';
+import { OwnerPanelPage } from './components/pages/OwnerPanelPage';
 import { BagDrawer } from './components/drawers/BagDrawer';
 import { CategoriesDrawer } from './components/drawers/CategoriesDrawer';
 import { DepartmentBrowseDrawer } from './components/drawers/DepartmentBrowseDrawer';
@@ -50,13 +51,15 @@ function AppShell() {
         <SearchResultsPage />
       ) : route === '/wishlist' ? (
         <WishlistPage />
+      ) : route === '/owner' ? (
+        <OwnerPanelPage />
       ) : route === '/categories' ? (
         <AllCategoriesPage />
       ) : (
         <>
           <main className="flex-1">
             {/* Mobile-only first-screen frame: keeps Hero + Trust Strip + 4 category cards balanced above the bottom bar; promo banner starts on scroll */}
-            <div className="flex flex-col min-h-[calc(100svh-164px-env(safe-area-inset-bottom))] sm:min-h-[calc(100svh-184px-env(safe-area-inset-bottom))] md:min-h-0 md:block bg-[#FCF8F1] md:bg-transparent">
+            <div className="flex flex-col min-h-[calc(100svh-164px-env(safe-area-inset-bottom))] sm:min-h-[calc(100svh-184px-env(safe-area-inset-bottom))] md:min-h-0 md:block bg-white md:bg-transparent">
               <HomeHero />
               <div className="mt-auto shrink-0 flex flex-col md:contents">
                 <TrustStrip />

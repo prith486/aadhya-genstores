@@ -8,8 +8,8 @@ import {
 } from '../../data/catalog';
 import { ProductImage } from '../common/ProductImage';
 
-// Real recovered products spanning Bangles, Jewellery (configured price), Pooja, and Stationery.
-const EVERYDAY_FAVOURITE_IDS = [240, 380, 389, 247];
+// Real products featuring newly added priced bangles plus an existing priced jewellery bestseller.
+const EVERYDAY_FAVOURITE_IDS = [515, 520, 517, 380];
 
 export function EverydayFavourites() {
   const { products, loading, addToBag, openProduct } = useStore();
@@ -73,15 +73,29 @@ export function EverydayFavourites() {
                 </button>
 
                 <div className="mt-1.5 flex items-center justify-between gap-2 pt-0.5">
-                  <span
-                    className={`tabular-nums ${
-                      priced
-                        ? 'text-[16px] sm:text-[17px] font-bold text-[#111110]'
-                        : 'text-[12px] min-[360px]:text-[13px] sm:text-[13.5px] font-semibold text-[#555450]'
-                    }`}
-                  >
-                    {formatProductPrice(product)}
-                  </span>
+                  <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0">
+                    <span
+                      className={`tabular-nums ${
+                        priced
+                          ? 'text-[16px] sm:text-[17px] font-bold text-[#111110]'
+                          : 'text-[13px] sm:text-[13.5px] font-semibold text-[#555450]'
+                      }`}
+                    >
+                      {formatProductPrice(product)}
+                    </span>
+                    {priced && product.mrp > product.selling_price && (
+                      <>
+                        <span className="text-[12px] text-[#7A7872] line-through tabular-nums">
+                          ₹{product.mrp}
+                        </span>
+                        {product.discount_percentage > 0 && (
+                          <span className="text-[11px] font-bold text-[#C22719] tabular-nums">
+                            {product.discount_percentage}% off
+                          </span>
+                        )}
+                      </>
+                    )}
+                  </div>
 
                   <button
                     type="button"
@@ -92,7 +106,7 @@ export function EverydayFavourites() {
                         : `Add ${product.name} to quote bag`
                     }
                     title={priced ? 'Add to bag' : 'Add for price quote'}
-                    className="shrink-0 p-1.5 sm:-mr-1.5 text-[#1A1917] hover:text-[#C22719] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C22719]"
+                    className="p-1.5 -mr-1.5 text-[#1A1917] hover:text-[#C22719] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C22719]"
                   >
                     <ShoppingCart className="w-[18px] h-[18px]" strokeWidth={1.65} />
                   </button>

@@ -120,12 +120,12 @@ export function HomeHero() {
   return (
     <section
       id="top"
-      className="relative w-full overflow-hidden bg-[#FCF8F1] md:bg-[#F6F5EE] flex flex-col flex-1 md:flex-none md:block md:min-h-0"
+      className="relative w-full overflow-hidden bg-white md:bg-[#F6F5EE] flex flex-col flex-1 md:flex-none md:block md:min-h-0"
       aria-label="Adhya Fancy & General Store showcase"
     >
       {/* Mobile-only Continuous 3-Slide Hero Carousel */}
       <div
-        className="md:hidden relative flex-1 flex flex-col w-full bg-[#FAF4E6] border-b border-[#EAE0D0] overflow-hidden min-h-[244px] max-h-[348px]"
+        className="md:hidden relative flex-1 flex flex-col w-full bg-white border-b border-[#E8E8E4] overflow-hidden min-h-[244px] max-h-[348px]"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         onMouseEnter={() => setIsPaused(true)}
@@ -154,7 +154,7 @@ export function HomeHero() {
                 aria-hidden="true"
                 style={{
                   background:
-                    'linear-gradient(90deg, rgba(250,244,230,0.96) 0%, rgba(250,244,230,0.88) 38%, rgba(250,244,230,0.38) 54%, rgba(250,244,230,0) 66%)',
+                    'linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.88) 38%, rgba(255,255,255,0.38) 54%, rgba(255,255,255,0) 66%)',
                 }}
               />
 
@@ -220,7 +220,7 @@ export function HomeHero() {
                 className={`h-[7px] rounded-full transition-all duration-300 ${
                   active
                     ? 'w-[18px] bg-[#8E1616]'
-                    : 'w-[7px] bg-[#CFC3B3] hover:bg-[#AA9B87]'
+                    : 'w-[7px] bg-[#D0D0CC] hover:bg-[#9E9E99]'
                 }`}
               />
             );

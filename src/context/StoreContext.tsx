@@ -8,6 +8,12 @@ import {
   type ReactNode,
 } from 'react';
 import { loadCatalog, isPriceConfigured } from '../data/catalog';
+import {
+  applyInventoryOverridesToProducts,
+  readLocalOverridesCache,
+  saveLocalOverridesCache,
+  type InventoryOverride,
+} from '../lib/sheetsSync';
 import type {
   BagItem,
   BrowseFilter,
@@ -33,6 +39,9 @@ interface StoreContextValue {
   settings: StoreSettings | null;
   categories: Category[];
   products: Product[];
+  rawProducts: Product[];
+  inventoryOverrides: Record<string, InventoryOverride>;
+  applyInventoryOverrides: (overrides: Record<string, InventoryOverride>) => void;
   selections: StorefrontSelections | null;
   loading: boolean;
   error: string | null;
@@ -96,6 +105,7 @@ function readCurrentRoute(): AppRoute {
     path === '/categories' ||
     path === '/search' ||
     path === '/wishlist' ||
+    path === '/owner' ||
     path.startsWith('/categories/') ||
     path.startsWith('/products/')
   ) {
@@ -126,10 +136,25 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [route]);
   const [settings, setSettings] = useState<StoreSettings | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
-  const [products, setProducts] = useState<Product[]>([]);
+  const [baseProducts, setBaseProducts] = useState<Product[]>([]);
+  const [inventoryOverrides, setInventoryOverrides] = useState<
+    Record<string, InventoryOverride>
+  >(() => readLocalOverridesCache());
+  const products = useMemo(
+    () => applyInventoryOverridesToProducts(baseProducts, inventoryOverrides),
+    [baseProducts, inventoryOverrides]
+  );
   const [selections, setSelections] = useState<StorefrontSelections | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const applyInventoryOverrides = useCallback(
+    (nextOverrides: Record<string, InventoryOverride>) => {
+      setInventoryOverrides(nextOverrides);
+      saveLocalOverridesCache(nextOverrides);
+    },
+    []
+  );
 
   const [bag, setBag] = useState<BagItem[]>([]);
   const [wishlistIds, setWishlistIds] = useState<number[]>(() =>
@@ -200,12 +225,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         if (!active) return;
         setSettings(catalog.settings);
         setCategories(catalog.categories);
-        setProducts(catalog.products);
+        setBaseProducts(catalog.products);
         setSelections(catalog.selections);
+
+        const initialOverrides = readLocalOverridesCache();
+        const hydratedCatalogProducts = applyInventoryOverridesToProducts(
+          catalog.products,
+          initialOverrides
+        );
 
         const storedBag = readLocalJson<StoredBagEntry[]>(BAG_STORAGE_KEY, []);
         if (storedBag.length > 0) {
-          const map = new Map(catalog.products.map((p) => [p.id, p]));
+          const map = new Map(hydratedCatalogProducts.map((p) => [p.id, p]));
           const hydrated: BagItem[] = [];
           for (const entry of storedBag) {
             const product = map.get(entry.productId);
@@ -255,6 +286,37 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       // ignore storage quota errors
     }
   }, [wishlistIds]);
+
+  // Keep items currently inside the bag synced with live price/stock overrides.
+  useEffect(() => {
+    if (products.length === 0) return;
+    const byId = new Map(products.map((p) => [p.id, p]));
+    setBag((prev) => {
+      if (prev.length === 0) return prev;
+      let changed = false;
+      const next = prev.map((item) => {
+        const updatedProduct = byId.get(item.product.id);
+        if (!updatedProduct) return item;
+        const updatedVariant =
+          updatedProduct.variants.find((v) => v.id === item.variant.id) ||
+          updatedProduct.variants[0];
+        if (!updatedVariant) return item;
+        if (
+          updatedProduct !== item.product ||
+          updatedVariant !== item.variant
+        ) {
+          changed = true;
+          return {
+            ...item,
+            product: updatedProduct,
+            variant: updatedVariant,
+          };
+        }
+        return item;
+      });
+      return changed ? next : prev;
+    });
+  }, [products]);
 
   const addToBag = useCallback(
     (product: Product, quantity = 1, variant?: ProductVariant) => {
@@ -374,6 +436,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       settings,
       categories,
       products,
+      rawProducts: baseProducts,
+      inventoryOverrides,
+      applyInventoryOverrides,
       selections,
       loading,
       error,
@@ -415,6 +480,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       settings,
       categories,
       products,
+      baseProducts,
+      inventoryOverrides,
+      applyInventoryOverrides,
       selections,
       loading,
       error,

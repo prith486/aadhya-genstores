@@ -1,9 +1,36 @@
-import { Heart, MapPin, Phone, X } from 'lucide-react';
+import { useState } from 'react';
+import {
+  AlertCircle,
+  Heart,
+  Loader2,
+  LogOut,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  X,
+} from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import {
   formatProductPrice,
   getLocalProductImage,
 } from '../../data/catalog';
+import {
+  getCurrentGoogleUser,
+  getGoogleAccessToken,
+  signInWithGoogleSheets,
+  signOutGoogle,
+} from '../../lib/googleAuth';
+import {
+  isEmailAuthorized,
+  normalizeEmail,
+  readCachedAdmins,
+  saveCachedAdmins,
+} from '../../lib/ownerAccess';
+import {
+  CONNECTED_SHEET_ID_KEY,
+  SheetsApiError,
+  fetchAdminsFromSheet,
+} from '../../lib/sheetsSync';
 import { ProductImage } from '../common/ProductImage';
 
 export function AccountDrawer() {
@@ -16,11 +43,104 @@ export function AccountDrawer() {
     openProduct,
     navigate,
     settings,
+    showToast,
   } = useStore();
+
+  const [signingIn, setSigningIn] = useState(false);
+  const [ownerError, setOwnerError] = useState<string | null>(null);
 
   if (!isAccountOpen) return null;
 
   const savedProducts = products.filter((p) => wishlistIds.includes(p.id));
+  const activeUser = getCurrentGoogleUser();
+  const activeToken = getGoogleAccessToken();
+  const cachedAdmins = readCachedAdmins();
+  const isOwnerSessionActive = Boolean(
+    activeUser &&
+      activeToken &&
+      isEmailAuthorized(
+        activeUser.email,
+        activeUser.emailVerified,
+        cachedAdmins
+      )
+  );
+
+  const handleOwnerSignIn = async () => {
+    setOwnerError(null);
+    if (isOwnerSessionActive) {
+      setAccountOpen(false);
+      navigate('/owner');
+      return;
+    }
+
+    setSigningIn(true);
+    try {
+      const { user, accessToken } = await signInWithGoogleSheets();
+      const email = normalizeEmail(user.email || '');
+      let allowedList = readCachedAdmins();
+
+      let savedSheetId: string | null = null;
+      try {
+        savedSheetId = window.localStorage.getItem(CONNECTED_SHEET_ID_KEY);
+      } catch {
+        savedSheetId = null;
+      }
+
+      if (savedSheetId) {
+        try {
+          const sheetAdmins = await fetchAdminsFromSheet(
+            savedSheetId,
+            accessToken
+          );
+          if (sheetAdmins.length > 0) {
+            allowedList = sheetAdmins;
+          }
+        } catch (err) {
+          if (
+            err instanceof SheetsApiError &&
+            (err.status === 403 || err.status === 404)
+          ) {
+            await signOutGoogle();
+            setOwnerError(
+              `Access denied: ${
+                email || 'This Google account'
+              } does not have permission to open the connected Store Google Sheet.`
+            );
+            return;
+          }
+        }
+      }
+
+      if (!isEmailAuthorized(email, user.emailVerified, allowedList)) {
+        await signOutGoogle();
+        setOwnerError(
+          `Access restricted: ${
+            email || 'This account'
+          } is not authorized. Ask the store owner to add your Gmail in Owner Panel → Access.`
+        );
+        return;
+      }
+
+      saveCachedAdmins(allowedList);
+      setAccountOpen(false);
+      navigate('/owner');
+      showToast(`Signed in as ${email}`);
+    } catch (err) {
+      setOwnerError(
+        err instanceof Error
+          ? err.message
+          : 'Google sign-in was cancelled or failed.'
+      );
+    } finally {
+      setSigningIn(false);
+    }
+  };
+
+  const handleOwnerSignOut = async () => {
+    await signOutGoogle();
+    setOwnerError(null);
+    showToast('Signed out from owner panel');
+  };
 
   return (
     <div
@@ -50,6 +170,56 @@ export function AccountDrawer() {
         </div>
 
         <div data-lenis-prevent className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+          <div className="border border-[#E5E4DF] p-4 bg-[#FAFAFA] space-y-3">
+            <div>
+              <p className="text-[13.5px] font-semibold text-[#111110]">
+                Store Owner Access
+              </p>
+              <p className="mt-1 text-[12.5px] text-[#555450] leading-relaxed">
+                {isOwnerSessionActive
+                  ? `Signed in as ${activeUser?.email}.`
+                  : 'Restricted to authorized owner Gmail accounts only.'}
+              </p>
+            </div>
+
+            {ownerError && (
+              <div
+                role="alert"
+                className="flex items-start gap-2 p-2.5 rounded-[6px] bg-[#FDF3F2] border border-[#F3C8C3] text-[12px] text-[#8F1C12] leading-snug"
+              >
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{ownerError}</span>
+              </div>
+            )}
+
+            <button
+              type="button"
+              disabled={signingIn}
+              onClick={handleOwnerSignIn}
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-[6px] bg-[#8B0D0F] hover:bg-[#700A0C] text-white text-[13px] font-semibold transition-colors disabled:opacity-60"
+            >
+              {signingIn ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <ShieldCheck className="w-4 h-4" />
+              )}
+              <span>
+                {isOwnerSessionActive ? 'Open Owner Panel' : 'Sign in as owner'}
+              </span>
+            </button>
+
+            {isOwnerSessionActive && (
+              <button
+                type="button"
+                onClick={handleOwnerSignOut}
+                className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 text-[12px] font-medium text-[#555450] hover:text-[#8B0D0F] transition-colors"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Sign out</span>
+              </button>
+            )}
+          </div>
+
           <div className="border border-[#E5E4DF] p-4 bg-[#FAF9F6]">
             <p className="text-[13.5px] font-semibold text-[#111110]">
               Customer Sign-In Coming with Account Page
