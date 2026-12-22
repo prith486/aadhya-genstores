@@ -1,0 +1,1477 @@
+import type { Product, ProductImage, ProductVariant } from '../types/store';
+
+interface CatRef {
+  catId: number;
+  catName: string;
+  catSlug: string;
+  subId: number;
+  subName: string;
+  subSlug: string;
+  gst: number;
+}
+
+const CAT = {
+  banglesPlain: {
+    catId: 1,
+    catName: 'Bangles and Fashion Accessories',
+    catSlug: 'bangles-fashion-accessories',
+    subId: 2,
+    subName: 'Plain Glass Bangles',
+    subSlug: 'bangles-fashion-accessories-1',
+    gst: 3,
+  },
+  banglesMetal: {
+    catId: 1,
+    catName: 'Bangles and Fashion Accessories',
+    catSlug: 'bangles-fashion-accessories',
+    subId: 3,
+    subName: 'Metal & Matte Bangles',
+    subSlug: 'bangles-fashion-accessories-2',
+    gst: 3,
+  },
+  earrings: {
+    catId: 1,
+    catName: 'Bangles and Fashion Accessories',
+    catSlug: 'bangles-fashion-accessories',
+    subId: 5,
+    subName: 'Earrings & Jhumkas',
+    subSlug: 'bangles-fashion-accessories-4',
+    gst: 3,
+  },
+  necklaces: {
+    catId: 1,
+    catName: 'Bangles and Fashion Accessories',
+    catSlug: 'bangles-fashion-accessories',
+    subId: 7,
+    subName: 'Necklaces, Rings & Jewellery Sets',
+    subSlug: 'bangles-fashion-accessories-6',
+    gst: 3,
+  },
+  combs: {
+    catId: 8,
+    catName: 'Beauty and Personal Care',
+    catSlug: 'beauty-personal-care',
+    subId: 13,
+    subName: 'Combs & Hair Brushes',
+    subSlug: 'beauty-personal-care-5',
+    gst: 12,
+  },
+  detergents: {
+    catId: 15,
+    catName: 'Daily Home Needs and Personal Hygiene',
+    catSlug: 'daily-home-hygiene',
+    subId: 20,
+    subName: 'Detergents & Dishwashing',
+    subSlug: 'daily-home-hygiene-5',
+    gst: 18,
+  },
+  cleaners: {
+    catId: 15,
+    catName: 'Daily Home Needs and Personal Hygiene',
+    catSlug: 'daily-home-hygiene',
+    subId: 21,
+    subName: 'Cleaners, Brushes & Clips',
+    subSlug: 'daily-home-hygiene-6',
+    gst: 12,
+  },
+  pens: {
+    catId: 33,
+    catName: 'Stationery and Writing Materials',
+    catSlug: 'stationery-writing-materials',
+    subId: 34,
+    subName: 'Ball & Gel Pens',
+    subSlug: 'stationery-writing-materials-1',
+    gst: 12,
+  },
+  pencilsErasers: {
+    catId: 33,
+    catName: 'Stationery and Writing Materials',
+    catSlug: 'stationery-writing-materials',
+    subId: 35,
+    subName: 'Pencils, Erasers & Sharpeners',
+    subSlug: 'stationery-writing-materials-2',
+    gst: 12,
+  },
+  markersSketch: {
+    catId: 33,
+    catName: 'Stationery and Writing Materials',
+    catSlug: 'stationery-writing-materials',
+    subId: 36,
+    subName: 'Markers, Sketch Pens & Highlighters',
+    subSlug: 'stationery-writing-materials-3',
+    gst: 12,
+  },
+  crayonsColorPencils: {
+    catId: 33,
+    catName: 'Stationery and Writing Materials',
+    catSlug: 'stationery-writing-materials',
+    subId: 37,
+    subName: 'Crayons & Coloured Pencils',
+    subSlug: 'stationery-writing-materials-4',
+    gst: 12,
+  },
+  notebooks: {
+    catId: 39,
+    catName: 'Paper, Books and Office Supplies',
+    catSlug: 'paper-books-office-supplies',
+    subId: 40,
+    subName: 'Notebooks, Long Books & Diaries',
+    subSlug: 'paper-books-office-supplies-1',
+    gst: 12,
+  },
+  craftPaper: {
+    catId: 39,
+    catName: 'Paper, Books and Office Supplies',
+    catSlug: 'paper-books-office-supplies',
+    subId: 42,
+    subName: 'A4, A3, Chart & Craft Paper',
+    subSlug: 'paper-books-office-supplies-3',
+    gst: 12,
+  },
+  geometry: {
+    catId: 39,
+    catName: 'Paper, Books and Office Supplies',
+    catSlug: 'paper-books-office-supplies',
+    subId: 44,
+    subName: 'Geometry Boxes & Calculators',
+    subSlug: 'paper-books-office-supplies-5',
+    gst: 12,
+  },
+  paints: {
+    catId: 46,
+    catName: 'Arts, Crafts and School Project Materials',
+    catSlug: 'arts-crafts-school-projects',
+    subId: 48,
+    subName: 'Watercolours, Acrylics & Brushes',
+    subSlug: 'arts-crafts-school-projects-2',
+    gst: 12,
+  },
+  foamOrigami: {
+    catId: 46,
+    catName: 'Arts, Crafts and School Project Materials',
+    catSlug: 'arts-crafts-school-projects',
+    subId: 49,
+    subName: 'Origami, Foam & Thermocol',
+    subSlug: 'arts-crafts-school-projects-3',
+    gst: 12,
+  },
+  glueTapes: {
+    catId: 46,
+    catName: 'Arts, Crafts and School Project Materials',
+    catSlug: 'arts-crafts-school-projects',
+    subId: 51,
+    subName: 'Glue, Fevicol & Tapes',
+    subSlug: 'arts-crafts-school-projects-5',
+    gst: 18,
+  },
+  projectKits: {
+    catId: 46,
+    catName: 'Arts, Crafts and School Project Materials',
+    catSlug: 'arts-crafts-school-projects',
+    subId: 52,
+    subName: 'DIY & School Project Kits',
+    subSlug: 'arts-crafts-school-projects-6',
+    gst: 12,
+  },
+} satisfies Record<string, CatRef>;
+
+const BANGLE_SIZES = ['2.2', '2.4', '2.6', '2.8'] as const;
+
+function slugify(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function makeImgs(baseId: number, items: Array<[string, string]>): ProductImage[] {
+  return items.map(([filename, alt], idx) => ({
+    id: baseId * 100 + idx + 1,
+    url: `/assets/aistudio/${filename}`,
+    alt_text: alt,
+    is_primary: idx === 0,
+  }));
+}
+
+function makeSizeVariants(
+  baseId: number,
+  sku: string,
+  colour: string,
+  mrp: number,
+  sellingPrice: number,
+  packQty = 12
+): ProductVariant[] {
+  return BANGLE_SIZES.map((size, idx) => ({
+    id: baseId * 10 + idx + 1,
+    sku: `${sku}-${size.replace('.', '')}`,
+    title: `Pack of ${packQty} · Size ${size}`,
+    colour,
+    size,
+    model_name: null,
+    capacity: null,
+    weight: null,
+    pack_quantity: packQty,
+    mrp,
+    selling_price: sellingPrice,
+    wholesale_price: null,
+    available_stock: 0,
+    price_status: 'configured',
+  }));
+}
+
+function makeColourVariants(
+  baseId: number,
+  sku: string,
+  colours: string[],
+  mrp: number,
+  sellingPrice: number,
+  sizeNote: string | null = '2.2 / 2.4 / 2.6 / 2.8',
+  packQty = 12
+): ProductVariant[] {
+  return colours.map((colour, idx) => ({
+    id: baseId * 10 + idx + 1,
+    sku: `${sku}-${String(idx + 1).padStart(2, '0')}`,
+    title: `Pack of ${packQty} · ${colour}`,
+    colour,
+    size: sizeNote,
+    model_name: null,
+    capacity: null,
+    weight: null,
+    pack_quantity: packQty,
+    mrp,
+    selling_price: sellingPrice,
+    wholesale_price: null,
+    available_stock: 0,
+    price_status: 'configured',
+  }));
+}
+
+interface BuildOpts {
+  id: number;
+  name: string;
+  cat: CatRef;
+  brand?: string | null;
+  mrp?: number;
+  price?: number;
+  packSize: string;
+  unit: string;
+  shortDesc: string;
+  desc: string;
+  imgs: Array<[string, string]>;
+  colour?: string;
+  size?: string;
+  priceNote?: string;
+  featured?: boolean;
+  trending?: boolean;
+  deal?: boolean;
+  variants?: ProductVariant[];
+}
+
+function buildProduct(opts: BuildOpts): Product {
+  const sku = `AFGS-UP-${String(opts.id - 527).padStart(3, '0')}`;
+  const mrp = opts.mrp ?? 0;
+  const price = opts.price ?? 0;
+  const configured = price > 0;
+  const discountAmount = configured && mrp > price ? mrp - price : 0;
+  const discountPct =
+    configured && mrp > 0 ? Math.round((discountAmount / mrp) * 100) : 0;
+
+  return {
+    id: opts.id,
+    name: opts.name,
+    slug: `${slugify(opts.name)}-${sku.toLowerCase()}`,
+    sku,
+    category_id: opts.cat.catId,
+    category_name: opts.cat.catName,
+    category_slug: opts.cat.catSlug,
+    brand_id: null,
+    brand_name: opts.brand ?? null,
+    short_description: opts.shortDesc,
+    description: opts.desc,
+    product_type: 'physical',
+    track_inventory: true,
+    is_customizable: false,
+    mrp: configured ? (mrp || price) : 0,
+    online_reference_price: null,
+    selling_price: configured ? price : 0,
+    wholesale_price: null,
+    discount_percentage: discountPct,
+    gst_rate: opts.cat.gst,
+    model_number: null,
+    pack_size: opts.packSize,
+    country_of_origin: 'India',
+    source_name: 'Client Store Catalogue Upload',
+    source_url: null,
+    price_verified_at: '2026-12-22',
+    image_rights_status: 'client_provided',
+    verification_status: 'verified',
+    publication_status: 'published',
+    unit_of_measurement: opts.unit,
+    min_order_qty: 1,
+    wholesale_min_qty: 10,
+    warranty_info: null,
+    status: 'active',
+    is_featured: opts.featured ?? false,
+    is_trending: opts.trending ?? false,
+    is_deal_of_day: opts.deal ?? false,
+    rating_avg: 0,
+    rating_count: 0,
+    in_stock: false,
+    available_stock: 0,
+    specifications: {
+      colour: opts.colour ?? '',
+      size: opts.size ?? '',
+      pack_size: opts.packSize,
+      price_status:
+        opts.priceNote ??
+        (configured
+          ? mrp > price
+            ? `Offer price ₹${price} (MRP ₹${mrp})`
+            : `Store price ₹${price}`
+          : 'Price on request — confirm in store or on WhatsApp'),
+    },
+    subcategory_id: opts.cat.subId,
+    subcategory_slug: opts.cat.subSlug,
+    subcategory_name: opts.cat.subName,
+    discount_amount: discountAmount,
+    price_status: configured ? 'configured' : 'price_unavailable',
+    currency: 'INR',
+    images: makeImgs(opts.id, opts.imgs),
+    variants: opts.variants ?? [],
+  };
+}
+
+const SMALL_STONE_CHART = [
+  'WhatsApp_Image_2026-12-22_at_8.21.39_PM_b5f33036.jpeg',
+  'Small Stone Rain Drops Bangles — 9 colour shade chart (₹140)',
+] as [string, string];
+
+const SMALL_STONE_6_PACK = [
+  'WhatsApp_Image_2026-12-22_at_8.22.10_PM__1__8f1b7bab.jpeg',
+  'Small Stone Rain Drops Bangles — assorted colour packs view',
+] as [string, string];
+
+export const NEW_UPLOAD_PRODUCTS: Product[] = [
+  // =========================================================================
+  // 1. BANGLES & FASHION ACCESSORIES — PLAIN GLASS BANGLES (ids 528–536)
+  // =========================================================================
+  buildProduct({
+    id: 528,
+    name: 'Small Stone Rain Drops Bangles - Amber Yellow',
+    cat: CAT.banglesPlain,
+    mrp: 200,
+    price: 140,
+    packSize: 'Pack of 12',
+    unit: 'pack',
+    colour: 'Amber Yellow',
+    size: '2.2 / 2.4 / 2.6 / 2.8',
+    featured: true,
+    deal: true,
+    shortDesc: 'Faceted amber yellow glass bangles with fine gold beads — Sizes 2.2, 2.4, 2.6, 2.8 · Offer ₹140 (MRP ₹200)',
+    desc: 'Small Stone Rain Drops faceted glass bangles in luminous Amber Yellow accented with delicate gold beadwork. Available in sizes 2.2, 2.4, 2.6, and 2.8.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.21.35_PM_40b6b5cf.jpeg', 'Small Stone Rain Drops Bangles Amber Yellow'],
+      SMALL_STONE_CHART,
+    ],
+    variants: makeSizeVariants(528, 'AFGS-UP-001', 'Amber Yellow', 200, 140),
+  }),
+  buildProduct({
+    id: 529,
+    name: 'Small Stone Rain Drops Bangles - Ruby Red',
+    cat: CAT.banglesPlain,
+    mrp: 200,
+    price: 140,
+    packSize: 'Pack of 12',
+    unit: 'pack',
+    colour: 'Ruby Red',
+    size: '2.2 / 2.4 / 2.6 / 2.8',
+    featured: true,
+    deal: true,
+    shortDesc: 'Faceted ruby red glass bangles with gold beads — Sizes 2.2, 2.4, 2.6, 2.8 · Offer ₹140 (MRP ₹200)',
+    desc: 'Small Stone Rain Drops faceted glass bangles in bright Ruby Red accented with classic gold beads. Ideal for bridal stacks, festivals, and traditional sarees.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.21.37_PM_0dd744aa.jpeg', 'Small Stone Rain Drops Bangles Ruby Red in wooden box'],
+      ['WhatsApp_Image_2026-12-22_at_8.22.16_PM__1__0deb49b3.jpeg', 'Small Stone Rain Drops Bangles Ruby Red gift box view'],
+      SMALL_STONE_CHART,
+    ],
+    variants: makeSizeVariants(529, 'AFGS-UP-002', 'Ruby Red', 200, 140),
+  }),
+  buildProduct({
+    id: 530,
+    name: 'Small Stone Rain Drops Bangles - Royal Blue',
+    cat: CAT.banglesPlain,
+    mrp: 200,
+    price: 140,
+    packSize: 'Pack of 12',
+    unit: 'pack',
+    colour: 'Royal Blue',
+    size: '2.2 / 2.4 / 2.6 / 2.8',
+    shortDesc: 'Faceted royal blue glass bangles with gold beads — Sizes 2.2, 2.4, 2.6, 2.8 · Offer ₹140 (MRP ₹200)',
+    desc: 'Small Stone Rain Drops faceted glass bangles in rich Royal Blue finished with sparkling gold bead detailing. Sizes 2.2, 2.4, 2.6, and 2.8.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.21.38_PM_95f37900.jpeg', 'Small Stone Rain Drops Bangles Royal Blue wrist view'],
+      ['WhatsApp_Image_2026-12-22_at_8.22.12_PM_6db7b6c0.jpeg', 'Small Stone Rain Drops Bangles Royal Blue display roll'],
+      SMALL_STONE_CHART,
+    ],
+    variants: makeSizeVariants(530, 'AFGS-UP-003', 'Royal Blue', 200, 140),
+  }),
+  buildProduct({
+    id: 531,
+    name: 'Small Stone Rain Drops Bangles - Multi Colour Mix',
+    cat: CAT.banglesPlain,
+    mrp: 200,
+    price: 140,
+    packSize: 'Pack of 12',
+    unit: 'pack',
+    colour: 'Multi Colour',
+    size: '2.2 / 2.4 / 2.6 / 2.8',
+    featured: true,
+    trending: true,
+    shortDesc: 'Pastel multi-colour faceted glass bangles with gold beads — Sizes 2.2, 2.4, 2.6, 2.8 · Offer ₹140 (MRP ₹200)',
+    desc: 'Assorted pastel pink, mint, yellow, and gold Small Stone Rain Drops glass bangles. Mix and match effortlessly with everyday kurtis and festive wear.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.21.40_PM_29c8c733.jpeg', 'Small Stone Rain Drops Bangles Multi Colour Mix with offer price'],
+      ['WhatsApp_Image_2026-12-22_at_8.22.10_PM_36e1383b.jpeg', 'Small Stone Rain Drops Bangles Multi Colour close-up'],
+      ['WhatsApp_Image_2026-12-22_at_8.22.09_PM__1__2ef64f49.jpeg', 'Rainbow faceted glass bangles stack view'],
+    ],
+    variants: makeSizeVariants(531, 'AFGS-UP-004', 'Multi Colour', 200, 140),
+  }),
+  buildProduct({
+    id: 532,
+    name: 'Small Stone Rain Drops Bangles - Emerald Green',
+    cat: CAT.banglesPlain,
+    mrp: 200,
+    price: 140,
+    packSize: 'Pack of 12',
+    unit: 'pack',
+    colour: 'Emerald Green',
+    size: '2.2 / 2.4 / 2.6 / 2.8',
+    shortDesc: 'Faceted emerald green glass bangles with gold beads — Sizes 2.2, 2.4, 2.6, 2.8 · Offer ₹140 (MRP ₹200)',
+    desc: 'Deep Emerald Green Small Stone Rain Drops faceted glass bangles accented with fine gold beads across the full set. Sizes 2.2, 2.4, 2.6, and 2.8.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.11_PM_35e58711.jpeg', 'Small Stone Rain Drops Bangles Emerald Green display roll'],
+      ['WhatsApp_Image_2026-12-22_at_8.22.14_PM__1__f9e1fb92.jpeg', 'Small Stone Rain Drops Bangles Emerald Green wrist view'],
+      SMALL_STONE_CHART,
+    ],
+    variants: makeSizeVariants(532, 'AFGS-UP-005', 'Emerald Green', 200, 140),
+  }),
+  buildProduct({
+    id: 533,
+    name: 'Small Stone Rain Drops Bangles - Ice Gray',
+    cat: CAT.banglesPlain,
+    mrp: 200,
+    price: 140,
+    packSize: 'Pack of 12',
+    unit: 'pack',
+    colour: 'Ice Gray',
+    size: '2.2 / 2.4 / 2.6 / 2.8',
+    shortDesc: 'Translucent ice gray faceted glass bangles with gold beads — Sizes 2.2, 2.4, 2.6, 2.8 · Offer ₹140 (MRP ₹200)',
+    desc: 'Subtle silver-tinted Ice Gray Small Stone Rain Drops glass bangles with delicate gold bead accents. Complements pastel and neutral ethnic outfits.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.12_PM__1__5e57421d.jpeg', 'Small Stone Rain Drops Bangles Ice Gray'],
+      SMALL_STONE_CHART,
+    ],
+    variants: makeSizeVariants(533, 'AFGS-UP-006', 'Ice Gray', 200, 140),
+  }),
+  buildProduct({
+    id: 534,
+    name: 'Small Stone Rain Drops Bangles - Lavender',
+    cat: CAT.banglesPlain,
+    mrp: 200,
+    price: 140,
+    packSize: 'Pack of 12',
+    unit: 'pack',
+    colour: 'Lavender',
+    size: '2.2 / 2.4 / 2.6 / 2.8',
+    trending: true,
+    shortDesc: 'Pastel lavender faceted glass bangles with gold beads — Sizes 2.2, 2.4, 2.6, 2.8 · Offer ₹140 (MRP ₹200)',
+    desc: 'Soft Lavender Small Stone Rain Drops glass bangles decorated with delicate gold beads. Popular pick for daytime functions, parties, and ethnic sets.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.13_PM__1__3f4f971d.jpeg', 'Small Stone Rain Drops Bangles Lavender worn view'],
+      ['WhatsApp_Image_2026-12-22_at_8.22.13_PM_8a0ee8d9.jpeg', 'Small Stone Rain Drops Bangles Lavender wrist close-up'],
+      SMALL_STONE_CHART,
+    ],
+    variants: makeSizeVariants(534, 'AFGS-UP-007', 'Lavender', 200, 140),
+  }),
+  buildProduct({
+    id: 535,
+    name: 'Small Stone Rain Drops Bangles - Magenta Pink',
+    cat: CAT.banglesPlain,
+    mrp: 200,
+    price: 140,
+    packSize: 'Pack of 12',
+    unit: 'pack',
+    colour: 'Magenta Pink',
+    size: '2.2 / 2.4 / 2.6 / 2.8',
+    shortDesc: 'Vibrant magenta pink faceted glass bangles with gold beads — Sizes 2.2, 2.4, 2.6, 2.8 · Offer ₹140 (MRP ₹200)',
+    desc: 'Glossy Magenta Pink Small Stone Rain Drops faceted glass bangles accented with gold beads. Lightweight and festive for daily or wedding wear.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.14_PM_04893f3b.jpeg', 'Small Stone Rain Drops Bangles Magenta Pink cutout'],
+      ['WhatsApp_Image_2026-12-22_at_8.22.15_PM__1__01cd6f95.jpeg', 'Small Stone Rain Drops Bangles Magenta Pink in hand'],
+      SMALL_STONE_CHART,
+    ],
+    variants: makeSizeVariants(535, 'AFGS-UP-008', 'Magenta Pink', 200, 140),
+  }),
+  buildProduct({
+    id: 536,
+    name: 'Small Stone Rain Drops Bangles - Deep Maroon & 9-Color Chart',
+    cat: CAT.banglesPlain,
+    mrp: 200,
+    price: 140,
+    packSize: 'Pack of 12',
+    unit: 'pack',
+    colour: 'Deep Maroon (9 shades available)',
+    size: '2.2 / 2.4 / 2.6 / 2.8',
+    shortDesc: 'Deep Maroon & full 9-colour Small Stone Rain Drops glass bangles collection — Offer ₹140 (MRP ₹200)',
+    desc: 'Choose Deep Maroon or any shade from our 9-colour Small Stone Rain Drops collection: Royal Blue, Ice Gray, Pearl White, Lavender, Emerald Green, Magenta Pink, Amber Yellow, Deep Maroon, and Ruby Red.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.15_PM_620003ca.jpeg', 'Small Stone Rain Drops Bangles Deep Maroon wrist view'],
+      ['WhatsApp_Image_2026-12-22_at_8.22.16_PM_e7defb62.jpeg', 'Small Stone Rain Drops Bangles Deep Maroon studio view'],
+      ['WhatsApp_Image_2026-12-22_at_8.22.17_PM_8eb08ff0.jpeg', 'Small Stone Rain Drops Bangles Deep Maroon display stand'],
+      SMALL_STONE_CHART,
+      SMALL_STONE_6_PACK,
+    ],
+    variants: makeColourVariants(536, 'AFGS-UP-009', [
+      'Deep Maroon',
+      'Royal Blue',
+      'Ice Gray',
+      'Pearl White',
+      'Lavender',
+      'Emerald Green',
+      'Magenta Pink',
+      'Amber Yellow',
+      'Ruby Red',
+    ], 200, 140),
+  }),
+
+  // =========================================================================
+  // 2. BANGLES & FASHION ACCESSORIES — METAL & MATTE BANGLES (ids 537–540)
+  // =========================================================================
+  buildProduct({
+    id: 537,
+    name: 'Premium Metal Bangles - Dark Green Glitter',
+    cat: CAT.banglesMetal,
+    brand: 'K Jio Bangles',
+    mrp: 200,
+    price: 160,
+    packSize: '1 Full Roll',
+    unit: 'roll',
+    colour: 'Dark Green Glitter',
+    featured: true,
+    deal: true,
+    shortDesc: 'Dark green shimmer glitter metal bangle full roll — Offer ₹160 (MRP ₹200, 20% off)',
+    desc: 'Full roll of finely ribbed dark green metal bangles finished with subtle sparkle glitter. Great for traditional green stacks, festive wear, and mixing with gold kadas.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.07_PM_d562cc2f.jpeg', 'Premium Metal Bangles Dark Green Glitter clean view'],
+      ['WhatsApp_Image_2026-12-22_at_8.22.06_PM_bcf8b9f6.jpeg', 'Premium Metal Bangles Dark Green Glitter — ₹160 offer'],
+    ],
+  }),
+  buildProduct({
+    id: 538,
+    name: 'Premium Metal Bangles - Teal Gold Glitter',
+    cat: CAT.banglesMetal,
+    brand: 'K Jio Bangles',
+    mrp: 200,
+    price: 160,
+    packSize: '1 Full Roll',
+    unit: 'roll',
+    colour: 'Teal & Gold Glitter',
+    shortDesc: 'Teal / sea green metal bangle roll with gold glitter speckles — Offer ₹160 (MRP ₹200, 20% off)',
+    desc: 'Ribbed sea-green / teal metallic bangle roll flecked with fine gold glitter. Versatile festive pairing for silk sarees and party outfits.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.07_PM__1__c2527f5e.jpeg', 'Premium Metal Bangles Teal Gold Glitter'],
+    ],
+  }),
+  buildProduct({
+    id: 539,
+    name: 'Premium Metal Bangles - Magenta Purple Glitter',
+    cat: CAT.banglesMetal,
+    brand: 'K Jio Bangles',
+    mrp: 200,
+    price: 160,
+    packSize: '1 Full Roll',
+    unit: 'roll',
+    colour: 'Magenta Purple Glitter',
+    shortDesc: 'Magenta / wine purple ribbed metal bangle roll with glitter finish — Offer ₹160 (MRP ₹200, 20% off)',
+    desc: 'Rich magenta-purple ribbed metallic bangles dusted with matching glitter. Durable full roll ideal for stacking with stone or glass bangles.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.08_PM__1__0f12774a.jpeg', 'Premium Metal Bangles Magenta Purple Glitter studio view'],
+      ['WhatsApp_Image_2026-12-22_at_8.22.09_PM_7a7f5797.jpeg', 'Premium Metal Bangles Magenta Purple Glitter full roll'],
+    ],
+  }),
+  buildProduct({
+    id: 540,
+    name: 'Premium Metal Bangles - Rose Gold Glitter',
+    cat: CAT.banglesMetal,
+    brand: 'K Jio Bangles',
+    mrp: 200,
+    price: 160,
+    packSize: '1 Full Roll',
+    unit: 'roll',
+    colour: 'Rose Gold Glitter',
+    trending: true,
+    shortDesc: 'Rose gold / copper ribbed metal bangle roll with shimmer glitter — Offer ₹160 (MRP ₹200, 20% off)',
+    desc: 'Warm rose-gold / copper textured metal bangles topped with fine shimmer glitter. Pairs effortlessly with neutral, maroon, cream, and bridal ensembles.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.08_PM_eed40dda.jpeg', 'Premium Metal Bangles Rose Gold Glitter'],
+    ],
+  }),
+
+  // =========================================================================
+  // 3. BANGLES & FASHION ACCESSORIES — NECKLACES & CHAINS (ids 541–547)
+  // =========================================================================
+  buildProduct({
+    id: 541,
+    name: 'Gold-Wire Pearl & Emerald Pendant Necklace',
+    cat: CAT.necklaces,
+    mrp: 180,
+    price: 180,
+    packSize: '1 Necklace',
+    unit: 'piece',
+    colour: 'Gold, Green & Pearl',
+    featured: true,
+    shortDesc: 'Multi-strand gold-wire necklace with emerald & pink stone pearl pendant — ₹180',
+    desc: 'Elegant lightweight multi-strand gold-wire necklace featuring a central floral emerald, pink stone, and white pearl drop pendant. Ideal for sarees and festive wear.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.21.42_PM__2__817a2f8b.jpeg', 'Gold-Wire Pearl & Emerald Pendant Necklace — ₹180'],
+    ],
+  }),
+  buildProduct({
+    id: 542,
+    name: 'Small Neck Chains - Silver Bow Pendant',
+    cat: CAT.necklaces,
+    brand: 'Radhika Chains',
+    mrp: 50,
+    price: 30,
+    packSize: '1 Chain',
+    unit: 'piece',
+    colour: 'Silver',
+    shortDesc: 'Delicate silver-tone chain with sparkling bow/flower pendant — Special Price ₹30 (MRP ₹50)',
+    desc: 'Lightweight everyday silver-plated small neck chain from Radhika Chains featuring a dainty stone-studded pendant. Individually packed.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.21.45_PM__1__b577e603.jpeg', 'Small Neck Chains Silver Bow Pendant — ₹30'],
+    ],
+  }),
+  buildProduct({
+    id: 543,
+    name: 'Radhika Chains - Heart Stone Pendant Gold Chain',
+    cat: CAT.necklaces,
+    brand: 'Radhika Chains',
+    mrp: 50,
+    price: 30,
+    packSize: '1 Chain',
+    unit: 'piece',
+    colour: 'Gold (Assorted Stone Colours)',
+    shortDesc: 'Gold-tone chain with colourful stone heart pendant — Special Price ₹30 (MRP ₹50)',
+    desc: 'Dainty gold-plated daily wear chain featuring an adorable heart-shaped pendant studded with assorted coloured stones (pink, green, purple, blue).',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.21.45_PM_8d6d0ea5.jpeg', 'Radhika Chains Heart Stone Pendant Gold Chain — ₹30'],
+    ],
+  }),
+  buildProduct({
+    id: 544,
+    name: 'Radhika Chains - Enamel Heart Pendant Gold Chain',
+    cat: CAT.necklaces,
+    brand: 'Radhika Chains',
+    mrp: 50,
+    price: 30,
+    packSize: '1 Chain',
+    unit: 'piece',
+    colour: 'Gold (Assorted Enamel Hearts)',
+    shortDesc: 'Gold-tone chain with colourful enamel heart charm — Special Price ₹30 (MRP ₹50)',
+    desc: 'Cute gold-plated chain with glossy enamel heart pendant in assorted colours including red, blue, pink, green, yellow, and turquoise.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.21.46_PM__1__e2971189.jpeg', 'Radhika Chains Enamel Heart Pendant Gold Chain'],
+    ],
+  }),
+  buildProduct({
+    id: 545,
+    name: 'Radhika Chains - Star Stone Pendant Gold Chain',
+    cat: CAT.necklaces,
+    brand: 'Radhika Chains',
+    mrp: 50,
+    price: 30,
+    packSize: '1 Chain',
+    unit: 'piece',
+    colour: 'Gold (Assorted Star Colours)',
+    shortDesc: 'Gold-tone chain with glittering star stone pendant — Special Price ₹30 (MRP ₹50)',
+    desc: 'Trendy lightweight gold-plated chain featuring an open star pendant accented with shimmering blue, maroon, or pastel stones.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.21.46_PM_3240c966.jpeg', 'Radhika Chains Star Stone Pendant Gold Chain'],
+    ],
+  }),
+  buildProduct({
+    id: 546,
+    name: 'Pastel Floral AD Silver Necklace & Earring Set',
+    cat: CAT.necklaces,
+    mrp: 250,
+    price: 250,
+    packSize: '1 Necklace + 1 Pair Earrings',
+    unit: 'set',
+    colour: 'Silver, Pastel Pink & Mint',
+    featured: true,
+    trending: true,
+    shortDesc: 'Delicate silver-finish AD floral necklace with pastel pink & mint drops + matching stud earrings — ₹250',
+    desc: 'Graceful silver-toned American Diamond (AD) floral necklace set accented with soft pastel pink and mint teardrop stones, complete with matching flower stud earrings.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.21.47_PM_3c21d347.jpeg', 'Pastel Floral AD Silver Necklace & Earring Set — ₹250'],
+    ],
+  }),
+  buildProduct({
+    id: 547,
+    name: 'Rose Gold Pastel Stone Necklace & Earring Set',
+    cat: CAT.necklaces,
+    mrp: 300,
+    price: 300,
+    packSize: '1 Necklace + 1 Pair Earrings',
+    unit: 'set',
+    colour: 'Rose Gold, Peach & Mint',
+    featured: true,
+    trending: true,
+    shortDesc: 'Rose-gold finish floral AD necklace set with pastel peach & mint stones + matching drop earrings — ₹300',
+    desc: 'Statement rose-gold plated necklace set featuring a sunburst floral centrepiece with pastel peach, pink, and mint stones alongside sparkling AD drop earrings.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.21.48_PM_59d0b140.jpeg', 'Rose Gold Pastel Stone Necklace & Earring Set — ₹300'],
+    ],
+  }),
+
+  // =========================================================================
+  // 4. BEAUTY & PERSONAL CARE — COMBS & HAIR BRUSHES (id 548)
+  // =========================================================================
+  buildProduct({
+    id: 548,
+    name: 'Dela Hair Combs',
+    cat: CAT.combs,
+    brand: 'Dela',
+    mrp: 25,
+    price: 15,
+    packSize: '1 Comb',
+    unit: 'piece',
+    colour: 'Assorted Colours',
+    deal: true,
+    shortDesc: 'Everyday durable Dela hair combs (Fine Teeth, Flat Dressing, Detangler & Pocket) — Special Price ₹15 (MRP ₹25)',
+    desc: 'Smooth-edged everyday Dela hair combs available in four practical styles: Fine Teeth Handle Comb, Flat Dressing Comb, Diamond Comb Detangler, and Pocket Travel Comb.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.21.41_PM_3c520e81.jpeg', 'Dela Hair Combs styles chart — ₹15 special price'],
+      ['WhatsApp_Image_2026-12-22_at_8.21.41_PM__1__b2f89cf2.jpeg', 'Dela Hair Combs assorted colours pack — ₹15'],
+    ],
+  }),
+
+  // =========================================================================
+  // 5. DAILY HOME NEEDS — DETERGENTS & CLEANERS (ids 549–550)
+  // =========================================================================
+  buildProduct({
+    id: 549,
+    name: 'Surf Excel Easy Wash Detergent Sachet',
+    cat: CAT.detergents,
+    brand: 'Surf Excel',
+    mrp: 10,
+    price: 10,
+    packSize: '1 Sachet',
+    unit: 'sachet',
+    shortDesc: 'Convenient ₹10 Surf Excel Easy Wash detergent powder sachet for everyday laundry',
+    desc: 'Fast-dissolving Surf Excel Easy Wash detergent powder in a handy single-use ₹10 sachet for crisp stain removal.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.21.42_PM_825cc31d.jpeg', 'Surf Excel Easy Wash ₹10 Sachet'],
+    ],
+  }),
+  buildProduct({
+    id: 550,
+    name: 'Home One Grass Broom',
+    cat: CAT.cleaners,
+    brand: 'Home One',
+    mrp: 130,
+    price: 85,
+    packSize: '1 Broom',
+    unit: 'piece',
+    shortDesc: 'Flexible natural grass broom (phool jhadu) with comfortable plastic grip handle — ₹85 (MRP ₹130)',
+    desc: 'Durable Home One natural grass broom with a sturdy blue plastic handle for effortless daily indoor sweeping and fine dust pickup.',
+    imgs: [
+      ['clean_homeone_broom.jpg', 'Home One Grass Broom with blue handle'],
+    ],
+  }),
+
+  // =========================================================================
+  // 6. STATIONERY — BALL & GEL PENS (ids 551–557)
+  // =========================================================================
+  buildProduct({
+    id: 551,
+    name: 'DOMS Inxify Plus 0.7mm Needle Tip Pens',
+    cat: CAT.pens,
+    brand: 'DOMS',
+    packSize: 'Pack of 5',
+    unit: 'pack',
+    shortDesc: 'Smooth 0.7mm needle tip pastel barrel gel/ball pens for neat everyday writing',
+    desc: 'DOMS Inxify Plus pens with sleek pastel barrels and precision 0.7mm needle tips for smooth, smudge-free note taking.',
+    imgs: [
+      ['clean_doms_inxify_plus.jpg', 'DOMS Inxify Plus 0.7mm Needle Tip Pens'],
+    ],
+  }),
+  buildProduct({
+    id: 552,
+    name: 'DOMS Everyday Ballpoint Pens (Box of 20)',
+    cat: CAT.pens,
+    brand: 'DOMS',
+    packSize: 'Box of 20',
+    unit: 'box',
+    shortDesc: 'Value box of 20 smooth-writing DOMS Everyday ballpoint pens for school and office',
+    desc: 'Reliable everyday ballpoint pens designed for smooth handwriting across long exam and office sessions.',
+    imgs: [
+      ['clean_doms_everyday_pens.jpg', 'DOMS Everyday Ballpoint Pens Box of 20'],
+    ],
+  }),
+  buildProduct({
+    id: 553,
+    name: 'DOMS Inxon 0.7mm Ball Pens (Box of 10)',
+    cat: CAT.pens,
+    brand: 'DOMS',
+    mrp: 100,
+    price: 100,
+    packSize: 'Box of 10',
+    unit: 'box',
+    shortDesc: 'ULV ink 0.7mm needle-tip ball pens with soft rubberized grip — ₹10 per pen (Box of 10)',
+    desc: 'DOMS Inxon 0.7mm needle-tip ball pens featuring break-free ULV ink technology and a soft rubberized grip for fatigue-free writing.',
+    imgs: [
+      ['clean_doms_inxon_pens.jpg', 'DOMS Inxon 0.7mm Ball Pens Box of 10'],
+    ],
+  }),
+  buildProduct({
+    id: 554,
+    name: 'DOMS Neoline Triangle Ballpoint Pens (Box of 20)',
+    cat: CAT.pens,
+    brand: 'DOMS',
+    packSize: 'Box of 20',
+    unit: 'box',
+    shortDesc: 'Neon triangular-grip ballpoint pens in bright assorted barrels — Box of 20',
+    desc: 'Comfortable triangular-grip DOMS Neoline ballpoint pens engineered for steady control and vibrant styling.',
+    imgs: [
+      ['clean_doms_neoline_pens.jpg', 'DOMS Neoline Triangle Ballpoint Pens Box of 20'],
+    ],
+  }),
+  buildProduct({
+    id: 555,
+    name: 'Linc Pentonic 0.7mm Ball Pens (Pack of 10)',
+    cat: CAT.pens,
+    brand: 'Pentonic',
+    packSize: 'Pack of 10',
+    unit: 'pack',
+    colour: 'Assorted (Blue, Black, Red)',
+    trending: true,
+    shortDesc: 'Ultra-smooth Pentonic 0.7mm ballpoint pens in matte black barrels — Assorted pack of 10',
+    desc: 'Customer-favourite lightweight Pentonic 0.7mm ball pens with low-viscosity ink for effortless gliding across every page. Assorted blue, black, and red inks.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.52_PM__1__dbb6cfd0.jpeg', 'Pentonic 0.7mm Ball Pens Pack of 10'],
+    ],
+  }),
+  buildProduct({
+    id: 556,
+    name: 'Hauser XO Ball Pens (Pack of 10 Pastel)',
+    cat: CAT.pens,
+    brand: 'Hauser',
+    packSize: 'Pack of 10',
+    unit: 'pack',
+    colour: 'Pastel Blue, Grey & Pink',
+    trending: true,
+    shortDesc: 'Sleek pastel-body Hauser XO ballpoint pens — Smooth everyday pack of 10',
+    desc: 'Popular Hauser XO ballpoint pens with soft pastel barrels, ergonomic grip, and consistent ink flow for students and professionals.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.53_PM__1__0c6a65b6.jpeg', 'Hauser XO Ball Pens Pack of 10 Pastel'],
+    ],
+  }),
+  buildProduct({
+    id: 557,
+    name: 'Classmate Octane Gel Pens (Pack of 10 Assorted)',
+    cat: CAT.pens,
+    brand: 'Classmate',
+    packSize: 'Pack of 10',
+    unit: 'pack',
+    colour: 'Assorted Colours',
+    shortDesc: 'Vibrant Classmate Octane gel pens in assorted ink colours — Pack of 10',
+    desc: 'Fast-drying waterproof gel ink pens from Classmate Octane with smooth Japanese-grade tips and comfortable sculpted grips.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.53_PM_ef7ded53.jpeg', 'Classmate Octane Gel Pens Pack of 10 Assorted'],
+    ],
+  }),
+
+  // =========================================================================
+  // 7. STATIONERY — PENCILS, ERASERS & SHARPENERS (ids 558–567)
+  // =========================================================================
+  buildProduct({
+    id: 558,
+    name: 'Camlin Spin Eraser - Red',
+    cat: CAT.pencilsErasers,
+    brand: 'Camlin',
+    mrp: 10,
+    price: 10,
+    packSize: '1 Eraser',
+    unit: 'piece',
+    colour: 'Red & White',
+    shortDesc: 'Fun fidget-spinner style Camlin Spin Eraser in red — ₹10',
+    desc: 'Playful spinner-cased Camlin Spin Eraser that rotates smoothly while keeping your eraser dust-free inside its protective transparent shell.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.21_PM__1__b38f10e5.jpeg', 'Camlin Spin Eraser Red — ₹10'],
+    ],
+  }),
+  buildProduct({
+    id: 559,
+    name: 'Camlin Hi-Par 2B Leads (2mm, 5 Tubes)',
+    cat: CAT.pencilsErasers,
+    brand: 'Camlin',
+    mrp: 50,
+    price: 50,
+    packSize: '5 Tubes × 5 Leads',
+    unit: 'pack',
+    shortDesc: '2mm dark 2B drafting & clutch pencil leads — 5 tubes of 5 leads each · ₹50',
+    desc: 'Strong, smooth 2mm 2B graphite leads from Camlin Hi-Par ideal for sketching, geometry, and clutch pencils.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.24_PM_8a3a0836.jpeg', 'Camlin Hi-Par 2B 2mm Leads — ₹50'],
+    ],
+  }),
+  buildProduct({
+    id: 560,
+    name: 'Camlin Hi-Par B Leads (0.7mm, 10 Tubes)',
+    cat: CAT.pencilsErasers,
+    brand: 'Camlin',
+    mrp: 50,
+    price: 50,
+    packSize: '10 Tubes × 10 Leads',
+    unit: 'pack',
+    shortDesc: 'Break-resistant 0.7mm B mechanical pencil leads — 10 tubes of 10 leads each · ₹50',
+    desc: 'Smooth polymer graphite 0.7mm B leads for clean dark lines in mechanical pencils. Value pack of 10 tubes.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.28_PM_cd493e50.jpeg', 'Camlin Hi-Par B 0.7mm Leads — ₹50'],
+    ],
+  }),
+  buildProduct({
+    id: 561,
+    name: 'Camlin Supreme HD Pencils (Box of 10)',
+    cat: CAT.pencilsErasers,
+    brand: 'Camlin',
+    packSize: 'Box of 10 + Eraser & Sharpener',
+    unit: 'box',
+    shortDesc: 'Up to 50% darker Camlin Supreme HD pencils — Includes free eraser & long-point sharpener',
+    desc: 'Premium smooth-writing Camlin Supreme HD graphite pencils engineered for darker, crisp handwriting. Comes with a free long-point sharpener and eraser.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.29_PM__1__3217ce31.jpeg', 'Camlin Supreme HD Pencils Box of 10'],
+    ],
+  }),
+  buildProduct({
+    id: 562,
+    name: 'Apsara Non Dust Eraser (Box of 20)',
+    cat: CAT.pencilsErasers,
+    brand: 'Apsara',
+    packSize: 'Box of 20',
+    unit: 'box',
+    shortDesc: 'Classic clean-erasing Apsara Non Dust erasers — Value box of 20',
+    desc: 'Soft, non-abrasive Apsara Non Dust erasers that lift pencil marks neatly and roll residue together for mess-free pages.',
+    imgs: [
+      ['clean_apsara_nondust_eraser.jpg', 'Apsara Non Dust Eraser Box of 20'],
+    ],
+  }),
+  buildProduct({
+    id: 563,
+    name: 'Apsara Platinum Extra Dark Pencils (Box of 10)',
+    cat: CAT.pencilsErasers,
+    brand: 'Apsara',
+    packSize: 'Box of 10 + Eraser & Sharpener',
+    unit: 'box',
+    shortDesc: 'Iconic Apsara Platinum extra-dark pencils for neat handwriting with free eraser & sharpener',
+    desc: 'Trusted by students for darker, effortless writing with minimal pressure. Includes free Non-Dust Grippo Eraser and Long Point Sharpener.',
+    imgs: [
+      ['clean_apsara_platinum.jpg', 'Apsara Platinum Extra Dark Pencils Box of 10'],
+    ],
+  }),
+  buildProduct({
+    id: 564,
+    name: 'Apsara Disney Mickey Mouse & Friends Pencils',
+    cat: CAT.pencilsErasers,
+    brand: 'Apsara',
+    packSize: 'Pack of 5 + Eraser & Sharpener',
+    unit: 'pack',
+    shortDesc: 'Fun Disney Mickey Mouse & Friends extra-dark pencil pack for kids',
+    desc: 'Colourful printed Disney character extra-dark pencils paired with a matching Mickey eraser and sharpener — great for school kits and return gifts.',
+    imgs: [
+      ['clean_apsara_mickey_pencils.jpg', 'Apsara Disney Mickey Mouse & Friends Pencils'],
+    ],
+  }),
+  buildProduct({
+    id: 565,
+    name: 'Apsara Absolute Extra Strong Pencils (Box of 10)',
+    cat: CAT.pencilsErasers,
+    brand: 'Apsara',
+    mrp: 80,
+    price: 80,
+    packSize: 'Box of 10 + Eraser & Sharpener',
+    unit: 'box',
+    shortDesc: '50% stronger extra-dark premium pencils with free Absolute eraser & long-point sharpener — MRP ₹80',
+    desc: 'Apsara Absolute premium graphite pencils with extra-strong break-resistant lead for smooth, long-lasting writing and sharpening.',
+    imgs: [
+      ['clean_apsara_absolute.jpg', 'Apsara Absolute Extra Strong Pencils Box of 10'],
+    ],
+  }),
+  buildProduct({
+    id: 566,
+    name: 'DOMS Neon Super Dark Pencils (Box of 10)',
+    cat: CAT.pencilsErasers,
+    brand: 'DOMS',
+    packSize: 'Box of 10 + Crystal Sharpener',
+    unit: 'box',
+    shortDesc: 'Eraser-tipped neon HB/2 super-dark graphite pencils with free crystal sharpener',
+    desc: 'Bright neon-barrel DOMS pencils with attached black eraser tips and super-dark HB/2 lead. Includes a DOMS Crystal Sharpener inside.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.41_PM_2f92fd9f.jpeg', 'DOMS Neon Super Dark Pencils Box of 10'],
+    ],
+  }),
+  buildProduct({
+    id: 567,
+    name: 'DOMS Colour Erasers (Box of 20)',
+    cat: CAT.pencilsErasers,
+    brand: 'DOMS',
+    packSize: 'Box of 20',
+    unit: 'box',
+    shortDesc: 'Vibrant neon DOMS Colour Erasers for clean, clear erasing — Box of 20',
+    desc: 'Soft neon-coloured erasers in green, orange, pink, purple, and yellow for dust-controlled, smudge-free erasing.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.51_PM_76f57af3.jpeg', 'DOMS Colour Erasers Box of 20'],
+    ],
+  }),
+  buildProduct({
+    id: 568,
+    name: 'DOMS Neo Star Super Dark Pencils (Box of 10)',
+    cat: CAT.pencilsErasers,
+    brand: 'DOMS',
+    packSize: 'Box of 10 + E-Racer Eraser & Sharpener',
+    unit: 'box',
+    shortDesc: 'Vibrant striped super-dark pencils with wheel-shaped E-Racer eraser & sharpener',
+    desc: 'DOMS Neo Star extra-super-dark graphite pencils in bold bright colours, bundled with a fun wheel-shaped E-Racer eraser and sharpener.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.52_PM_ab3e959f.jpeg', 'DOMS Neo Star Super Dark Pencils Box of 10'],
+    ],
+  }),
+
+  // =========================================================================
+  // 8. STATIONERY — MARKERS & SKETCH PENS (ids 569–570)
+  // =========================================================================
+  buildProduct({
+    id: 569,
+    name: 'DOMS CD/DVD/OHP Fine Tip Marker Pens (Pack of 10)',
+    cat: CAT.markersSketch,
+    brand: 'DOMS',
+    packSize: 'Pack of 10',
+    unit: 'pack',
+    colour: 'Black (also Blue & Green)',
+    shortDesc: 'Water-resistant UV-safe fine-tip OHP markers for smooth writing on CDs, glass, plastic & folders',
+    desc: 'Precision Japanese fine-tip DOMS CD/DVD/OHP markers with quick-drying, water-resistant permanent ink suitable for most smooth surfaces.',
+    imgs: [
+      ['clean_doms_ohp_markers.jpg', 'DOMS CD/DVD/OHP Marker Pens Pack of 10'],
+    ],
+  }),
+  buildProduct({
+    id: 570,
+    name: 'DOMS Sketch Fine Water Colour Pens (12 Shades)',
+    cat: CAT.markersSketch,
+    brand: 'DOMS',
+    packSize: 'Pack of 12 Shades',
+    unit: 'pack',
+    shortDesc: 'Bright washable 2mm fine-tip sketch pens with ventilated caps — 12 shades',
+    desc: 'Vibrant water-based DOMS Sketch Fine marker pens for school projects, colouring books, and crisp outlining.',
+    imgs: [
+      ['clean_doms_sketch_12.jpg', 'DOMS Sketch Fine Water Colour Pens 12 Shades'],
+    ],
+  }),
+
+  // =========================================================================
+  // 9. STATIONERY — CRAYONS & COLOURED PENCILS (ids 571–576)
+  // =========================================================================
+  buildProduct({
+    id: 571,
+    name: 'Camlin Colour Pencils - 12 Shades (Half Size)',
+    cat: CAT.crayonsColorPencils,
+    brand: 'Camlin',
+    mrp: 30,
+    price: 30,
+    packSize: '12 Shades + Sharpener',
+    unit: 'pack',
+    shortDesc: 'Assorted pack of 12 bright half-size Camlin colour pencils with free sharpener — ₹30',
+    desc: 'Super-smooth, vibrant half-size colour pencils from Camlin featuring a free colour pencil sharpener.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.28_PM__1__023b9a3b.jpeg', 'Camlin Colour Pencils 12 Shades Half Size — ₹30'],
+    ],
+  }),
+  buildProduct({
+    id: 572,
+    name: 'Camlin Colour Pencils - 10 Shades (Half Size)',
+    cat: CAT.crayonsColorPencils,
+    brand: 'Camlin',
+    mrp: 25,
+    price: 25,
+    packSize: '10 Shades',
+    unit: 'pack',
+    shortDesc: 'Assorted pack of 10 bright half-size Camlin colour pencils — ₹25',
+    desc: 'Smooth and bright pocket-friendly half-size colour pencil set for everyday drawing and school work.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.29_PM_a3f2cb31.jpeg', 'Camlin Colour Pencils 10 Shades Half Size — ₹25'],
+    ],
+  }),
+  buildProduct({
+    id: 573,
+    name: 'Apsara Colour Pencils - 12 Shades',
+    cat: CAT.crayonsColorPencils,
+    brand: 'Apsara',
+    packSize: '12 Shades + Sharpener',
+    unit: 'pack',
+    shortDesc: 'Smooth & bright Apsara 12-shade colour pencils with specially designed sharpener',
+    desc: 'Rich, blendable full-size colour pencils ideal for school art classes and creative colouring.',
+    imgs: [
+      ['clean_apsara_color_12.jpg', 'Apsara Colour Pencils 12 Shades'],
+    ],
+  }),
+  buildProduct({
+    id: 574,
+    name: 'Apsara Colour Pencils - 24 Shades',
+    cat: CAT.crayonsColorPencils,
+    brand: 'Apsara',
+    packSize: '24 Shades + Sharpener',
+    unit: 'pack',
+    shortDesc: 'Full 24-shade Apsara colour pencil set with specially designed sharpener',
+    desc: 'Expanded 24-colour palette with soft, break-resistant leads for shading, illustrations, and detailed school art projects.',
+    imgs: [
+      ['clean_apsara_color_24.jpg', 'Apsara Colour Pencils 24 Shades'],
+    ],
+  }),
+  buildProduct({
+    id: 575,
+    name: 'DOMS Colour Pencils - 10 Shades',
+    cat: CAT.crayonsColorPencils,
+    brand: 'DOMS',
+    packSize: '10 Shades',
+    unit: 'pack',
+    shortDesc: 'Bright hexagonal DOMS colour pencils — Pack of 10 shades',
+    desc: 'Vibrant, easy-to-sharpen colour pencils offering smooth laydown for kids and beginners.',
+    imgs: [
+      ['clean_doms_color_pencils_10.jpg', 'DOMS Colour Pencils 10 Shades'],
+    ],
+  }),
+  buildProduct({
+    id: 576,
+    name: 'DOMS Bi-Colour Wax Crayons - 24 Shades',
+    cat: CAT.crayonsColorPencils,
+    brand: 'DOMS',
+    packSize: '12 Dual Crayons (24 Shades) + Pencil & Eraser',
+    unit: 'pack',
+    shortDesc: 'Dual-ended bi-colour wax crayons giving 24 bright shades plus free drawing pencil & eraser',
+    desc: 'Two colours in every crayon for double the fun and compact storage! Includes 1 drawing pencil and 1 eraser inside.',
+    imgs: [
+      ['clean_doms_bicolour_crayons.jpg', 'DOMS Bi-Colour Wax Crayons 24 Shades'],
+    ],
+  }),
+
+  // =========================================================================
+  // 10. PAPER, BOOKS & OFFICE — NOTEBOOKS, CRAFT PAPER, GEOMETRY (ids 577–582)
+  // =========================================================================
+  buildProduct({
+    id: 577,
+    name: 'Long Size Notebook - 172 Pages',
+    cat: CAT.notebooks,
+    mrp: 50,
+    price: 50,
+    packSize: '1 Notebook · 172 Pages',
+    unit: 'book',
+    size: '27.2 × 16.7 cm',
+    featured: true,
+    shortDesc: 'Long Size 172-page notebook (27.2 × 16.7 cm) — Single Line & Unruled · ₹50',
+    desc: 'Sturdy Long Size 172-page school/college notebook available in both Single Line and Unruled formats.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.21.44_PM__1__91f14d23.jpeg', 'Notebook Price Display — Long Size ₹50 & King Size ₹48–₹55'],
+    ],
+  }),
+  buildProduct({
+    id: 578,
+    name: 'King Size Notebook - 172 Pages',
+    cat: CAT.notebooks,
+    mrp: 55,
+    price: 48,
+    packSize: '1 Notebook · 172 Pages',
+    unit: 'book',
+    size: '24 × 18 cm',
+    shortDesc: 'King Size 172-page ruled notebook (24 × 18 cm) — ₹48 to ₹55',
+    desc: 'Crisp King Size 172-page ruled notebook (24 × 18 cm) ideal for school notes and homework. Store price ranges ₹48–₹55 depending on brand/cover.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.21.44_PM__1__91f14d23.jpeg', 'Notebook Price Display — King Size ₹48–₹55 & Long Size ₹50'],
+    ],
+  }),
+  buildProduct({
+    id: 579,
+    name: 'Colour Craft Paper Rolls (Assorted 10 Colours)',
+    cat: CAT.craftPaper,
+    packSize: 'Assorted Colour Rolls',
+    unit: 'roll',
+    colour: 'Red, Orange, Yellow, Green, Blue, Purple, Pink, Black & More',
+    shortDesc: 'Smooth matte colour chart/craft paper rolls in vibrant assorted shades for projects & wrapping',
+    desc: 'Thick, smooth-finish chart and craft paper rolls ideal for school displays, book covers, DIY backgrounds, and festive decorations.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.17_PM__1__8483e4c5.jpeg', 'Assorted Colour Craft & Chart Paper Rolls'],
+    ],
+  }),
+  buildProduct({
+    id: 580,
+    name: 'A4 Coloured Craft & Chart Paper Sheets (Pack of 10)',
+    cat: CAT.craftPaper,
+    packSize: 'Pack of 10 Sheets',
+    unit: 'pack',
+    colour: '10 Assorted Colours',
+    size: 'A4 (21 × 29.7 cm)',
+    shortDesc: 'Bright assorted A4 coloured craft paper sheets for origami, school projects & card making',
+    desc: 'Pack of 10 vibrant solid-colour A4 sheets (yellow, brown, black, purple, greens, blue, pink, red) for effortless folding, cutting, and school craft work.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.21_PM_b79e89a2.jpeg', 'A4 Coloured Craft Paper Sheets Assorted Pack'],
+    ],
+  }),
+  buildProduct({
+    id: 581,
+    name: 'Apsara Deluxe Scale (15 cm)',
+    cat: CAT.geometry,
+    brand: 'Apsara',
+    packSize: '1 Scale',
+    unit: 'piece',
+    size: '15 cm / 6 inch',
+    shortDesc: 'Crystal-clear Apsara Deluxe 15 cm ruler with sharp metric & inch markings',
+    desc: 'Durable transparent plastic ruler with smudge-resistant centimetre and millimetre graduations for accurate school and office measuring.',
+    imgs: [
+      ['clean_apsara_scale.jpg', 'Apsara Deluxe 15 cm Scale'],
+    ],
+  }),
+  buildProduct({
+    id: 582,
+    name: "Apsara Students' Mathematical Instrument Set",
+    cat: CAT.geometry,
+    brand: 'Apsara',
+    mrp: 25,
+    price: 25,
+    packSize: '1 Pouch Set',
+    unit: 'set',
+    shortDesc: 'Clear student geometry pouch with deluxe scale, protractor & set squares — ₹25',
+    desc: 'Handy pocket-sized transparent pouch containing essential geometry instruments (ruler, protractor, and set squares) for exams and daily classwork.',
+    imgs: [
+      ['clean_apsara_math_set.jpg', "Apsara Students' Mathematical Instrument Set — ₹25"],
+    ],
+  }),
+
+  // =========================================================================
+  // 11. ARTS, CRAFTS & SCHOOL PROJECTS (ids 583–588)
+  // =========================================================================
+  buildProduct({
+    id: 583,
+    name: 'DOMS Tempera Colours (6 Shades)',
+    cat: CAT.paints,
+    brand: 'DOMS',
+    packSize: '6 Shade Cups + Brush',
+    unit: 'pack',
+    shortDesc: 'Beginner-friendly DOMS Tempera water-soluble paint cups (6 shades) with brush',
+    desc: 'Opaque, quick-drying tempera colours in snap-top mini pots bundled with a painting brush for school art projects.',
+    imgs: [
+      ['clean_doms_tempera_6.jpg', 'DOMS Tempera Colours 6 Shades'],
+    ],
+  }),
+  buildProduct({
+    id: 584,
+    name: 'DOMS Poster Colours - 6 Shades Tin',
+    cat: CAT.paints,
+    brand: 'DOMS',
+    packSize: '6 Bottles + Agitator',
+    unit: 'box',
+    shortDesc: 'Rich matte DOMS Poster Colours (6 shades) in reusable tin box with agitator',
+    desc: 'Smooth, high-opacity student poster colours that spread evenly on paper and chart boards. Packed in a sturdy metal tin.',
+    imgs: [
+      ['clean_doms_poster_6.jpg', 'DOMS Poster Colours 6 Shades Tin'],
+    ],
+  }),
+  buildProduct({
+    id: 585,
+    name: 'DOMS Poster Colours - 12 Shades Tin',
+    cat: CAT.paints,
+    brand: 'DOMS',
+    packSize: '12 Bottles + 2 Brushes & Agitator',
+    unit: 'box',
+    shortDesc: 'Complete 12-shade DOMS Poster Colours tin box with 2 brushes and agitator',
+    desc: 'Brilliant matte 12-colour poster paint set for posters, school competitions, and canvas crafts. Includes 2 brushes and 1 mixing agitator.',
+    imgs: [
+      ['clean_doms_poster_12.jpg', 'DOMS Poster Colours 12 Shades Tin'],
+    ],
+  }),
+  buildProduct({
+    id: 586,
+    name: 'A4 Glitter Foam Sheets (Pack of 10 Assorted)',
+    cat: CAT.foamOrigami,
+    packSize: 'Pack of 10 Sheets',
+    unit: 'pack',
+    colour: '10 Sparkling Assorted Colours',
+    size: 'A4 (21 × 29.7 cm)',
+    trending: true,
+    shortDesc: 'Sparkling A4 glitter craft sheets in 10 assorted colours — Easy to cut & shape',
+    desc: 'Bright, shimmering A4 glitter sheets ideal for greeting cards, festival decor, school projects, and DIY lettering.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_8.22.18_PM_220951d0.jpeg', 'A4 Glitter Foam Sheets Pack of 10 Assorted Colours'],
+      ['WhatsApp_Image_2026-12-22_at_8.22.19_PM_90b9b884.jpeg', 'A4 Glitter Foam Sheets 10 Assorted Colours — Key Features (21 × 29.7 cm)'],
+    ],
+  }),
+  buildProduct({
+    id: 587,
+    name: 'DOMS Fixy Fix White Glue (20g)',
+    cat: CAT.glueTapes,
+    brand: 'DOMS',
+    packSize: '20g Bottle',
+    unit: 'bottle',
+    shortDesc: 'Extra-strong general-purpose white craft & paper glue in precision nozzle bottle (20g)',
+    desc: 'Clean, quick-bonding DOMS Fixy Fix white adhesive ideal for paper, cardboard, school charts, and art projects.',
+    imgs: [
+      ['clean_doms_white_glue.jpg', 'DOMS Fixy Fix White Glue 20g'],
+    ],
+  }),
+  buildProduct({
+    id: 588,
+    name: 'DOMS Art Amusement Kit',
+    cat: CAT.projectKits,
+    brand: 'DOMS',
+    mrp: 99,
+    price: 99,
+    packSize: '1 Complete Kit',
+    unit: 'kit',
+    featured: true,
+    trending: true,
+    shortDesc: 'All-in-one DOMS Art Amusement Kit with crayons, pencils, eraser & sharpener — MRP ₹99',
+    desc: 'Value-packed gift and school starter kit containing DOMS plastic crayons, super-dark pencils, colour pencils, eraser, and sharpener inside a carry pouch.',
+    imgs: [
+      ['clean_doms_art_amusement.jpg', 'DOMS Art Amusement Kit — MRP ₹99'],
+    ],
+  }),
+
+  // =========================================================================
+  // 12. BANGLES & FASHION ACCESSORIES — EARRINGS & JHUMKAS (ids 589–594)
+  // =========================================================================
+  buildProduct({
+    id: 589,
+    name: 'Rich Jewellery Floral Stone Jhumka Earrings - Royal Blue',
+    cat: CAT.earrings,
+    brand: 'Rich Jewellery',
+    mrp: 180,
+    price: 180,
+    packSize: '1 Pair',
+    unit: 'pair',
+    colour: 'Gold / Royal Blue',
+    featured: true,
+    trending: true,
+    shortDesc: 'Antique gold floral stone stud jhumka earrings with matching royal blue bead drops — ₹180',
+    desc: 'Traditional Rich Jewellery antique gold-finish jhumka earrings featuring a floral royal blue stone stud, intricate textured bell dome, and shimmering blue bead ghungroo drops. Lightweight and festive for sarees, lehengas, and kurtis.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_9.03.09_PM_ef56db8b.jpeg', 'Rich Jewellery Floral Stone Jhumka Earrings Royal Blue — ₹180'],
+      ['WhatsApp_Image_2026-12-22_at_9.03.13_PM_e01ccec0.jpeg', 'Rich Jewellery Floral Stone Jhumka Earrings — All 5 colours display card (₹180)'],
+    ],
+  }),
+  buildProduct({
+    id: 590,
+    name: 'Rich Jewellery Floral Stone Jhumka Earrings - Ruby Red',
+    cat: CAT.earrings,
+    brand: 'Rich Jewellery',
+    mrp: 180,
+    price: 180,
+    packSize: '1 Pair',
+    unit: 'pair',
+    colour: 'Gold / Ruby Red',
+    featured: true,
+    trending: true,
+    shortDesc: 'Antique gold floral stone stud jhumka earrings with matching ruby red bead drops — ₹180',
+    desc: 'Traditional Rich Jewellery antique gold-finish jhumka earrings set with glowing ruby red floral stones, finely detailed filigree dome, and crimson bead drops. Ideal for bridal functions, poojas, and festive wear.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_9.03.12_PM__1__5de35ad5.jpeg', 'Rich Jewellery Floral Stone Jhumka Earrings Ruby Red — ₹180'],
+      ['WhatsApp_Image_2026-12-22_at_9.03.13_PM_e01ccec0.jpeg', 'Rich Jewellery Floral Stone Jhumka Earrings — All 5 colours display card (₹180)'],
+    ],
+  }),
+  buildProduct({
+    id: 591,
+    name: 'Rich Jewellery Floral Stone Jhumka Earrings - Rani Pink',
+    cat: CAT.earrings,
+    brand: 'Rich Jewellery',
+    mrp: 180,
+    price: 180,
+    packSize: '1 Pair',
+    unit: 'pair',
+    colour: 'Gold / Rani Pink',
+    featured: true,
+    trending: true,
+    shortDesc: 'Antique gold floral stone stud jhumka earrings with matching rani pink bead drops — ₹180',
+    desc: 'Vibrant Rich Jewellery antique gold-finish jhumka earrings featuring floral rani pink / magenta stones, an embossed gold bell, and matching pink bead edging. Easy to pair with silk sarees and ethnic suits.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_9.03.12_PM_a4e704a7.jpeg', 'Rich Jewellery Floral Stone Jhumka Earrings Rani Pink — ₹180'],
+      ['WhatsApp_Image_2026-12-22_at_9.03.13_PM_e01ccec0.jpeg', 'Rich Jewellery Floral Stone Jhumka Earrings — All 5 colours display card (₹180)'],
+    ],
+  }),
+  buildProduct({
+    id: 592,
+    name: 'Rich Jewellery Floral Stone Jhumka Earrings - Emerald Green',
+    cat: CAT.earrings,
+    brand: 'Rich Jewellery',
+    mrp: 180,
+    price: 180,
+    packSize: '1 Pair',
+    unit: 'pair',
+    colour: 'Gold / Emerald Green',
+    featured: true,
+    trending: true,
+    shortDesc: 'Antique gold floral stone stud jhumka earrings with matching emerald green bead drops — ₹180',
+    desc: 'Classic Rich Jewellery antique gold-finish jhumka earrings adorned with deep emerald green floral stones, intricate textured dome detailing, and green bead drops. A timeless favourite for weddings and celebrations.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_9.03.13_PM__1__6e4ab74c.jpeg', 'Rich Jewellery Floral Stone Jhumka Earrings Emerald Green — ₹180'],
+      ['WhatsApp_Image_2026-12-22_at_9.03.13_PM_e01ccec0.jpeg', 'Rich Jewellery Floral Stone Jhumka Earrings — All 5 colours display card (₹180)'],
+    ],
+  }),
+  buildProduct({
+    id: 593,
+    name: 'Rich Jewellery Floral Stone Jhumka Earrings - Smoky Grey',
+    cat: CAT.earrings,
+    brand: 'Rich Jewellery',
+    mrp: 180,
+    price: 180,
+    packSize: '1 Pair',
+    unit: 'pair',
+    colour: 'Gold / Smoky Grey',
+    trending: true,
+    shortDesc: 'Antique gold floral stone stud jhumka earrings with smoky grey/black bead drops — ₹180',
+    desc: 'Elegant Rich Jewellery antique gold-finish jhumka earrings crafted with faceted smoky grey stones, finely carved gold bell dome, and charcoal bead edging. Complements modern neutrals, black, silver, and festive outfits.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_9.03.13_PM__2__9153da7b.jpeg', 'Rich Jewellery Floral Stone Jhumka Earrings Smoky Grey — ₹180'],
+      ['WhatsApp_Image_2026-12-22_at_9.03.13_PM_e01ccec0.jpeg', 'Rich Jewellery Floral Stone Jhumka Earrings — All 5 colours display card (₹180)'],
+    ],
+  }),
+  buildProduct({
+    id: 594,
+    name: 'Rich Jewellery Floral Stone Jhumka Earrings - 5 Color Collection',
+    cat: CAT.earrings,
+    brand: 'Rich Jewellery',
+    mrp: 180,
+    price: 180,
+    packSize: '1 Pair (Choose Color)',
+    unit: 'pair',
+    colour: '5 Shades: Emerald Green, Smoky Grey, Ruby Red, Rani Pink, Royal Blue',
+    featured: true,
+    shortDesc: 'Choose any colour from 5 antique gold floral stone jhumka pairs — ₹180 per pair',
+    desc: 'Full 5-colour display card collection of Rich Jewellery antique gold floral stone jhumka earrings. Pick your favourite pair from Emerald Green, Smoky Grey, Ruby Red, Rani Pink, or Royal Blue.',
+    imgs: [
+      ['WhatsApp_Image_2026-12-22_at_9.03.13_PM_e01ccec0.jpeg', 'Rich Jewellery Floral Stone Jhumka Earrings — All 5 colours card (₹180)'],
+      ['WhatsApp_Image_2026-12-22_at_9.03.09_PM_ef56db8b.jpeg', 'Royal Blue pair'],
+      ['WhatsApp_Image_2026-12-22_at_9.03.12_PM__1__5de35ad5.jpeg', 'Ruby Red pair'],
+      ['WhatsApp_Image_2026-12-22_at_9.03.12_PM_a4e704a7.jpeg', 'Rani Pink pair'],
+      ['WhatsApp_Image_2026-12-22_at_9.03.13_PM__1__6e4ab74c.jpeg', 'Emerald Green pair'],
+      ['WhatsApp_Image_2026-12-22_at_9.03.13_PM__2__9153da7b.jpeg', 'Smoky Grey pair'],
+    ],
+    variants: makeColourVariants(
+      594,
+      'AFGS-UP-067',
+      ['Emerald Green', 'Smoky Grey', 'Ruby Red', 'Rani Pink', 'Royal Blue'],
+      180,
+      180,
+      null,
+      1
+    ),
+  }),
+];

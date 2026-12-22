@@ -330,6 +330,12 @@ export const NEW_BANGLE_PRODUCTS: Product[] = [
         alt_text: 'Available colours chart — 8 single colour packs of 12',
         is_primary: false,
       },
+      {
+        id: 51804,
+        url: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_8.22.04_PM__1__a16f9915.jpeg',
+        alt_text: 'Premium Rain Drops Bangles Magenta Pink in-hand view',
+        is_primary: false,
+      },
     ],
     variants: [
       {
@@ -538,6 +544,12 @@ export const NEW_BANGLE_PRODUCTS: Product[] = [
         url: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_11.36.04_AM__1__8d2f2b77.jpeg',
         alt_text: 'Premium Rain Drops Bangles Cluster Stone Wine Maroon pack of 12',
         is_primary: true,
+      },
+      {
+        id: 52302,
+        url: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_8.22.01_PM__1__481b5709.jpeg',
+        alt_text: 'Premium Rain Drops Bangles Cluster Stone Wine Maroon close-up in hand',
+        is_primary: false,
       },
     ],
     variants: makeSizeVariants(523, 'AFGS-NEW-009', 'Wine Maroon', 250, 180),

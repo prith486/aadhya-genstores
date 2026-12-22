@@ -11,17 +11,17 @@ function TopDecorativeCurves() {
       aria-hidden="true"
       className="w-full h-[64px] sm:h-[82px] block pointer-events-none select-none"
     >
-      {/* Soft warm sand ribbon */}
+      {/* Soft neutral ribbon */}
       <path
         d="M0 64 C110 88 210 38 355 20 C460 7 535 0 600 0 V18 C525 18 450 28 345 48 C205 74 96 96 0 80 Z"
-        fill="#ECDAC2"
-        opacity="0.72"
+        fill="#F4F4F2"
+        opacity="0.9"
       />
-      {/* Fine antique gold sweeping arc */}
+      {/* Fine neutral sweeping arc */}
       <path
         d="M0 78 C128 84 260 28 420 12 C495 4 552 3 600 5"
         fill="none"
-        stroke="#DFC49F"
+        stroke="#DFDFDB"
         strokeWidth="1.2"
       />
       {/* Crisp deep burgundy accent curve */}
@@ -43,17 +43,17 @@ function BottomDecorativeCurves() {
       aria-hidden="true"
       className="w-full h-[54px] sm:h-[72px] block pointer-events-none select-none"
     >
-      {/* Soft left-to-right warm sand wave */}
+      {/* Soft left-to-right neutral wave */}
       <path
         d="M0 34 C95 16 175 56 290 66 C400 76 495 42 600 2 V84 H0 Z"
-        fill="#F2E4D1"
-        opacity="0.82"
+        fill="#F7F7F5"
+        opacity="0.95"
       />
-      {/* Subtle lower gold curve */}
+      {/* Subtle lower neutral curve */}
       <path
         d="M0 58 C120 38 235 72 355 72 C465 72 535 48 600 24"
         fill="none"
-        stroke="#DEC4A0"
+        stroke="#DFDFDB"
         strokeWidth="1.15"
       />
       {/* Sweeping burgundy signature arc */}
@@ -96,7 +96,7 @@ export function StoreFooter() {
   };
 
   return (
-    <footer className="relative w-full bg-[#FBF5EC] text-[#1D1610] overflow-hidden border-t border-[#ECE0CF]">
+    <footer className="relative w-full bg-white text-[#1D1610] overflow-hidden border-t border-[#E8E8E4]">
       {/* Sculptural Top Curves */}
       <TopDecorativeCurves />
 
@@ -152,7 +152,7 @@ export function StoreFooter() {
           </div>
 
           {/* Right Column: Shop */}
-          <div className="border-l border-[#C9AB80]/65 pl-4 sm:pl-9 pt-1 min-w-0">
+          <div className="border-l border-[#DFDFDB] pl-4 sm:pl-9 pt-1 min-w-0">
             <h3 className="font-serif-editorial text-[20px] sm:text-[26px] font-bold leading-tight text-[#17120E] mb-3">
               Shop
             </h3>
@@ -225,7 +225,7 @@ export function StoreFooter() {
         </div>
 
         {/* Store Status & View on Maps Pill Bar */}
-        <div className="mt-7 bg-[#F6EDE0] border border-[#E0CEB5] rounded-full px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2.5 sm:gap-5">
+        <div className="mt-7 bg-[#FAFAFA] border border-[#E5E5E2] rounded-full px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2.5 sm:gap-5">
           {/* Left: Store Icon + Live Open/Closed + Hours */}
           <div className="flex items-center gap-2 sm:gap-3.5 min-w-0 flex-1 pl-1.5 sm:pl-2">
             <Store
@@ -257,7 +257,7 @@ export function StoreFooter() {
           {/* Vertical Divider */}
           <span
             aria-hidden="true"
-            className="w-px h-6 bg-[#C9AB80]/70 shrink-0"
+            className="w-px h-6 bg-[#DFDFDB] shrink-0"
           />
 
           {/* Right: View on Maps Button */}
@@ -265,7 +265,7 @@ export function StoreFooter() {
             href={mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-1.5 sm:py-2 rounded-full border-[1.5px] border-[#8B0D0F] bg-[#FBF5EC]/70 hover:bg-[#8B0D0F] text-[#8B0D0F] hover:text-white transition-colors text-[12.5px] sm:text-[14.5px] font-semibold whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-1.5 sm:py-2 rounded-full border-[1.5px] border-[#8B0D0F] bg-white hover:bg-[#8B0D0F] text-[#8B0D0F] hover:text-white transition-colors text-[12.5px] sm:text-[14.5px] font-semibold whitespace-nowrap shrink-0"
           >
             <MapPin className="w-[14px] h-[14px] sm:w-[15px] sm:h-[15px] shrink-0" strokeWidth={1.85} />
             <span>View on Maps</span>
@@ -276,10 +276,10 @@ export function StoreFooter() {
           </a>
         </div>
 
-        {/* Horizontal Warm-Gold Divider */}
+        {/* Horizontal Divider */}
         <div
           aria-hidden="true"
-          className="mt-7 h-px w-full bg-[#C9AB80]/60"
+          className="mt-7 h-px w-full bg-[#DFDFDB]"
         />
 
         {/* Help & About 2-Column Section */}
@@ -331,7 +331,7 @@ export function StoreFooter() {
           </div>
 
           {/* About */}
-          <div className="border-l border-[#C9AB80]/65 pl-5 sm:pl-9 min-w-0">
+          <div className="border-l border-[#DFDFDB] pl-5 sm:pl-9 min-w-0">
             <h3 className="font-serif-editorial text-[20px] sm:text-[26px] font-bold leading-tight text-[#17120E] mb-3">
               About
             </h3>
@@ -376,10 +376,10 @@ export function StoreFooter() {
           </div>
         </div>
 
-        {/* Horizontal Warm-Gold Divider */}
+        {/* Horizontal Divider */}
         <div
           aria-hidden="true"
-          className="mt-7 h-px w-full bg-[#C9AB80]/60"
+          className="mt-7 h-px w-full bg-[#DFDFDB]"
         />
 
         {/* Creator Credit Block */}

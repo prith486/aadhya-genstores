@@ -88,6 +88,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
 
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [selectedSize, setSelectedSize] = useState<string>('');
+  const [selectedColour, setSelectedColour] = useState<string>('');
   const [quantity, setQuantity] = useState(1);
   const [pinCode, setPinCode] = useState('');
   const [pinResult, setPinResult] = useState<{
@@ -104,13 +105,28 @@ export function ProductDetailPage({ slug }: { slug: string }) {
     [product]
   );
 
+  // Distinct colour options stored inside this single product's variants array (e.g., 6-colour / 8-colour charts)
+  const variantColours = useMemo(() => {
+    if (!product || product.variants.length <= 1) return [];
+    const seen = new Set<string>();
+    const list: string[] = [];
+    for (const v of product.variants) {
+      const c = v.colour?.trim();
+      if (!c || seen.has(c.toLowerCase())) continue;
+      seen.add(c.toLowerCase());
+      list.push(c);
+    }
+    return list;
+  }, [product]);
+
   useEffect(() => {
     setActiveImageIdx(0);
     setQuantity(1);
     setPinResult(null);
     setActiveTab('details');
     setSelectedSize(parsedSizes[0] || '');
-  }, [slug, parsedSizes]);
+    setSelectedColour(variantColours[0] || '');
+  }, [slug, parsedSizes, variantColours]);
 
   // Real sibling colour variants that share the exact same product prefix
   const colourSiblings = useMemo(() => {
@@ -215,15 +231,37 @@ export function ProductDetailPage({ slug }: { slug: string }) {
     product.category_slug === 'bangles-fashion-accessories' &&
     product.name.toLowerCase().includes('bangle');
 
+  // Exact matching ProductVariant for the user's selected colour or size
+  const selectedVariant = useMemo(() => {
+    if (product.variants.length === 0) return undefined;
+    if (variantColours.length > 1 && selectedColour) {
+      const colMatch = product.variants.find(
+        (v) => v.colour?.trim().toLowerCase() === selectedColour.toLowerCase()
+      );
+      if (colMatch) {
+        if (selectedSize && colMatch.size === selectedSize) return colMatch;
+        return colMatch;
+      }
+    }
+    if (selectedSize) {
+      const sizeMatch = product.variants.find(
+        (v) => v.size?.trim() === selectedSize
+      );
+      if (sizeMatch) return sizeMatch;
+    }
+    return product.variants[0];
+  }, [product, variantColours.length, selectedColour, selectedSize]);
+
+  const effectiveColour =
+    selectedColour || (product.specifications?.colour ? String(product.specifications.colour) : '');
+
   const buyNowMessage = [
     `Hello Adhya Fancy & General Store, I would like to order / check availability:`,
     `• Product: ${product.name}`,
-    `• SKU: ${product.sku}`,
+    `• SKU: ${selectedVariant?.sku || product.sku}`,
     `• Quantity: ${quantity}`,
     selectedSize ? `• Size: ${selectedSize}` : null,
-    product.specifications?.colour
-      ? `• Colour: ${product.specifications.colour}`
-      : null,
+    effectiveColour ? `• Colour: ${effectiveColour}` : null,
     priced
       ? `• Listed price: ${formatProductPrice(product)} each`
       : '• Price: Please confirm',
@@ -258,7 +296,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
   };
 
   const handleBuyNow = () => {
-    addToBag(product, quantity);
+    addToBag(product, quantity, selectedVariant);
     setBagOpen(true);
   };
 
@@ -439,8 +477,50 @@ export function ProductDetailPage({ slug }: { slug: string }) {
                 {product.short_description}
               </p>
 
-              {/* Colour Selector (Real colour + real sibling links if available) */}
-              {product.specifications?.colour && (
+              {/* Colour Selector (multi-colour variant chart OR real sibling links) */}
+              {variantColours.length > 1 ? (
+                <div className="mt-5">
+                  <p className="text-[13.5px] text-[#111110]">
+                    <span className="font-bold">Colour:</span>{' '}
+                    <span>{selectedColour || variantColours[0]}</span>
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-3">
+                    {variantColours.map((col) => {
+                      const isCurrent =
+                        (selectedColour || variantColours[0]) === col;
+                      return (
+                        <button
+                          key={col}
+                          type="button"
+                          onClick={() => setSelectedColour(col)}
+                          title={col}
+                          aria-label={`Select colour ${col}`}
+                          aria-pressed={isCurrent}
+                          className="flex flex-col items-center gap-1 group"
+                        >
+                          <span
+                            className={`w-[32px] h-[32px] rounded-full transition-transform ${
+                              isCurrent
+                                ? 'ring-2 ring-offset-2 ring-[#C22719]'
+                                : 'ring-1 ring-[#D2D1CC] group-hover:ring-[#111110]'
+                            }`}
+                            style={{ background: colourToCss(col) }}
+                          />
+                          <span
+                            className={`text-[11px] leading-none max-w-[68px] truncate ${
+                              isCurrent
+                                ? 'font-semibold text-[#111110]'
+                                : 'text-[#555450]'
+                            }`}
+                          >
+                            {shortColourLabel(col)}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : product.specifications?.colour ? (
                 <div className="mt-5">
                   <p className="text-[13.5px] text-[#111110]">
                     <span className="font-bold">Colour:</span>{' '}
@@ -484,7 +564,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
                     })}
                   </div>
                 </div>
-              )}
+              ) : null}
 
               {/* Size Selector (only when real size spec exists) */}
               {parsedSizes.length > 0 && (
@@ -558,7 +638,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
                 <div className="flex gap-2.5">
                   <button
                     type="button"
-                    onClick={() => addToBag(product, quantity)}
+                    onClick={() => addToBag(product, quantity, selectedVariant)}
                     className="adhya-btn-primary flex-1 h-[48px] font-bold text-[15px] inline-flex items-center justify-center gap-2"
                   >
                     <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.9} />
