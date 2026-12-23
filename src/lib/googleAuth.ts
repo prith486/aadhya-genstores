@@ -53,10 +53,39 @@ export async function signInWithGoogleSheets(): Promise<{
     const result = await signInWithPopup(auth, provider);
     const credential = GoogleAuthProvider.credentialFromResult(result);
     if (!credential?.accessToken) {
-      throw new Error('Could not obtain Google Sheets access token. Please try signing in again.');
+      throw new Error(
+        'Google signed in, but did not return Google Sheets permission. Please try again and allow spreadsheet access.'
+      );
     }
     cachedAccessToken = credential.accessToken;
     return { user: result.user, accessToken: cachedAccessToken };
+  } catch (err: unknown) {
+    const code =
+      typeof err === 'object' && err !== null && 'code' in err
+        ? String((err as { code?: unknown }).code)
+        : '';
+    if (code === 'auth/popup-blocked') {
+      throw new Error(
+        'Your browser blocked the Google Sign-In popup. Please allow popups for this site (or open the app in a new tab) and try again.'
+      );
+    }
+    if (code === 'auth/popup-closed-by-user') {
+      throw new Error(
+        'The Google Sign-In window was closed before completing sign-in. Please tap "Sign in with Google" and try again.'
+      );
+    }
+    if (code === 'auth/cancelled-popup-request') {
+      throw new Error('Another sign-in popup is already open. Please finish or close it first.');
+    }
+    if (code === 'auth/unauthorized-domain') {
+      throw new Error(
+        `This domain (${window.location.hostname}) is not authorized for Google Sign-In yet. Open the app via its official URL or add this domain in Firebase Auth settings.`
+      );
+    }
+    if (code === 'auth/network-request-failed') {
+      throw new Error('Network error during Google Sign-In. Check your internet connection and try again.');
+    }
+    throw err;
   } finally {
     isSigningIn = false;
   }

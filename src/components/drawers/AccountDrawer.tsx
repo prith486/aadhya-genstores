@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import {
   AlertCircle,
+  ExternalLink,
   Heart,
-  Loader2,
   LogOut,
   MapPin,
   Phone,
@@ -21,6 +21,7 @@ import {
   signOutGoogle,
 } from '../../lib/googleAuth';
 import {
+  DEFAULT_OWNER_EMAIL,
   isEmailAuthorized,
   normalizeEmail,
   readCachedAdmins,
@@ -31,6 +32,7 @@ import {
   SheetsApiError,
   fetchAdminsFromSheet,
 } from '../../lib/sheetsSync';
+import { GoogleSignInButton } from '../common/GoogleSignInButton';
 import { ProductImage } from '../common/ProductImage';
 
 export function AccountDrawer() {
@@ -48,6 +50,7 @@ export function AccountDrawer() {
 
   const [signingIn, setSigningIn] = useState(false);
   const [ownerError, setOwnerError] = useState<string | null>(null);
+  const [, setAuthTick] = useState(0);
 
   if (!isAccountOpen) return null;
 
@@ -77,6 +80,9 @@ export function AccountDrawer() {
     try {
       const { user, accessToken } = await signInWithGoogleSheets();
       const email = normalizeEmail(user.email || '');
+      const isPrimaryOwner =
+        email === normalizeEmail(DEFAULT_OWNER_EMAIL) &&
+        user.emailVerified !== false;
       let allowedList = readCachedAdmins();
 
       let savedSheetId: string | null = null;
@@ -100,18 +106,28 @@ export function AccountDrawer() {
             err instanceof SheetsApiError &&
             (err.status === 403 || err.status === 404)
           ) {
-            await signOutGoogle();
-            setOwnerError(
-              `Access denied: ${
-                email || 'This Google account'
-              } does not have permission to open the connected Store Google Sheet.`
-            );
-            return;
+            if (isPrimaryOwner) {
+              // Never lock out the primary owner due to a stale/deleted/other-account sheet ID
+              try {
+                window.localStorage.removeItem(CONNECTED_SHEET_ID_KEY);
+              } catch {
+                // ignore
+              }
+              showToast('Cleared inaccessible sheet link. Create or reconnect a sheet in Sheet Setup.');
+            } else {
+              await signOutGoogle();
+              setOwnerError(
+                `Access denied: ${
+                  email || 'This Google account'
+                } does not have permission to open the connected Store Google Sheet.`
+              );
+              return;
+            }
           }
         }
       }
 
-      if (!isEmailAuthorized(email, user.emailVerified, allowedList)) {
+      if (!isPrimaryOwner && !isEmailAuthorized(email, user.emailVerified, allowedList)) {
         await signOutGoogle();
         setOwnerError(
           `Access restricted: ${
@@ -121,7 +137,23 @@ export function AccountDrawer() {
         return;
       }
 
+      if (
+        isPrimaryOwner &&
+        !allowedList.some((entry) => normalizeEmail(entry.email) === email)
+      ) {
+        allowedList = [
+          {
+            email,
+            role: 'owner',
+            addedBy: 'system',
+            addedAt: 'Initial owner',
+          },
+          ...allowedList,
+        ];
+      }
+
       saveCachedAdmins(allowedList);
+      setAuthTick((n) => n + 1);
       setAccountOpen(false);
       navigate('/owner');
       showToast(`Signed in as ${email}`);
@@ -139,6 +171,7 @@ export function AccountDrawer() {
   const handleOwnerSignOut = async () => {
     await signOutGoogle();
     setOwnerError(null);
+    setAuthTick((n) => n + 1);
     showToast('Signed out from owner panel');
   };
 
@@ -172,13 +205,14 @@ export function AccountDrawer() {
         <div data-lenis-prevent className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
           <div className="border border-[#E5E4DF] p-4 bg-[#FAFAFA] space-y-3">
             <div>
-              <p className="text-[13.5px] font-semibold text-[#111110]">
-                Store Owner Access
+              <p className="text-[13.5px] font-semibold text-[#111110] inline-flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#8B0D0F]" />
+                <span>Sign in as Owner</span>
               </p>
               <p className="mt-1 text-[12.5px] text-[#555450] leading-relaxed">
                 {isOwnerSessionActive
                   ? `Signed in as ${activeUser?.email}.`
-                  : 'Restricted to authorized owner Gmail accounts only.'}
+                  : 'Sign in with your authorized Google account (e.g. mailmind46@gmail.com) to manage prices, stock, orders, and your Google Sheet.'}
               </p>
             </div>
 
@@ -192,23 +226,24 @@ export function AccountDrawer() {
               </div>
             )}
 
-            <button
-              type="button"
-              disabled={signingIn}
-              onClick={handleOwnerSignIn}
-              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-[6px] bg-[#8B0D0F] hover:bg-[#700A0C] text-white text-[13px] font-semibold transition-colors disabled:opacity-60"
-            >
-              {signingIn ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
+            {isOwnerSessionActive ? (
+              <button
+                type="button"
+                onClick={handleOwnerSignIn}
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-[6px] bg-[#8B0D0F] hover:bg-[#700A0C] text-white text-[13px] font-semibold transition-colors"
+              >
                 <ShieldCheck className="w-4 h-4" />
-              )}
-              <span>
-                {isOwnerSessionActive ? 'Open Owner Panel' : 'Sign in as owner'}
-              </span>
-            </button>
+                <span>Open Owner Panel</span>
+              </button>
+            ) : (
+              <GoogleSignInButton
+                onClick={handleOwnerSignIn}
+                loading={signingIn}
+                fullWidth
+              />
+            )}
 
-            {isOwnerSessionActive && (
+            {isOwnerSessionActive ? (
               <button
                 type="button"
                 onClick={handleOwnerSignOut}
@@ -216,6 +251,18 @@ export function AccountDrawer() {
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Sign out</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setAccountOpen(false);
+                  navigate('/owner');
+                }}
+                className="w-full inline-flex items-center justify-center gap-1.5 py-1 text-[12px] font-medium text-[#555450] hover:text-[#8B0D0F] transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Or open Owner Sign-In page</span>
               </button>
             )}
           </div>
