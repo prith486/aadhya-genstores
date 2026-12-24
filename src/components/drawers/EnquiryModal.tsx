@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { getWhatsAppUrl } from '../../data/catalog';
@@ -47,6 +47,21 @@ export function EnquiryModal() {
   const [selectedService, setSelectedService] = useState<string>('');
   const [name, setName] = useState('');
   const [details, setDetails] = useState('');
+
+  useEffect(() => {
+    setSelectedService('');
+  }, [enquiryType]);
+
+  useEffect(() => {
+    if (!enquiryType) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setEnquiryType(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [enquiryType, setEnquiryType]);
 
   if (!enquiryType) return null;
 
@@ -166,7 +181,7 @@ export function EnquiryModal() {
           </a>
 
           <p className="text-[11.5px] text-[#7A7872] text-center">
-            No hidden charges — our team replies during store hours (10 AM – 9
+            No hidden charges — our team replies during store hours (9 AM – 9
             PM).
           </p>
         </div>

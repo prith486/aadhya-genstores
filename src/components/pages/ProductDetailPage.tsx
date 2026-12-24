@@ -200,7 +200,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
             Product not found
           </h1>
           <p className="mt-2 text-[15px] text-[#555450]">
-            This item isn’t in our recovered catalogue.
+            This item isn’t in our catalogue right now.
           </p>
           <button
             type="button"
@@ -830,7 +830,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
                   .
                 </p>
                 <p>
-                  <strong>Support hours:</strong> 10 AM – 9 PM · Phone /
+                  <strong>Support hours:</strong> 9 AM – 9 PM · Phone /
                   WhatsApp:{' '}
                   <span className="tabular-nums font-medium">
                     {settings?.contact_number || '7676997703, 6361076303'}

@@ -186,7 +186,7 @@ export function StoreHeader() {
   return (
     <header className="sticky top-0 z-40 bg-white">
       {/* Row 1: Wordmark, Search, Account & Bag */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 h-[58px] sm:h-[78px] flex items-center justify-between gap-4 sm:gap-8">
+      <div className="max-w-[1440px] mx-auto px-3.5 min-[380px]:px-4 sm:px-8 lg:px-10 h-[58px] sm:h-[78px] flex items-center justify-between gap-2 sm:gap-8">
         {/* Brand Wordmark */}
         <a
           href="/"
@@ -197,10 +197,10 @@ export function StoreHeader() {
           className="flex flex-col shrink-0 group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C22719]"
           aria-label="Adhya Fancy & General Store Home"
         >
-          <span className="font-display text-[26px] sm:text-[31px] font-extrabold leading-[0.86] tracking-[-0.045em] text-[#111110]">
+          <span className="font-display text-[24px] min-[360px]:text-[26px] sm:text-[31px] font-extrabold leading-[0.86] tracking-[-0.045em] text-[#111110]">
             adhya<span className="text-[#C22719]">.</span>
           </span>
-          <span className="text-[7.5px] sm:text-[8.5px] font-bold tracking-[0.145em] text-[#1C1B19] mt-[5px] whitespace-nowrap">
+          <span className="text-[6.8px] min-[360px]:text-[7.5px] sm:text-[8.5px] font-bold tracking-[0.135em] sm:tracking-[0.145em] text-[#1C1B19] mt-[5px] whitespace-nowrap">
             FANCY &amp; GENERAL STORE
           </span>
         </a>
@@ -310,7 +310,7 @@ export function StoreHeader() {
         </div>
 
         {/* Utility Actions */}
-        <div className="flex items-center gap-2 sm:gap-7 shrink-0">
+        <div className="flex items-center gap-0.5 min-[360px]:gap-1.5 sm:gap-7 shrink-0">
           <button
             type="button"
             onClick={() => setAccountOpen(true)}

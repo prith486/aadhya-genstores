@@ -2,13 +2,23 @@ import { useEffect, useState } from 'react';
 
 const LETTERS = ['a', 'd', 'h', 'y', 'a'];
 
+const SPLASH_SESSION_KEY = 'adhya_intro_seen_v1';
+
 export function IntroSplash() {
   const [phase, setPhase] = useState<'play' | 'exit' | 'done'>(() => {
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (typeof window === 'undefined') return 'done';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return 'done';
+    }
+    if (window.location.pathname.startsWith('/owner')) {
+      return 'done';
+    }
+    try {
+      if (window.sessionStorage.getItem(SPLASH_SESSION_KEY) === '1') {
+        return 'done';
+      }
+    } catch {
+      // ignore storage errors
     }
     return 'play';
   });
@@ -17,6 +27,11 @@ export function IntroSplash() {
     if (phase === 'done') return;
 
     if (phase === 'play') {
+      try {
+        window.sessionStorage.setItem(SPLASH_SESSION_KEY, '1');
+      } catch {
+        // ignore storage errors
+      }
       const exitTimer = window.setTimeout(() => {
         setPhase('exit');
       }, 1020);

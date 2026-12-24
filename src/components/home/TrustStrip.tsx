@@ -4,7 +4,7 @@ const DESKTOP_TRUST_ITEMS = [
   { icon: Truck, label: 'Free shipping above ₹499' },
   { icon: Zap, label: 'Same-day local delivery*' },
   { icon: Store, label: 'In-store pickup available' },
-  { icon: Headphones, label: 'Support: 10 AM – 9 PM' },
+  { icon: Headphones, label: 'Support: 9 AM – 9 PM' },
 ];
 
 const MOBILE_TRUST_ITEMS = [
@@ -31,7 +31,7 @@ export function TrustStrip() {
                 className="w-[18px] h-[18px] text-[#1D1916] shrink-0"
                 strokeWidth={1.65}
               />
-              <span className="text-[11px] min-[400px]:text-[11.5px] font-medium text-[#1D1916] leading-[1.24] whitespace-nowrap">
+              <span className="text-[10px] min-[360px]:text-[10.5px] min-[390px]:text-[11.5px] font-medium text-[#1D1916] leading-[1.24] break-words">
                 {line1}
                 <br />
                 <span className="text-[#5C5349] font-normal">{line2}</span>

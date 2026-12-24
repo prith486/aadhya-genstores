@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Search, ShoppingCart, X } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import {
@@ -25,6 +25,21 @@ export function DepartmentBrowseDrawer() {
   const [localQuery, setLocalQuery] = useState('');
   const [sort, setSort] = useState<SortOption>('default');
   const [visibleCount, setVisibleCount] = useState(24);
+
+  useEffect(() => {
+    setLocalQuery('');
+    setSort('default');
+    setVisibleCount(24);
+  }, [browseFilter]);
+
+  useEffect(() => {
+    if (!browseFilter) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeBrowse();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [browseFilter, closeBrowse]);
 
   const filteredProducts = useMemo(() => {
     if (!browseFilter) return [];

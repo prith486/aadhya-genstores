@@ -34,6 +34,7 @@ import {
 } from '../../lib/sheetsSync';
 import { GoogleSignInButton } from '../common/GoogleSignInButton';
 import { ProductImage } from '../common/ProductImage';
+import { PWAInstallButton } from '../common/PWAInstallButton';
 
 export function AccountDrawer() {
   const {
@@ -267,16 +268,7 @@ export function AccountDrawer() {
             )}
           </div>
 
-          <div className="border border-[#E5E4DF] p-4 bg-[#FAF9F6]">
-            <p className="text-[13.5px] font-semibold text-[#111110]">
-              Customer Sign-In Coming with Account Page
-            </p>
-            <p className="mt-1 text-[12.5px] text-[#555450] leading-relaxed">
-              Full login, address book, and order tracking will be built once
-              the Account reference layout is supplied. Your saved items and bag
-              stay preserved locally.
-            </p>
-          </div>
+          <PWAInstallButton variant="card" />
 
           <div>
             <div className="flex items-center justify-between mb-3">

@@ -25,12 +25,13 @@ import { EnquiryModal } from './components/drawers/EnquiryModal';
 import { ToastNotice } from './components/common/ToastNotice';
 import { IntroSplash } from './components/common/IntroSplash';
 import { SmoothScroll } from './components/common/SmoothScroll';
+import { OfflineIndicator } from './components/common/OfflineIndicator';
 
 function AppShell() {
   const { route, activeCategorySlug, activeProductSlug, error } = useStore();
 
   return (
-    <div className="min-h-screen bg-white text-[#111110] flex flex-col pb-[56px] md:pb-0">
+    <div className="min-h-screen w-full overflow-x-clip bg-white text-[#111110] flex flex-col pb-[calc(56px+env(safe-area-inset-bottom))] md:pb-0">
       <StoreHeader />
 
       {error && (
@@ -58,10 +59,9 @@ function AppShell() {
       ) : (
         <>
           <main className="flex-1">
-            {/* Mobile-only first-screen frame: keeps Hero + Trust Strip + 4 category cards balanced above the bottom bar; promo banner starts on scroll */}
-            <div className="flex flex-col min-h-[calc(100svh-164px-env(safe-area-inset-bottom))] sm:min-h-[calc(100svh-184px-env(safe-area-inset-bottom))] md:min-h-0 md:block bg-white md:bg-transparent">
+            <div className="flex flex-col md:block bg-white md:bg-transparent">
               <HomeHero />
-              <div className="mt-auto shrink-0 flex flex-col md:contents">
+              <div className="shrink-0 flex flex-col md:contents">
                 <TrustStrip />
                 <CategoryRow />
               </div>
@@ -81,6 +81,7 @@ function AppShell() {
       <AccountDrawer />
       <EnquiryModal />
       <ToastNotice />
+      <OfflineIndicator />
       <IntroSplash />
       <SmoothScroll />
       <MobileBottomNav />

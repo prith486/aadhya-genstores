@@ -27,10 +27,10 @@ export function ServiceSplitBanners() {
             <button
               type="button"
               onClick={() => setEnquiryType('gifts')}
-              className="mt-5 inline-flex items-center gap-2 text-[14px] font-semibold text-[#C22719] hover:text-[#A61F13] transition-colors whitespace-nowrap"
+              className="mt-5 inline-flex items-center gap-2 text-left text-[14px] font-semibold text-[#C22719] hover:text-[#A61F13] transition-colors"
             >
               <span>Create a personalized gift</span>
-              <ArrowRight className="w-4 h-4" strokeWidth={2} />
+              <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={2} />
             </button>
           </div>
 

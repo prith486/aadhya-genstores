@@ -1,7 +1,13 @@
+import { useState } from 'react';
 import { ArrowUpRight, Heart, Mail, MapPin, Phone, Store } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { getWhatsAppUrl } from '../../data/catalog';
 import { useStoreOpenStatus } from './StoreHoursCard';
+import { PWAInstallButton } from '../common/PWAInstallButton';
+import {
+  StoreInfoModal,
+  type StoreInfoTopic,
+} from '../common/StoreInfoModal';
 
 function TopDecorativeCurves() {
   return (
@@ -74,9 +80,9 @@ export function StoreFooter() {
     setEnquiryType,
     setAccountOpen,
     settings,
-    showToast,
   } = useStore();
   const storeStatus = useStoreOpenStatus();
+  const [infoTopic, setInfoTopic] = useState<StoreInfoTopic | null>(null);
 
   const whatsappUrl = getWhatsAppUrl(
     settings?.whatsapp_number || '7676997703',
@@ -90,10 +96,6 @@ export function StoreFooter() {
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     `${settings?.store_display_name || 'Adhya Fancy General Store'}, ${storeAddress}`
   )}`;
-
-  const handleInfoPlaceholder = (label: string) => {
-    showToast(`${label} page will be added with its reference layout`);
-  };
 
   return (
     <footer className="relative w-full bg-white text-[#1D1610] overflow-hidden border-t border-[#E8E8E4]">
@@ -225,11 +227,11 @@ export function StoreFooter() {
         </div>
 
         {/* Store Status & View on Maps Pill Bar */}
-        <div className="mt-7 bg-[#FAFAFA] border border-[#E5E5E2] rounded-full px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2.5 sm:gap-5">
+        <div className="mt-7 bg-[#FAFAFA] border border-[#E5E5E2] rounded-full px-2.5 min-[380px]:px-3.5 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-5">
           {/* Left: Store Icon + Live Open/Closed + Hours */}
-          <div className="flex items-center gap-2 sm:gap-3.5 min-w-0 flex-1 pl-1.5 sm:pl-2">
+          <div className="flex items-center gap-2 sm:gap-3.5 min-w-0 flex-1 pl-1 sm:pl-2">
             <Store
-              className="w-[20px] h-[20px] sm:w-[26px] sm:h-[26px] text-[#8B0D0F] shrink-0"
+              className="w-[19px] h-[19px] sm:w-[26px] sm:h-[26px] text-[#8B0D0F] shrink-0"
               strokeWidth={1.65}
             />
             <div className="min-w-0">
@@ -241,14 +243,14 @@ export function StoreFooter() {
                   aria-hidden="true"
                 />
                 <span
-                  className={`text-[14px] sm:text-[16.5px] font-bold leading-none ${
+                  className={`text-[13.5px] sm:text-[16.5px] font-bold leading-none ${
                     storeStatus.isOpen ? 'text-[#166E1D]' : 'text-[#991B1B]'
                   }`}
                 >
                   {storeStatus.isOpen ? 'Open' : 'Closed'}
                 </span>
               </div>
-              <p className="mt-1 text-[10.5px] sm:text-[12.5px] font-medium text-[#3A3028] leading-none tabular-nums whitespace-nowrap">
+              <p className="mt-1 text-[10px] min-[380px]:text-[10.5px] sm:text-[12.5px] font-medium text-[#3A3028] leading-none tabular-nums whitespace-nowrap">
                 9 AM – 9 PM
               </p>
             </div>
@@ -265,12 +267,12 @@ export function StoreFooter() {
             href={mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-1.5 sm:py-2 rounded-full border-[1.5px] border-[#8B0D0F] bg-white hover:bg-[#8B0D0F] text-[#8B0D0F] hover:text-white transition-colors text-[12.5px] sm:text-[14.5px] font-semibold whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-1 min-[380px]:gap-1.5 px-2.5 min-[380px]:px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full border-[1.5px] border-[#8B0D0F] bg-white hover:bg-[#8B0D0F] text-[#8B0D0F] hover:text-white transition-colors text-[11.5px] min-[380px]:text-[12.5px] sm:text-[14.5px] font-semibold whitespace-nowrap shrink-0"
           >
-            <MapPin className="w-[14px] h-[14px] sm:w-[15px] sm:h-[15px] shrink-0" strokeWidth={1.85} />
+            <MapPin className="w-[13px] h-[13px] sm:w-[15px] sm:h-[15px] shrink-0" strokeWidth={1.85} />
             <span>View on Maps</span>
             <ArrowUpRight
-              className="w-[14px] h-[14px] shrink-0"
+              className="w-[13px] h-[13px] sm:w-[14px] sm:h-[14px] shrink-0"
               strokeWidth={2}
             />
           </a>
@@ -293,7 +295,7 @@ export function StoreFooter() {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleInfoPlaceholder('FAQs')}
+                  onClick={() => setInfoTopic('faqs')}
                   className="hover:text-[#8B0D0F] transition-colors text-left"
                 >
                   FAQs
@@ -302,7 +304,7 @@ export function StoreFooter() {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleInfoPlaceholder('Shipping & Delivery')}
+                  onClick={() => setInfoTopic('shipping')}
                   className="hover:text-[#8B0D0F] transition-colors text-left"
                 >
                   Shipping &amp; Delivery
@@ -311,7 +313,7 @@ export function StoreFooter() {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleInfoPlaceholder('Returns & Refunds')}
+                  onClick={() => setInfoTopic('returns')}
                   className="hover:text-[#8B0D0F] transition-colors text-left"
                 >
                   Returns &amp; Refunds
@@ -339,7 +341,7 @@ export function StoreFooter() {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleInfoPlaceholder('Our Story')}
+                  onClick={() => setInfoTopic('story')}
                   className="hover:text-[#8B0D0F] transition-colors text-left"
                 >
                   Our Story
@@ -403,16 +405,26 @@ export function StoreFooter() {
 
           <a
             href="mailto:prithvisherikar59@gmail.com"
-            className="font-serif-editorial mt-3.5 inline-flex items-center justify-center gap-2 text-[15px] sm:text-[16.5px] text-[#8B0D0F] hover:underline underline-offset-4 transition-colors"
+            className="font-serif-editorial mt-3.5 inline-flex items-center justify-center gap-2 text-[14.5px] sm:text-[16.5px] text-[#8B0D0F] hover:underline underline-offset-4 transition-colors break-all sm:break-normal"
           >
             <Mail className="w-[18px] h-[18px] shrink-0" strokeWidth={1.7} />
             <span>prithvisherikar59@gmail.com</span>
           </a>
+
+          <div className="mt-4 flex justify-center">
+            <PWAInstallButton variant="link" />
+          </div>
         </div>
       </div>
 
       {/* Sculptural Bottom Curves */}
       <BottomDecorativeCurves />
+
+      <StoreInfoModal
+        topic={infoTopic}
+        settings={settings}
+        onClose={() => setInfoTopic(null)}
+      />
     </footer>
   );
 }

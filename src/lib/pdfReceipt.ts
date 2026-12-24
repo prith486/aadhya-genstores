@@ -1,6 +1,7 @@
 import { jsPDF } from 'jspdf';
 import type { StoreSettings } from '../types/store';
 import type { StoreOrderRecord } from './sheetsSync';
+import { toSafeExternalUrl } from './safeUrl';
 
 function pdfINR(amount: number): string {
   return `Rs. ${amount.toLocaleString('en-IN')}`;
@@ -133,13 +134,14 @@ export function buildOrderReceiptPdfDoc(
       ? `Address: ${order.deliveryAddress}`
       : 'Address: Shared on WhatsApp';
     doc.text(doc.splitTextToSize(addrText, contentWidth - 24)[0] || addrText, margin + 12, y + 63);
-    if (order.deliveryMapUrl) {
+    const safeMapUrl = toSafeExternalUrl(order.deliveryMapUrl);
+    if (safeMapUrl) {
       doc.setTextColor(139, 13, 15);
       doc.textWithLink(
-        `Google Maps Pin: ${order.deliveryMapUrl}`,
+        `Google Maps Pin: ${safeMapUrl}`,
         margin + 12,
         y + 76,
-        { url: order.deliveryMapUrl }
+        { url: safeMapUrl }
       );
       doc.setTextColor(55, 52, 48);
     }

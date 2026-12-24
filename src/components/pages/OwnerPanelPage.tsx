@@ -52,6 +52,7 @@ import {
   type OwnerAccessRole,
   type OwnerAdminEntry,
 } from '../../lib/ownerAccess';
+import { toSafeExternalUrl } from '../../lib/safeUrl';
 import {
   CONNECTED_SHEET_ID_KEY,
   SheetsApiError,
@@ -132,8 +133,24 @@ export function OwnerPanelPage() {
   // Sheet state
   const [sheetMeta, setSheetMeta] = useState<SheetMetadata | null>(null);
   const [sheetInput, setSheetInput] = useState('');
-  const [sharedSheetLoginInput, setSharedSheetLoginInput] = useState('');
-  const [showSharedSheetLogin, setShowSharedSheetLogin] = useState(false);
+  const [sharedSheetLoginInput, setSharedSheetLoginInput] = useState(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get('sheet');
+      return fromUrl && extractSpreadsheetId(fromUrl) ? fromUrl.trim() : '';
+    } catch {
+      return '';
+    }
+  });
+  const [showSharedSheetLogin, setShowSharedSheetLogin] = useState(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get('sheet');
+      return Boolean(fromUrl && extractSpreadsheetId(fromUrl));
+    } catch {
+      return false;
+    }
+  });
   const [isSyncing, setIsSyncing] = useState(false);
   const [sheetError, setSheetError] = useState<string | null>(null);
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
@@ -190,7 +207,6 @@ export function OwnerPanelPage() {
   const [ordAddress, setOrdAddress] = useState('');
   const [ordMapUrl, setOrdMapUrl] = useState('');
   const [ordNotes, setOrdNotes] = useState('');
-  const [ordPayStatus, setOrdPayStatus] = useState<'UNPAID' | 'PAID'>('UNPAID');
   const [ordPayMethod, setOrdPayMethod] = useState<string>(PAYMENT_METHODS[0]);
   const [ordItems, setOrdItems] = useState<OrderLineItem[]>([]);
   const [ordPickerQuery, setOrdPickerQuery] = useState('');
@@ -713,29 +729,18 @@ export function OwnerPanelPage() {
   const handleImportWhatsAppOrder = (waOrder: StoreOrderRecord) => {
     if (!sheetMeta || !accessToken) {
       setActiveTab('sheet');
-      showToast('Connect a Google Sheet first before saving orders.');
+      showToast('Connect a Google Sheet first before saving paid orders.');
       return;
     }
-    setPendingConfirm({
-      title: `Save WhatsApp order ${waOrder.orderId} to Google Sheets?`,
-      description: `Appends ${waOrder.items.length} item(s) for ${
-        waOrder.customerName || 'customer'
-      } (${formatINR(waOrder.configuredSubtotal)}) to the "Orders" tab.`,
-      confirmLabel: 'Append order to Sheet',
-      onConfirm: async () => {
-        await appendOrderToSheet(sheetMeta.spreadsheetId, waOrder, accessToken);
-        const refreshed = await fetchOrdersFromSheet(
-          sheetMeta.spreadsheetId,
-          accessToken
-        );
-        setOrders(refreshed);
-        showToast(`Order ${waOrder.orderId} saved to Google Sheet`);
-      },
-    });
+    // Only completed, paid orders go into the Orders Google Sheet.
+    // Open the payment confirmation modal before appending.
+    setPayMethod(PAYMENT_METHODS[0]);
+    setPayingOrder(waOrder);
   };
 
   const handleConfirmMarkPaid = () => {
     if (!payingOrder || !sheetMeta || !accessToken) return;
+    const isNewSheetOrder = !payingOrder.rowIndex || payingOrder.rowIndex < 2;
     const updatedOrder: StoreOrderRecord = {
       ...payingOrder,
       paymentStatus: 'PAID',
@@ -747,22 +752,40 @@ export function OwnerPanelPage() {
       receiptNo: payingOrder.receiptNo || makeReceiptNo(),
     };
     setPendingConfirm({
-      title: `Mark order ${payingOrder.orderId} as PAID?`,
-      description: `Updates row in Google Sheets to PAID via ${payMethod} and assigns receipt number ${updatedOrder.receiptNo}.`,
-      confirmLabel: 'Confirm PAID in Sheet',
+      title: isNewSheetOrder
+        ? `Confirm payment & save ${payingOrder.orderId}?`
+        : `Mark order ${payingOrder.orderId} as PAID?`,
+      description: isNewSheetOrder
+        ? `Adds this completed PAID order (${formatINR(
+            updatedOrder.configuredSubtotal
+          )} via ${payMethod}, receipt ${updatedOrder.receiptNo}) to the "Orders" tab in Google Sheets.`
+        : `Updates row in Google Sheets to PAID via ${payMethod} and assigns receipt number ${updatedOrder.receiptNo}.`,
+      confirmLabel: isNewSheetOrder ? 'Save PAID order' : 'Confirm PAID in Sheet',
       onConfirm: async () => {
-        await updateOrderRowInSheet(
-          sheetMeta.spreadsheetId,
-          updatedOrder,
-          accessToken
-        );
+        if (isNewSheetOrder) {
+          await appendOrderToSheet(
+            sheetMeta.spreadsheetId,
+            updatedOrder,
+            accessToken
+          );
+        } else {
+          await updateOrderRowInSheet(
+            sheetMeta.spreadsheetId,
+            updatedOrder,
+            accessToken
+          );
+        }
         const refreshed = await fetchOrdersFromSheet(
           sheetMeta.spreadsheetId,
           accessToken
         );
         setOrders(refreshed);
         setPayingOrder(null);
-        showToast(`Marked ${updatedOrder.orderId} paid (${updatedOrder.receiptNo})`);
+        showToast(
+          isNewSheetOrder
+            ? `Paid order ${updatedOrder.orderId} saved (${updatedOrder.receiptNo})`
+            : `Marked ${updatedOrder.orderId} paid (${updatedOrder.receiptNo})`
+        );
       },
     });
   };
@@ -813,29 +836,27 @@ export function OwnerPanelPage() {
       customerPhone: ordPhone.trim(),
       fulfillment: ordFulfillment,
       deliveryAddress: ordFulfillment === 'delivery' ? ordAddress.trim() : '',
-      deliveryMapUrl: ordFulfillment === 'delivery' ? ordMapUrl.trim() : '',
+      deliveryMapUrl:
+        ordFulfillment === 'delivery' ? toSafeExternalUrl(ordMapUrl) || '' : '',
       items: ordItems,
       configuredSubtotal,
       quoteItemCount,
-      paymentStatus: ordPayStatus,
-      paymentMethod: ordPayStatus === 'PAID' ? ordPayMethod : '',
-      paidAt:
-        ordPayStatus === 'PAID'
-          ? new Date().toLocaleString('en-IN', {
-              dateStyle: 'medium',
-              timeStyle: 'short',
-            })
-          : '',
-      receiptNo: ordPayStatus === 'PAID' ? makeReceiptNo() : '',
+      paymentStatus: 'PAID',
+      paymentMethod: ordPayMethod,
+      paidAt: new Date().toLocaleString('en-IN', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      }),
+      receiptNo: makeReceiptNo(),
       notes: ordNotes.trim(),
     };
 
     setPendingConfirm({
-      title: `Log order ${orderRecord.orderId} to Google Sheets?`,
+      title: `Save paid order ${orderRecord.orderId} to Google Sheets?`,
       description: `Adds ${orderRecord.items.length} item(s) for ${orderRecord.customerName} (${formatINR(
         orderRecord.configuredSubtotal
-      )}, ${orderRecord.paymentStatus}) to the "Orders" tab.`,
-      confirmLabel: 'Save order to Sheet',
+      )}, PAID via ${orderRecord.paymentMethod}) to the "Orders" tab.`,
+      confirmLabel: 'Save paid order',
       onConfirm: async () => {
         await appendOrderToSheet(
           sheetMeta.spreadsheetId,
@@ -854,8 +875,8 @@ export function OwnerPanelPage() {
         setOrdMapUrl('');
         setOrdNotes('');
         setOrdItems([]);
-        setOrdPayStatus('UNPAID');
-        showToast(`Order ${orderRecord.orderId} saved to Google Sheet`);
+        setOrdPayMethod(PAYMENT_METHODS[0]);
+        showToast(`Paid order ${orderRecord.orderId} saved (${orderRecord.receiptNo})`);
       },
     });
   };
@@ -1399,8 +1420,9 @@ export function OwnerPanelPage() {
                   Sheet Orders &amp; PDF Receipts
                 </h2>
                 <p className="text-[13px] text-[#555450]">
-                  Mark orders paid when payment is received and download a PDF
-                  receipt for your customer.
+                  Only completed, paid orders are saved to the Orders Google
+                  Sheet. Unpaid WhatsApp enquiries stay off the sheet until
+                  payment is confirmed.
                 </p>
               </div>
               <button
@@ -1409,7 +1431,7 @@ export function OwnerPanelPage() {
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[8px] bg-[#8B0D0F] text-white text-[13.5px] font-semibold hover:bg-[#700A0C]"
               >
                 <Plus className="w-4 h-4" />
-                <span>Log new order</span>
+                <span>Log paid order</span>
               </button>
             </div>
 
@@ -1470,9 +1492,9 @@ export function OwnerPanelPage() {
                             <button
                               type="button"
                               onClick={() => handleImportWhatsAppOrder(wa)}
-                              className="px-3 py-1.5 text-[12px] font-semibold rounded-[6px] bg-[#111110] text-white hover:bg-[#33322E]"
+                              className="px-3 py-1.5 text-[12px] font-semibold rounded-[6px] bg-[#166534] text-white hover:bg-[#14532D]"
                             >
-                              Save to Sheet
+                              Confirm Paid &amp; Save
                             </button>
                           )}
                         </div>
@@ -1500,8 +1522,8 @@ export function OwnerPanelPage() {
                   No orders in the sheet yet
                 </p>
                 <p className="mt-1 text-[13px] text-[#555450]">
-                  Click “Log new order” above or save a recent WhatsApp order to
-                  start tracking receipts.
+                  Click “Log paid order” above or confirm payment on a recent
+                  WhatsApp order to add completed receipts to your sheet.
                 </p>
               </div>
             ) : (
@@ -1573,9 +1595,9 @@ export function OwnerPanelPage() {
                                 {order.deliveryAddress || 'Pinned delivery location'}
                               </span>
                             </span>
-                            {order.deliveryMapUrl && (
+                            {toSafeExternalUrl(order.deliveryMapUrl) && (
                               <a
-                                href={order.deliveryMapUrl}
+                                href={toSafeExternalUrl(order.deliveryMapUrl)!}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 font-semibold text-[#8B0D0F] hover:underline shrink-0"
@@ -1991,11 +2013,40 @@ export function OwnerPanelPage() {
                 </div>
               )}
 
-              <div className="pt-3 border-t border-[#ECECE8] text-[12px] text-[#555450] leading-relaxed">
-                <strong>Important:</strong> After adding a Gmail here, open your
-                Google Sheet → click <strong>Share</strong> → add that exact
-                Gmail as <strong>Editor</strong> (or transfer ownership) so
-                Google allows them to save prices, stock, and orders.
+              <div className="pt-3 border-t border-[#ECECE8] space-y-2.5 text-[12px] text-[#555450] leading-relaxed">
+                <p className="font-semibold text-[#111110]">
+                  Required checklist for every new Gmail:
+                </p>
+                <ol className="list-decimal pl-4 space-y-1">
+                  <li>Add the Gmail here (saves it to the <strong>Admins</strong> tab).</li>
+                  <li>
+                    Open your Google Sheet → click <strong>Share</strong> → add that Gmail as{' '}
+                    <strong>Editor</strong> (or transfer ownership).
+                  </li>
+                  <li>
+                    While the app is in Testing mode, add that Gmail under{' '}
+                    <strong>Google Cloud Console → OAuth consent screen → Test users</strong>{' '}
+                    (otherwise Google shows <em>Error 403: access_denied</em>).
+                  </li>
+                </ol>
+                {sheetMeta && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const inviteUrl = `${window.location.origin}/owner?sheet=${encodeURIComponent(
+                        sheetMeta.spreadsheetId
+                      )}`;
+                      navigator.clipboard?.writeText(inviteUrl).then(
+                        () => showToast('Owner invite link copied — send it to the new Gmail'),
+                        () => showToast(inviteUrl)
+                      );
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-[#D4D4D0] bg-[#FAFAFA] hover:border-[#8B0D0F] hover:text-[#8B0D0F] text-[#111110] text-[12px] font-semibold transition-colors"
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Copy direct invite link for new Gmail</span>
+                  </button>
+                )}
               </div>
             </div>
           </section>
@@ -2160,10 +2211,18 @@ export function OwnerPanelPage() {
           />
           <div className="relative z-10 w-full max-w-[400px] bg-white rounded-[14px] p-6 shadow-2xl space-y-4">
             <h3 className="text-[18px] font-bold text-[#111110]">
-              Mark {payingOrder.orderId} as Paid
+              {!payingOrder.rowIndex || payingOrder.rowIndex < 2
+                ? `Confirm Payment & Save ${payingOrder.orderId}`
+                : `Mark ${payingOrder.orderId} as Paid`}
             </h3>
             <p className="text-[13px] text-[#555450]">
               Amount: <strong>{formatINR(payingOrder.configuredSubtotal)}</strong>
+              {(!payingOrder.rowIndex || payingOrder.rowIndex < 2) && (
+                <span className="block mt-1 text-[12px] text-[#666560]">
+                  Only confirm after payment is received. This will add the paid
+                  order to your Google Sheet.
+                </span>
+              )}
             </p>
             <div>
               <label className="block text-[12.5px] font-semibold text-[#322F2B] mb-1.5">
@@ -2224,7 +2283,7 @@ export function OwnerPanelPage() {
           >
             <div className="flex items-center justify-between">
               <h3 className="text-[18px] font-bold text-[#111110]">
-                Log New Order
+                Log Paid Order
               </h3>
               <button
                 type="button"
@@ -2360,30 +2419,23 @@ export function OwnerPanelPage() {
               )}
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-2 p-3 rounded-[8px] bg-[#ECFDF3] border border-[#BBF7D0]">
+              <p className="text-[12px] font-semibold text-[#166534]">
+                Payment confirmed · Only completed, paid orders are saved to the
+                Orders Google Sheet
+              </p>
               <select
-                value={ordPayStatus}
-                onChange={(e) =>
-                  setOrdPayStatus(e.target.value === 'PAID' ? 'PAID' : 'UNPAID')
-                }
-                className="h-[40px] px-3 border border-[#D4D4D0] rounded-[8px] text-[13.5px] bg-white"
+                value={ordPayMethod}
+                onChange={(e) => setOrdPayMethod(e.target.value)}
+                aria-label="Payment method"
+                className="w-full h-[40px] px-3 border border-[#86EFAC] rounded-[8px] text-[13.5px] bg-white"
               >
-                <option value="UNPAID">Unpaid</option>
-                <option value="PAID">Already Paid</option>
+                {PAYMENT_METHODS.map((m) => (
+                  <option key={m} value={m}>
+                    Paid via {m}
+                  </option>
+                ))}
               </select>
-              {ordPayStatus === 'PAID' && (
-                <select
-                  value={ordPayMethod}
-                  onChange={(e) => setOrdPayMethod(e.target.value)}
-                  className="h-[40px] px-3 border border-[#D4D4D0] rounded-[8px] text-[13.5px] bg-white"
-                >
-                  {PAYMENT_METHODS.map((m) => (
-                    <option key={m} value={m}>
-                      {m}
-                    </option>
-                  ))}
-                </select>
-              )}
             </div>
 
             <input
@@ -2404,9 +2456,9 @@ export function OwnerPanelPage() {
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-[8px] bg-[#8B0D0F] text-white text-[13.5px] font-semibold hover:bg-[#700A0C]"
+                className="px-4 py-2 rounded-[8px] bg-[#166534] text-white text-[13.5px] font-semibold hover:bg-[#14532D]"
               >
-                Review &amp; Save
+                Confirm Paid &amp; Save
               </button>
             </div>
           </form>

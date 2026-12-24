@@ -1,9 +1,19 @@
+import { useEffect } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 
 export function CategoriesDrawer() {
   const { isCategoriesOpen, setCategoriesOpen, categories, openBrowse } =
     useStore();
+
+  useEffect(() => {
+    if (!isCategoriesOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setCategoriesOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isCategoriesOpen, setCategoriesOpen]);
 
   if (!isCategoriesOpen) return null;
 
@@ -31,7 +41,7 @@ export function CategoriesDrawer() {
               All {categories.length} departments
             </h2>
             <p className="text-[13px] text-[#7A7872] tabular-nums">
-              {totalSubcategories} subcategories in Adhya’s recovered catalogue
+              {totalSubcategories} subcategories across Adhya’s catalogue
             </p>
           </div>
           <button

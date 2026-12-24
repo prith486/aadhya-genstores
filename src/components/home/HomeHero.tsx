@@ -88,7 +88,7 @@ export function HomeHero() {
     }
     openBrowse({
       title: 'Full Store Catalogue',
-      subtitle: `Explore all ${products.length || 324} recovered products across our departments`,
+      subtitle: `Browse all ${products.length || 404} items across our departments`,
       mode: 'all',
     });
   };
@@ -120,12 +120,12 @@ export function HomeHero() {
   return (
     <section
       id="top"
-      className="relative w-full overflow-hidden bg-white md:bg-[#F6F5EE] flex flex-col flex-1 md:flex-none md:block md:min-h-0"
+      className="relative w-full overflow-hidden bg-white md:bg-[#F6F5EE] md:block md:min-h-0"
       aria-label="Adhya Fancy & General Store showcase"
     >
       {/* Mobile-only Continuous 3-Slide Hero Carousel */}
       <div
-        className="md:hidden relative flex-1 flex flex-col w-full bg-white border-b border-[#E8E8E4] overflow-hidden min-h-[244px] max-h-[348px]"
+        className="md:hidden relative w-full bg-white border-b border-[#E8E8E4] overflow-hidden h-[272px] min-[390px]:h-[286px] min-[430px]:h-[302px] sm:h-[348px]"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         onMouseEnter={() => setIsPaused(true)}
@@ -133,14 +133,14 @@ export function HomeHero() {
       >
         {/* Sliding Track */}
         <div
-          className="flex items-stretch flex-1 w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+          className="flex h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
           style={{ transform: `translateX(-${mobileSlide * 100}%)` }}
         >
           {MOBILE_SLIDES.map((slide, idx) => (
             <div
               key={slide.kicker}
               aria-hidden={idx !== mobileSlide}
-              className="relative w-full shrink-0 min-h-[244px] self-stretch flex items-stretch overflow-hidden"
+              className="relative w-full h-full shrink-0 flex items-stretch overflow-hidden"
             >
               <img
                 src={slide.image}
@@ -159,13 +159,13 @@ export function HomeHero() {
               />
 
               {/* Editorial Copy */}
-              <div className="relative z-10 flex flex-col justify-center w-full px-4 sm:px-6 pt-5 pb-11">
-                <div className="max-w-[59%] min-[420px]:max-w-[56%]">
-                  <p className="text-[9px] min-[400px]:text-[9.5px] font-semibold uppercase tracking-[0.09em] text-[#8E1616] leading-tight">
+              <div className="relative z-10 flex flex-col justify-center w-full px-4 sm:px-6 pt-4 pb-10 min-[360px]:pt-5 min-[360px]:pb-11">
+                <div className="max-w-[62%] min-[380px]:max-w-[59%] min-[420px]:max-w-[56%]">
+                  <p className="text-[8.5px] min-[360px]:text-[9px] min-[400px]:text-[9.5px] font-semibold uppercase tracking-[0.09em] text-[#8E1616] leading-tight">
                     {slide.kicker}
                   </p>
 
-                  <h1 className="font-serif-editorial mt-1.5 text-[24px] min-[390px]:text-[26px] min-[430px]:text-[29px] sm:text-[36px] leading-[1.05] tracking-[-0.02em] font-medium text-[#181512]">
+                  <h1 className="font-serif-editorial mt-1.5 text-[22px] min-[360px]:text-[24px] min-[390px]:text-[26px] min-[430px]:text-[29px] sm:text-[36px] leading-[1.05] tracking-[-0.02em] font-medium text-[#181512]">
                     {slide.headlineTop}
                     <br />
                     {slide.headlineBottomPrefix}
@@ -175,11 +175,11 @@ export function HomeHero() {
                   </h1>
 
                   <div
-                    className="mt-2.5 w-7 h-[2px] rounded-full bg-[#8E1616]"
+                    className="mt-2 min-[360px]:mt-2.5 w-7 h-[2px] rounded-full bg-[#8E1616]"
                     aria-hidden="true"
                   />
 
-                  <p className="mt-2.5 max-w-[184px] min-[400px]:max-w-[202px] text-[11px] min-[400px]:text-[12px] sm:text-[13.5px] leading-[1.4] text-[#2F2A25]">
+                  <p className="mt-2 min-[360px]:mt-2.5 max-w-[184px] min-[400px]:max-w-[202px] text-[10.5px] min-[360px]:text-[11px] min-[400px]:text-[12px] sm:text-[13.5px] leading-[1.38] text-[#2F2A25]">
                     {slide.description}
                   </p>
 
@@ -187,7 +187,7 @@ export function HomeHero() {
                     type="button"
                     tabIndex={idx === mobileSlide ? 0 : -1}
                     onClick={() => handleMobileCta(slide.action)}
-                    className="group adhya-pill-crimson mt-3.5 inline-flex items-center gap-1.5 text-[11.5px] min-[400px]:text-[12.5px] font-semibold px-4 min-[400px]:px-4.5 py-2 whitespace-nowrap"
+                    className="group adhya-pill-crimson mt-3 min-[360px]:mt-3.5 inline-flex items-center gap-1.5 text-[11px] min-[360px]:text-[11.5px] min-[400px]:text-[12.5px] font-semibold px-3.5 min-[360px]:px-4 min-[400px]:px-4.5 py-2 whitespace-nowrap"
                   >
                     <span>{slide.cta}</span>
                     <ArrowRight
@@ -268,7 +268,7 @@ export function HomeHero() {
               onClick={() =>
                 openBrowse({
                   title: 'Full Store Catalogue',
-                  subtitle: `Explore all ${products.length || 324} recovered products across our departments`,
+                  subtitle: `Browse all ${products.length || 404} items across our departments`,
                   mode: 'all',
                 })
               }

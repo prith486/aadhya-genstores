@@ -172,15 +172,15 @@ export function CategoryRow() {
     >
       {/* Mobile-only Shop by Category (4 spacious single-line icon cards) */}
       <div className="md:hidden px-4 pt-4 pb-5">
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="font-serif-editorial text-[24px] min-[400px]:text-[26px] leading-tight tracking-[-0.02em] font-medium text-[#1A1612]">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-serif-editorial text-[22px] min-[380px]:text-[24px] min-[420px]:text-[26px] leading-tight tracking-[-0.02em] font-medium text-[#1A1612]">
             Shop by category
           </h2>
 
           <button
             type="button"
             onClick={() => navigate('/categories')}
-            className="inline-flex items-center gap-1 text-[13px] min-[400px]:text-[13.5px] font-semibold text-[#8E1616] whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 text-[12.5px] min-[400px]:text-[13.5px] font-semibold text-[#8E1616] whitespace-nowrap shrink-0"
           >
             <span>View all</span>
             <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
@@ -188,19 +188,19 @@ export function CategoryRow() {
         </div>
 
         {/* 4 spacious single-line icon cards */}
-        <div className="mt-3.5 grid grid-cols-4 gap-2.5">
+        <div className="mt-3.5 grid grid-cols-4 gap-2 min-[380px]:gap-2.5">
           {MOBILE_ICON_CATEGORIES.map(({ label, icon: Icon, to }) => (
             <button
               key={label}
               type="button"
               onClick={() => navigate(to)}
-              className="group bg-[#FAFAFA] border border-[#E5E5E2] hover:border-[#BDBDB8] rounded-[14px] py-4 px-1 flex flex-col items-center justify-center gap-2 text-center transition-all active:scale-95"
+              className="group min-w-0 bg-[#FAFAFA] border border-[#E5E5E2] hover:border-[#BDBDB8] rounded-[14px] py-3.5 min-[380px]:py-4 px-1 flex flex-col items-center justify-center gap-2 text-center transition-all active:scale-95"
             >
               <Icon
-                className="w-[23px] h-[23px] text-[#1D1916] group-hover:text-[#8E1616] transition-colors shrink-0"
+                className="w-[22px] h-[22px] min-[380px]:w-[23px] min-[380px]:h-[23px] text-[#1D1916] group-hover:text-[#8E1616] transition-colors shrink-0"
                 strokeWidth={1.65}
               />
-              <span className="text-[11.5px] min-[400px]:text-[12px] font-medium text-[#2A241E] leading-tight whitespace-nowrap">
+              <span className="max-w-full truncate text-[10px] min-[360px]:text-[11px] min-[400px]:text-[12px] font-medium text-[#2A241E] leading-tight">
                 {label}
               </span>
             </button>

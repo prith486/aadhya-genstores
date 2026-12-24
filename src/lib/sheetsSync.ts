@@ -4,6 +4,7 @@ import {
   normalizeEmail,
   type OwnerAdminEntry,
 } from './ownerAccess';
+import { sanitizeSheetCell, toSafeExternalUrl } from './safeUrl';
 
 export interface InventoryOverride {
   sku: string;
@@ -197,13 +198,13 @@ export async function createStoreSpreadsheet(
     {
       method: 'POST',
       body: JSON.stringify({
-        valueInputOption: 'USER_ENTERED',
+        valueInputOption: 'RAW',
         data: [
           { range: `${INVENTORY_TAB}!A1:L1`, values: [INVENTORY_HEADERS] },
           { range: `${ORDERS_TAB}!A1:O1`, values: [ORDERS_HEADERS] },
           {
             range: `${ADMINS_TAB}!A1:D${adminRows.length}`,
-            values: adminRows,
+            values: adminRows.map((r) => r.map((c) => sanitizeSheetCell(c))),
           },
         ],
       }),
@@ -285,10 +286,10 @@ export async function writeAdminsToSheet(
   const cleanRows = admins
     .filter((entry) => isValidEmail(entry.email))
     .map((entry) => [
-      normalizeEmail(entry.email),
-      entry.role === 'owner' ? 'owner' : 'staff',
-      entry.addedBy || 'owner',
-      entry.addedAt || new Date().toISOString(),
+      sanitizeSheetCell(normalizeEmail(entry.email)),
+      sanitizeSheetCell(entry.role === 'owner' ? 'owner' : 'staff'),
+      sanitizeSheetCell(entry.addedBy || 'owner'),
+      sanitizeSheetCell(entry.addedAt || new Date().toISOString()),
     ]);
 
   await sheetsFetch(
@@ -302,7 +303,7 @@ export async function writeAdminsToSheet(
   await sheetsFetch(
     `${SHEETS_BASE_URL}/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(
       `${ADMINS_TAB}!A1:D${cleanRows.length + 1}`
-    )}?valueInputOption=USER_ENTERED`,
+    )}?valueInputOption=RAW`,
     accessToken,
     {
       method: 'PUT',
@@ -325,18 +326,20 @@ export async function writeFullInventoryToSheet(
         ? Math.round(((p.mrp - p.selling_price) / p.mrp) * 100)
         : 0;
     return [
-      p.sku,
-      p.name,
-      p.category_name,
-      p.subcategory_name || '',
-      p.mrp || 0,
-      p.selling_price || 0,
-      discountPct,
-      p.price_status === 'configured' ? 'configured' : 'price_unavailable',
-      p.in_stock ? 'YES' : 'NO',
-      p.available_stock || 0,
-      String(p.specifications?.price_status || ''),
-      nowIso,
+      sanitizeSheetCell(p.sku),
+      sanitizeSheetCell(p.name),
+      sanitizeSheetCell(p.category_name),
+      sanitizeSheetCell(p.subcategory_name || ''),
+      sanitizeSheetCell(p.mrp || 0),
+      sanitizeSheetCell(p.selling_price || 0),
+      sanitizeSheetCell(discountPct),
+      sanitizeSheetCell(
+        p.price_status === 'configured' ? 'configured' : 'price_unavailable'
+      ),
+      sanitizeSheetCell(p.in_stock ? 'YES' : 'NO'),
+      sanitizeSheetCell(p.available_stock || 0),
+      sanitizeSheetCell(String(p.specifications?.price_status || '')),
+      sanitizeSheetCell(nowIso),
     ];
   });
 
@@ -351,7 +354,7 @@ export async function writeFullInventoryToSheet(
   await sheetsFetch(
     `${SHEETS_BASE_URL}/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(
       `${INVENTORY_TAB}!A1:L${rows.length + 1}`
-    )}?valueInputOption=USER_ENTERED`,
+    )}?valueInputOption=RAW`,
     accessToken,
     {
       method: 'PUT',
@@ -432,18 +435,18 @@ export async function upsertInventoryRowInSheet(
       : 0;
 
   const rowValues = [
-    product.sku,
-    product.name,
-    product.category_name,
-    product.subcategory_name || '',
-    override.mrp,
-    override.selling_price,
-    discountPct,
-    override.price_status,
-    override.in_stock ? 'YES' : 'NO',
-    override.available_stock,
-    override.notes || '',
-    new Date().toISOString(),
+    sanitizeSheetCell(product.sku),
+    sanitizeSheetCell(product.name),
+    sanitizeSheetCell(product.category_name),
+    sanitizeSheetCell(product.subcategory_name || ''),
+    sanitizeSheetCell(override.mrp),
+    sanitizeSheetCell(override.selling_price),
+    sanitizeSheetCell(discountPct),
+    sanitizeSheetCell(override.price_status),
+    sanitizeSheetCell(override.in_stock ? 'YES' : 'NO'),
+    sanitizeSheetCell(override.available_stock),
+    sanitizeSheetCell(override.notes || ''),
+    sanitizeSheetCell(new Date().toISOString()),
   ];
 
   // Ensure header exists if tab was empty
@@ -451,7 +454,7 @@ export async function upsertInventoryRowInSheet(
     await sheetsFetch(
       `${SHEETS_BASE_URL}/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(
         `${INVENTORY_TAB}!A1:L1`
-      )}?valueInputOption=USER_ENTERED`,
+      )}?valueInputOption=RAW`,
       accessToken,
       {
         method: 'PUT',
@@ -464,7 +467,7 @@ export async function upsertInventoryRowInSheet(
     await sheetsFetch(
       `${SHEETS_BASE_URL}/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(
         `${INVENTORY_TAB}!A${rowIndex}:L${rowIndex}`
-      )}?valueInputOption=USER_ENTERED`,
+      )}?valueInputOption=RAW`,
       accessToken,
       {
         method: 'PUT',
@@ -475,7 +478,7 @@ export async function upsertInventoryRowInSheet(
     await sheetsFetch(
       `${SHEETS_BASE_URL}/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(
         `${INVENTORY_TAB}!A:L`
-      )}:append?valueInputOption=USER_ENTERED`,
+      )}:append?valueInputOption=RAW`,
       accessToken,
       {
         method: 'POST',
@@ -516,7 +519,7 @@ export async function fetchOrdersFromSheet(
       fulfillment:
         (row[4] || '').trim().toLowerCase() === 'delivery' ? 'delivery' : 'pickup',
       deliveryAddress: (row[5] || '').trim(),
-      deliveryMapUrl: (row[6] || '').trim(),
+      deliveryMapUrl: toSafeExternalUrl(row[6]) || '',
       items,
       configuredSubtotal: Number(row[8] || 0) || 0,
       quoteItemCount: Number(row[9] || 0) || 0,
@@ -534,21 +537,21 @@ export async function fetchOrdersFromSheet(
 
 function orderToRow(order: StoreOrderRecord): Array<string | number> {
   return [
-    order.orderId,
-    order.date,
-    order.customerName,
-    order.customerPhone,
-    order.fulfillment,
-    order.deliveryAddress,
-    order.deliveryMapUrl,
-    JSON.stringify(order.items),
-    order.configuredSubtotal,
-    order.quoteItemCount,
-    order.paymentStatus,
-    order.paymentMethod,
-    order.paidAt,
-    order.receiptNo,
-    order.notes,
+    sanitizeSheetCell(order.orderId),
+    sanitizeSheetCell(order.date),
+    sanitizeSheetCell(order.customerName),
+    sanitizeSheetCell(order.customerPhone),
+    sanitizeSheetCell(order.fulfillment),
+    sanitizeSheetCell(order.deliveryAddress),
+    sanitizeSheetCell(toSafeExternalUrl(order.deliveryMapUrl) || ''),
+    sanitizeSheetCell(JSON.stringify(order.items)),
+    sanitizeSheetCell(order.configuredSubtotal),
+    sanitizeSheetCell(order.quoteItemCount),
+    sanitizeSheetCell(order.paymentStatus),
+    sanitizeSheetCell(order.paymentMethod),
+    sanitizeSheetCell(order.paidAt),
+    sanitizeSheetCell(order.receiptNo),
+    sanitizeSheetCell(order.notes),
   ];
 }
 
@@ -557,6 +560,16 @@ export async function appendOrderToSheet(
   order: StoreOrderRecord,
   accessToken: string
 ): Promise<void> {
+  if (
+    order.paymentStatus !== 'PAID' ||
+    !order.paymentMethod.trim() ||
+    !order.receiptNo.trim()
+  ) {
+    throw new Error(
+      'Only completed, paid orders (with payment method and receipt number) can be added to the Orders sheet.'
+    );
+  }
+
   const existing = await sheetsFetch<{ values?: string[][] }>(
     `${SHEETS_BASE_URL}/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(
       `${ORDERS_TAB}!A1:A1`
@@ -568,7 +581,7 @@ export async function appendOrderToSheet(
     await sheetsFetch(
       `${SHEETS_BASE_URL}/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(
         `${ORDERS_TAB}!A1:O1`
-      )}?valueInputOption=USER_ENTERED`,
+      )}?valueInputOption=RAW`,
       accessToken,
       {
         method: 'PUT',
@@ -580,7 +593,7 @@ export async function appendOrderToSheet(
   await sheetsFetch(
     `${SHEETS_BASE_URL}/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(
       `${ORDERS_TAB}!A:O`
-    )}:append?valueInputOption=USER_ENTERED`,
+    )}:append?valueInputOption=RAW`,
     accessToken,
     {
       method: 'POST',
@@ -600,7 +613,7 @@ export async function updateOrderRowInSheet(
   await sheetsFetch(
     `${SHEETS_BASE_URL}/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(
       `${ORDERS_TAB}!A${order.rowIndex}:O${order.rowIndex}`
-    )}?valueInputOption=USER_ENTERED`,
+    )}?valueInputOption=RAW`,
     accessToken,
     {
       method: 'PUT',

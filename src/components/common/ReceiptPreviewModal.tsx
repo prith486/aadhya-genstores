@@ -23,6 +23,7 @@ import {
   getOrderReceiptFilename,
 } from '../../lib/pdfReceipt';
 import type { StoreOrderRecord } from '../../lib/sheetsSync';
+import { toSafeExternalUrl } from '../../lib/safeUrl';
 import type { StoreSettings } from '../../types/store';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
@@ -85,7 +86,7 @@ export function ReceiptPreviewModal({
     const renderPages = async () => {
       setPdfLoading(true);
       setPdfError(null);
-      host.innerHTML = '';
+      host.replaceChildren();
 
       try {
         const bytes = createOrderReceiptBytes(effectiveOrder, settings);
@@ -194,8 +195,8 @@ export function ReceiptPreviewModal({
         : ''
     }`,
     `Items: ${effectiveOrder.items.length}`,
-    effectiveOrder.fulfillment === 'delivery' && effectiveOrder.deliveryMapUrl
-      ? `Delivery Location: ${effectiveOrder.deliveryMapUrl}`
+    effectiveOrder.fulfillment === 'delivery' && toSafeExternalUrl(effectiveOrder.deliveryMapUrl)
+      ? `Delivery Location: ${toSafeExternalUrl(effectiveOrder.deliveryMapUrl)}`
       : null,
     effectiveOrder.notes ? `Note: ${effectiveOrder.notes}` : null,
   ]
@@ -278,7 +279,7 @@ export function ReceiptPreviewModal({
             <div style="font-weight:700;font-size:13.5px;margin-top:4px;">${escapeHtml(effectiveOrder.customerName || 'Walk-in / WhatsApp Customer')}</div>
             <div style="margin-top:3px;color:#373430;">${effectiveOrder.customerPhone ? `Phone: ${escapeHtml(effectiveOrder.customerPhone)} &nbsp;|&nbsp; ` : ''}Fulfillment: ${effectiveOrder.fulfillment === 'delivery' ? 'Home Delivery' : 'In-store Pickup'}</div>
             ${effectiveOrder.fulfillment === 'delivery' ? `<div style="margin-top:3px;color:#373430;">Address: ${escapeHtml(effectiveOrder.deliveryAddress || 'Shared on WhatsApp')}</div>` : ''}
-            ${effectiveOrder.fulfillment === 'delivery' && effectiveOrder.deliveryMapUrl ? `<div style="margin-top:3px;color:#8B0D0F;">Maps Pin: ${escapeHtml(effectiveOrder.deliveryMapUrl)}</div>` : ''}
+            ${effectiveOrder.fulfillment === 'delivery' && toSafeExternalUrl(effectiveOrder.deliveryMapUrl) ? `<div style="margin-top:3px;color:#8B0D0F;">Maps Pin: ${escapeHtml(toSafeExternalUrl(effectiveOrder.deliveryMapUrl)!)}</div>` : ''}
           </div>
           <table>
             <thead>
@@ -561,9 +562,9 @@ export function ReceiptPreviewModal({
                           {effectiveOrder.deliveryAddress ||
                             'Shared on WhatsApp'}
                         </p>
-                        {effectiveOrder.deliveryMapUrl && (
+                        {toSafeExternalUrl(effectiveOrder.deliveryMapUrl) && (
                           <a
-                            href={effectiveOrder.deliveryMapUrl}
+                            href={toSafeExternalUrl(effectiveOrder.deliveryMapUrl)!}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#8B0D0F] hover:underline pt-0.5"
@@ -731,6 +732,7 @@ export function ReceiptPreviewModal({
       <iframe
         ref={printFrameRef}
         title="Printable receipt"
+        sandbox="allow-same-origin allow-modals"
         className="hidden"
       />
     </div>

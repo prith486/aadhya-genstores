@@ -25,6 +25,7 @@ import {
 import type { BagItem } from '../../types/store';
 import { ProductImage } from '../common/ProductImage';
 import { ReceiptPreviewModal } from '../common/ReceiptPreviewModal';
+import { toSafeExternalUrl } from '../../lib/safeUrl';
 
 function formatVariantLabel(item: BagItem): string | null {
   const parts: string[] = [];
@@ -93,7 +94,8 @@ export function BagDrawer() {
     customerPhone: customerPhone.trim(),
     fulfillment,
     deliveryAddress: fulfillment === 'delivery' ? deliveryAddress.trim() : '',
-    deliveryMapUrl: fulfillment === 'delivery' ? deliveryMapUrl.trim() : '',
+    deliveryMapUrl:
+      fulfillment === 'delivery' ? toSafeExternalUrl(deliveryMapUrl) || '' : '',
     items: bag.map((item) => {
       const configured = isPriceConfigured(item.product);
       return {
@@ -177,8 +179,8 @@ export function BagDrawer() {
     fulfillment === 'delivery' && deliveryAddress.trim()
       ? `Address: ${deliveryAddress.trim()}`
       : null,
-    fulfillment === 'delivery' && deliveryMapUrl.trim()
-      ? `Delivery Google Location: ${deliveryMapUrl.trim()}`
+    fulfillment === 'delivery' && toSafeExternalUrl(deliveryMapUrl)
+      ? `Delivery Google Location: ${toSafeExternalUrl(deliveryMapUrl)}`
       : null,
   ]
     .filter(Boolean)
@@ -440,16 +442,22 @@ export function BagDrawer() {
                       <div className="flex items-center justify-between gap-2 text-[11.5px] text-[#166534] bg-[#ECFDF3] border border-[#BBF7D0] rounded-[6px] px-2.5 py-1.5">
                         <span className="inline-flex items-center gap-1.5 truncate">
                           <MapPin className="w-3.5 h-3.5 shrink-0" />
-                          <span className="truncate">Google location ready</span>
+                          <span className="truncate">
+                            {toSafeExternalUrl(deliveryMapUrl)
+                              ? 'Google location ready'
+                              : 'Enter a valid https:// Maps link'}
+                          </span>
                         </span>
-                        <a
-                          href={deliveryMapUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-semibold underline shrink-0"
-                        >
-                          Preview
-                        </a>
+                        {toSafeExternalUrl(deliveryMapUrl) && (
+                          <a
+                            href={toSafeExternalUrl(deliveryMapUrl)!}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold underline shrink-0"
+                          >
+                            Preview
+                          </a>
+                        )}
                       </div>
                     )}
 
