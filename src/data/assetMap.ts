@@ -1,3 +1,5 @@
+import { toSafeExternalUrl } from '../lib/safeUrl';
+
 // Auto-generated local asset map for all 324 recovered catalogue images.
 // Maps original "/media/product-images/pdf-catalogue/page_XXX.webp" keys to local "/assets/aistudio/..." files.
 export const LOCAL_PRODUCT_IMAGE_MAP: Record<string, string> = {
@@ -332,9 +334,14 @@ export function resolveProductImage(originalUrl?: string | null): string | null 
   if (originalUrl.startsWith('/assets/aistudio/')) {
     return originalUrl;
   }
+  const safeExternal = toSafeExternalUrl(originalUrl);
+  if (safeExternal) {
+    return safeExternal;
+  }
   const match = originalUrl.match(/(page_\d{3})\.webp$/);
   if (match && LOCAL_PRODUCT_IMAGE_MAP[match[1]]) {
     return LOCAL_PRODUCT_IMAGE_MAP[match[1]];
   }
   return null;
 }
+

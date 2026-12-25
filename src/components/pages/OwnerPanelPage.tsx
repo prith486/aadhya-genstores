@@ -3,12 +3,15 @@ import type { User } from 'firebase/auth';
 import {
   AlertCircle,
   ArrowLeft,
+  Camera,
   CheckCircle2,
   Copy,
+  Database,
   Download,
   ExternalLink,
   Eye,
   FileSpreadsheet,
+  ImagePlus,
   Link2,
   Loader2,
   LogOut,
@@ -74,6 +77,13 @@ import {
   type SheetMetadata,
   type StoreOrderRecord,
 } from '../../lib/sheetsSync';
+import {
+  isSupabaseConfigured,
+  productRowToInventoryOverride,
+  seedAllProductsToSupabase,
+  upsertProductToSupabase,
+} from '../../lib/supabase';
+import { uploadProductImage } from '../../lib/uploadProductImage';
 import type { Product } from '../../types/store';
 import { GoogleSignInButton } from '../common/GoogleSignInButton';
 import { ProductImage } from '../common/ProductImage';
@@ -117,6 +127,8 @@ export function OwnerPanelPage() {
     rawProducts,
     inventoryOverrides,
     applyInventoryOverrides,
+    refreshLiveCatalog,
+    liveCatalogSource,
     settings,
     navigate,
     showToast,
@@ -189,6 +201,22 @@ export function OwnerPanelPage() {
   const [editInStock, setEditInStock] = useState(true);
   const [editStockQty, setEditStockQty] = useState('0');
   const [editNotes, setEditNotes] = useState('');
+  const [editImageFile, setEditImageFile] = useState<File | null>(null);
+  const [editImagePreviewUrl, setEditImagePreviewUrl] = useState<string | null>(
+    null
+  );
+  const [editImageDragOver, setEditImageDragOver] = useState(false);
+  const [editUploadProgress, setEditUploadProgress] = useState<number | null>(
+    null
+  );
+  const [isSeedingSupabase, setIsSeedingSupabase] = useState(false);
+  const [seedProgress, setSeedProgress] = useState<{
+    done: number;
+    total: number;
+  } | null>(null);
+  const [supabaseStatusError, setSupabaseStatusError] = useState<string | null>(
+    null
+  );
 
   // Mark-paid & PDF preview modals
   const [payingOrder, setPayingOrder] = useState<StoreOrderRecord | null>(null);
@@ -647,7 +675,89 @@ export function OwnerPanelPage() {
     });
   };
 
+  const clearEditImageSelection = useCallback(() => {
+    setEditImagePreviewUrl((prev) => {
+      if (prev && prev.startsWith('blob:')) {
+        URL.revokeObjectURL(prev);
+      }
+      return null;
+    });
+    setEditImageFile(null);
+    setEditImageDragOver(false);
+    setEditUploadProgress(null);
+  }, []);
+
+  const closeEditModal = useCallback(() => {
+    clearEditImageSelection();
+    setEditingProduct(null);
+  }, [clearEditImageSelection]);
+
+  const handleSelectEditImageFile = useCallback(
+    (file: File | null) => {
+      if (!file) return;
+      if (!file.type || !file.type.startsWith('image/')) {
+        showToast('Please select a valid image file (JPG, PNG, WebP, or HEIC).');
+        return;
+      }
+      if (file.size > 20 * 1024 * 1024) {
+        showToast('Image is too large (max 20 MB).');
+        return;
+      }
+      setEditImagePreviewUrl((prev) => {
+        if (prev && prev.startsWith('blob:')) {
+          URL.revokeObjectURL(prev);
+        }
+        return URL.createObjectURL(file);
+      });
+      setEditImageFile(file);
+    },
+    [showToast]
+  );
+
+  const requestSeedSupabase = () => {
+    if (!isSupabaseConfigured) {
+      showToast('Supabase env keys are not configured yet.');
+      return;
+    }
+    if (!isEmailAuthorized(user?.email, user?.emailVerified, admins)) {
+      showToast('Only authorized admin accounts can seed live products.');
+      return;
+    }
+    const sourceList = products.length > 0 ? products : rawProducts;
+    setPendingConfirm({
+      title: `Push all ${sourceList.length} products to Supabase?`,
+      description:
+        'Seeds your current prices, stock status, MRPs, and product details into the shared live database so all shoppers see real-time updates. Existing uploaded image URLs are preserved.',
+      confirmLabel: `Push ${sourceList.length} items to Supabase`,
+      onConfirm: async () => {
+        setSupabaseStatusError(null);
+        setIsSeedingSupabase(true);
+        setSeedProgress({ done: 0, total: sourceList.length });
+        try {
+          const count = await seedAllProductsToSupabase(
+            sourceList,
+            inventoryOverrides,
+            (done, total) => setSeedProgress({ done, total })
+          );
+          await refreshLiveCatalog().catch(() => 0);
+          showToast(`Pushed ${count} products to Supabase`);
+        } catch (err: unknown) {
+          const msg =
+            err instanceof Error
+              ? err.message
+              : 'Unable to push products to Supabase.';
+          setSupabaseStatusError(msg);
+          throw err;
+        } finally {
+          setIsSeedingSupabase(false);
+          setSeedProgress(null);
+        }
+      },
+    });
+  };
+
   const openEditModal = (product: Product) => {
+    clearEditImageSelection();
     const existing = inventoryOverrides[product.sku];
     setEditingProduct(product);
     setEditMrp(String(existing?.mrp ?? product.mrp ?? 0));
@@ -667,12 +777,24 @@ export function OwnerPanelPage() {
   const handleSubmitEditProduct = (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingProduct) return;
-    if (!sheetMeta || !accessToken) {
+
+    if (!isEmailAuthorized(user?.email, user?.emailVerified, admins)) {
+      showToast('Your Google account is not authorized to edit store products.');
+      return;
+    }
+
+    const canWriteSheet = Boolean(sheetMeta && accessToken);
+    if (!isSupabaseConfigured && !canWriteSheet) {
       setSheetError(
-        'Connect or create a Google Sheet in the "Sheet Setup" tab first to save price and stock edits.'
+        'Connect a Google Sheet or configure Supabase before saving price, stock, or photo edits.'
       );
       setActiveTab('sheet');
-      setEditingProduct(null);
+      closeEditModal();
+      return;
+    }
+
+    if (editImageFile && !isSupabaseConfigured) {
+      showToast('Configure Supabase Storage first to upload new product photos.');
       return;
     }
 
@@ -685,43 +807,100 @@ export function OwnerPanelPage() {
       return;
     }
 
-    const nextOverride: InventoryOverride = {
-      sku: editingProduct.sku,
+    const targetProduct = editingProduct;
+    const existingOverride = inventoryOverrides[targetProduct.sku];
+    const selectedImage = editImageFile;
+
+    const nextOverrideBase: InventoryOverride = {
+      sku: targetProduct.sku,
       mrp: editPriceStatus === 'configured' ? Math.max(mrpNum, sellingNum) : 0,
       selling_price: editPriceStatus === 'configured' ? sellingNum : 0,
       price_status: editPriceStatus,
       in_stock: editInStock,
       available_stock: stockNum,
       notes: editNotes.trim(),
+      image_url: existingOverride?.image_url ?? null,
       updated_at: new Date().toISOString(),
     };
 
-    const targetProduct = editingProduct;
+    const destinations = [
+      isSupabaseConfigured ? 'Supabase live store' : null,
+      canWriteSheet ? 'Google Sheets' : null,
+    ]
+      .filter(Boolean)
+      .join(' & ');
+
     setPendingConfirm({
-      title: `Update "${targetProduct.name}" in Google Sheets?`,
-      description:
+      title: `Save "${targetProduct.name}" to ${destinations}?`,
+      description: [
         editPriceStatus === 'configured'
-          ? `Sets price to ${formatINR(nextOverride.selling_price)} (MRP ${formatINR(
-              nextOverride.mrp
-            )}), stock: ${editInStock ? `In stock (${stockNum})` : 'Out of stock'}.`
-          : `Sets item to Quote only (price unavailable), stock: ${
-              editInStock ? `In stock (${stockNum})` : 'Out of stock'
-            }.`,
-      confirmLabel: 'Save to Google Sheet',
+          ? `Sets price to ${formatINR(nextOverrideBase.selling_price)} (MRP ${formatINR(
+              nextOverrideBase.mrp
+            )})`
+          : 'Sets item to Quote only (price unavailable)',
+        `stock: ${editInStock ? `In stock (${stockNum})` : 'Out of stock'}`,
+        selectedImage ? 'uploads compressed WebP product photo' : null,
+      ]
+        .filter(Boolean)
+        .join(' · '),
+      confirmLabel: selectedImage ? 'Upload & Save' : 'Save Changes',
       onConfirm: async () => {
-        await upsertInventoryRowInSheet(
-          sheetMeta.spreadsheetId,
-          targetProduct,
-          nextOverride,
-          accessToken
-        );
+        let finalOverride: InventoryOverride = { ...nextOverrideBase };
+
+        // 1. Upload compressed WebP photo to Supabase Storage (if selected)
+        try {
+          if (selectedImage && isSupabaseConfigured) {
+            setEditUploadProgress(5);
+            const uploadRes = await uploadProductImage(
+              selectedImage,
+              targetProduct.id,
+              (pct) => setEditUploadProgress(pct)
+            );
+            finalOverride.image_url = uploadRes.publicUrl;
+          }
+        } catch (err) {
+          setEditUploadProgress(null);
+          throw err;
+        }
+
+        // 2. Upsert product row in Supabase so ALL shoppers see live updates
+        if (isSupabaseConfigured) {
+          const savedRow = await upsertProductToSupabase({
+            id: targetProduct.id,
+            sku: targetProduct.sku,
+            name: targetProduct.name,
+            category: targetProduct.category_name || targetProduct.category_slug,
+            mrp: finalOverride.mrp,
+            price: finalOverride.selling_price,
+            price_on_request: finalOverride.price_status !== 'configured',
+            in_stock: finalOverride.in_stock,
+            available_stock: finalOverride.available_stock,
+            notes: finalOverride.notes || null,
+            image_url: finalOverride.image_url ?? null,
+          });
+          finalOverride = {
+            ...finalOverride,
+            ...productRowToInventoryOverride(savedRow),
+          };
+        }
+
+        // 3. Keep Google Sheets "Inventory" tab synced when connected
+        if (sheetMeta && accessToken) {
+          await upsertInventoryRowInSheet(
+            sheetMeta.spreadsheetId,
+            targetProduct,
+            finalOverride,
+            accessToken
+          );
+        }
+
         const merged = {
           ...inventoryOverrides,
-          [targetProduct.sku]: nextOverride,
+          [targetProduct.sku]: finalOverride,
         };
         applyInventoryOverrides(merged);
-        setEditingProduct(null);
-        showToast(`Saved ${targetProduct.sku} to Google Sheet & storefront`);
+        closeEditModal();
+        showToast(`Saved ${targetProduct.sku} to ${destinations}`);
       },
     });
   };
@@ -1810,6 +1989,105 @@ export function OwnerPanelPage() {
               </div>
             </div>
 
+            <div className="md:col-span-2 border border-[#E5E5E2] rounded-[12px] p-5 bg-white space-y-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex items-start gap-3">
+                  <div
+                    className={`w-10 h-10 rounded-[8px] flex items-center justify-center shrink-0 ${
+                      isSupabaseConfigured
+                        ? 'bg-[#ECFDF3] text-[#166534]'
+                        : 'bg-[#FEF3C7] text-[#92400E]'
+                    }`}
+                  >
+                    <Database className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h2 className="text-[16px] font-bold text-[#111110]">
+                      Live Storefront Database (Supabase)
+                    </h2>
+                    <p className="mt-0.5 text-[13px] text-[#555450]">
+                      {isSupabaseConfigured
+                        ? liveCatalogSource === 'supabase'
+                          ? 'Connected & synced — shoppers on every phone see live prices, stock, and uploaded WebP photos.'
+                          : 'Configured — run the one-time SQL setup and push your 404 items below to activate live storefront updates.'
+                        : 'Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in your environment variables to enable live shared pricing and photo uploads.'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {supabaseStatusError && (
+                <div className="flex items-start gap-2 rounded-[8px] border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-2.5 text-[12.5px] text-[#991B1B]">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{supabaseStatusError}</span>
+                </div>
+              )}
+
+              {seedProgress && (
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-[12px] font-medium text-[#322F2B]">
+                    <span>Pushing catalogue to Supabase…</span>
+                    <span className="tabular-nums">
+                      {seedProgress.done} / {seedProgress.total}
+                    </span>
+                  </div>
+                  <div className="h-2 w-full rounded-full bg-[#ECECE8] overflow-hidden">
+                    <div
+                      className="h-full bg-[#8B0D0F] transition-all duration-200"
+                      style={{
+                        width: `${Math.round(
+                          (seedProgress.done / Math.max(1, seedProgress.total)) *
+                            100
+                        )}%`,
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div className="flex flex-wrap gap-2.5">
+                <button
+                  type="button"
+                  onClick={requestSeedSupabase}
+                  disabled={!isSupabaseConfigured || isSeedingSupabase}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[8px] bg-[#8B0D0F] text-white text-[13.5px] font-semibold hover:bg-[#700A0C] disabled:opacity-45"
+                >
+                  {isSeedingSupabase ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Upload className="w-4 h-4" />
+                  )}
+                  <span>Push all {products.length} items to Supabase</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    setSupabaseStatusError(null);
+                    try {
+                      const count = await refreshLiveCatalog();
+                      showToast(
+                        count > 0
+                          ? `Refreshed ${count} live items from Supabase`
+                          : 'No live rows in Supabase yet — click Push all items first'
+                      );
+                    } catch (err: unknown) {
+                      const msg =
+                        err instanceof Error
+                          ? err.message
+                          : 'Unable to reach Supabase.';
+                      setSupabaseStatusError(msg);
+                      showToast(msg);
+                    }
+                  }}
+                  disabled={!isSupabaseConfigured || isSeedingSupabase}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[8px] border border-[#D4D4D0] text-[#111110] text-[13.5px] font-semibold hover:border-[#111110] disabled:opacity-45"
+                >
+                  <RefreshCw className="w-4 h-4" />
+                  <span>Refresh live catalog</span>
+                </button>
+              </div>
+            </div>
+
             <div className="md:col-span-2 border border-[#E5E5E2] rounded-[12px] p-5 bg-[#FAFAFA] space-y-3">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -2059,20 +2337,20 @@ export function OwnerPanelPage() {
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
-          aria-label="Edit product price and stock"
+          aria-label="Edit product photo, price and stock"
         >
           <div
             className="fixed inset-0 bg-black/45"
-            onClick={() => setEditingProduct(null)}
+            onClick={closeEditModal}
           />
           <form
             onSubmit={handleSubmitEditProduct}
-            className="relative z-10 w-full max-w-[460px] bg-white rounded-[14px] p-6 shadow-2xl space-y-4"
+            className="relative z-10 w-full max-w-[480px] max-h-[90vh] overflow-y-auto bg-white rounded-[14px] p-6 shadow-2xl space-y-4"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-[18px] font-bold text-[#111110]">
-                  Edit Price &amp; Stock
+                  Edit Photo, Price &amp; Stock
                 </h3>
                 <p className="text-[12.5px] text-[#666560]">
                   {editingProduct.name} ({editingProduct.sku})
@@ -2080,12 +2358,126 @@ export function OwnerPanelPage() {
               </div>
               <button
                 type="button"
-                onClick={() => setEditingProduct(null)}
+                onClick={closeEditModal}
                 aria-label="Close edit modal"
                 className="p-1 text-[#555450] hover:text-[#111110]"
               >
                 <X className="w-5 h-5" />
               </button>
+            </div>
+
+            {/* Product Photo Uploader */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="text-[12.5px] font-semibold text-[#322F2B]">
+                  Product Photo (auto-compressed to WebP)
+                </label>
+                {editImageFile && (
+                  <button
+                    type="button"
+                    onClick={clearEditImageSelection}
+                    className="text-[12px] font-medium text-[#8B0D0F] hover:underline"
+                  >
+                    Remove new photo
+                  </button>
+                )}
+              </div>
+
+              <div
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setEditImageDragOver(true);
+                }}
+                onDragLeave={() => setEditImageDragOver(false)}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  setEditImageDragOver(false);
+                  const dropped = e.dataTransfer.files?.[0] || null;
+                  handleSelectEditImageFile(dropped);
+                }}
+                className={`flex items-center gap-3.5 rounded-[10px] border-2 border-dashed p-3 transition-colors ${
+                  editImageDragOver
+                    ? 'border-[#8B0D0F] bg-[#FDF2F2]'
+                    : 'border-[#D4D4D0] bg-[#FAFAFA]'
+                }`}
+              >
+                <div className="w-[72px] h-[72px] rounded-[8px] border border-[#E5E5E2] bg-white overflow-hidden shrink-0 flex items-center justify-center">
+                  {editImagePreviewUrl ? (
+                    <img
+                      src={editImagePreviewUrl}
+                      alt={editingProduct.name}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <ProductImage
+                      src={getLocalProductImage(editingProduct)}
+                      alt={editingProduct.name}
+                      className="w-full h-full object-cover"
+                    />
+                  )}
+                </div>
+
+                <div className="min-w-0 flex-1 space-y-2">
+                  <p className="text-[12px] text-[#555450] leading-snug">
+                    {editImageFile
+                      ? `${editImageFile.name} (${Math.max(
+                          1,
+                          Math.round(editImageFile.size / 1024)
+                        )} KB → WebP ≤ 150 KB)`
+                      : 'Drag & drop a photo here, pick from gallery, or snap with your camera.'}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] border border-[#D4D4D0] bg-white text-[12px] font-semibold text-[#111110] hover:border-[#111110] cursor-pointer">
+                      <ImagePlus className="w-3.5 h-3.5" />
+                      <span>Choose Photo</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="sr-only"
+                        onChange={(e) => {
+                          handleSelectEditImageFile(e.target.files?.[0] || null);
+                          e.currentTarget.value = '';
+                        }}
+                      />
+                    </label>
+                    <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] border border-[#D4D4D0] bg-white text-[12px] font-semibold text-[#111110] hover:border-[#111110] cursor-pointer">
+                      <Camera className="w-3.5 h-3.5" />
+                      <span>Camera</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        capture="environment"
+                        className="sr-only"
+                        onChange={(e) => {
+                          handleSelectEditImageFile(e.target.files?.[0] || null);
+                          e.currentTarget.value = '';
+                        }}
+                      />
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              {editUploadProgress !== null && (
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between text-[11.5px] font-medium text-[#322F2B]">
+                    <span>
+                      {editUploadProgress < 80
+                        ? 'Compressing photo to WebP…'
+                        : editUploadProgress < 100
+                        ? 'Uploading to Supabase Storage…'
+                        : 'Upload complete'}
+                    </span>
+                    <span className="tabular-nums">{editUploadProgress}%</span>
+                  </div>
+                  <div className="h-1.5 w-full rounded-full bg-[#ECECE8] overflow-hidden">
+                    <div
+                      className="h-full bg-[#8B0D0F] transition-all duration-200"
+                      style={{ width: `${editUploadProgress}%` }}
+                    />
+                  </div>
+                </div>
+              )}
             </div>
 
             <div>
@@ -2181,7 +2573,7 @@ export function OwnerPanelPage() {
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
-                onClick={() => setEditingProduct(null)}
+                onClick={closeEditModal}
                 className="px-4 py-2 rounded-[8px] border border-[#D4D4D0] text-[13.5px] font-semibold"
               >
                 Cancel
@@ -2484,6 +2876,47 @@ export function OwnerPanelPage() {
             <p className="text-[13.5px] leading-relaxed text-[#403F3C]">
               {pendingConfirm.description}
             </p>
+            {isConfirmBusy && editUploadProgress !== null && (
+              <div className="space-y-1">
+                <div className="flex items-center justify-between text-[12px] font-medium text-[#322F2B]">
+                  <span>
+                    {editUploadProgress < 80
+                      ? 'Compressing photo to WebP…'
+                      : editUploadProgress < 100
+                      ? 'Uploading photo to Supabase…'
+                      : 'Saving product details…'}
+                  </span>
+                  <span className="tabular-nums">{editUploadProgress}%</span>
+                </div>
+                <div className="h-2 w-full rounded-full bg-[#ECECE8] overflow-hidden">
+                  <div
+                    className="h-full bg-[#8B0D0F] transition-all duration-200"
+                    style={{ width: `${editUploadProgress}%` }}
+                  />
+                </div>
+              </div>
+            )}
+            {isConfirmBusy && seedProgress && (
+              <div className="space-y-1">
+                <div className="flex items-center justify-between text-[12px] font-medium text-[#322F2B]">
+                  <span>Pushing products to Supabase…</span>
+                  <span className="tabular-nums">
+                    {seedProgress.done} / {seedProgress.total}
+                  </span>
+                </div>
+                <div className="h-2 w-full rounded-full bg-[#ECECE8] overflow-hidden">
+                  <div
+                    className="h-full bg-[#8B0D0F] transition-all duration-200"
+                    style={{
+                      width: `${Math.round(
+                        (seedProgress.done / Math.max(1, seedProgress.total)) *
+                          100
+                      )}%`,
+                    }}
+                  />
+                </div>
+              </div>
+            )}
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"

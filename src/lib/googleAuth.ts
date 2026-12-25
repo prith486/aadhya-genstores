@@ -100,7 +100,18 @@ export function getCurrentGoogleUser(): User | null {
   return auth.currentUser;
 }
 
+export async function getFirebaseIdToken(): Promise<string | null> {
+  const current = auth.currentUser;
+  if (!current) return null;
+  try {
+    return await current.getIdToken();
+  } catch {
+    return null;
+  }
+}
+
 export async function signOutGoogle(): Promise<void> {
   await auth.signOut();
   cachedAccessToken = null;
 }
+

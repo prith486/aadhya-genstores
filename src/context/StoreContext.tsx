@@ -14,6 +14,11 @@ import {
   saveLocalOverridesCache,
   type InventoryOverride,
 } from '../lib/sheetsSync';
+import {
+  fetchLiveProductsFromSupabase,
+  isSupabaseConfigured,
+  productRowToInventoryOverride,
+} from '../lib/supabase';
 import type {
   BagItem,
   BrowseFilter,
@@ -42,6 +47,8 @@ interface StoreContextValue {
   rawProducts: Product[];
   inventoryOverrides: Record<string, InventoryOverride>;
   applyInventoryOverrides: (overrides: Record<string, InventoryOverride>) => void;
+  refreshLiveCatalog: () => Promise<number>;
+  liveCatalogSource: 'supabase' | 'local';
   selections: StorefrontSelections | null;
   loading: boolean;
   error: string | null;
@@ -148,6 +155,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const [liveCatalogSource, setLiveCatalogSource] = useState<'supabase' | 'local'>('local');
+
   const applyInventoryOverrides = useCallback(
     (nextOverrides: Record<string, InventoryOverride>) => {
       setInventoryOverrides(nextOverrides);
@@ -155,6 +164,24 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     },
     []
   );
+
+  const refreshLiveCatalog = useCallback(async (): Promise<number> => {
+    if (!isSupabaseConfigured) return 0;
+    const rows = await fetchLiveProductsFromSupabase();
+    if (rows.length === 0) return 0;
+    const liveOverrides: Record<string, InventoryOverride> = {};
+    for (const row of rows) {
+      if (!row?.sku) continue;
+      liveOverrides[row.sku] = productRowToInventoryOverride(row);
+    }
+    setInventoryOverrides((prev) => {
+      const merged = { ...prev, ...liveOverrides };
+      saveLocalOverridesCache(merged);
+      return merged;
+    });
+    setLiveCatalogSource('supabase');
+    return rows.length;
+  }, []);
 
   const [bag, setBag] = useState<BagItem[]>([]);
   const [wishlistIds, setWishlistIds] = useState<number[]>(() =>
@@ -254,6 +281,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           setBag(hydrated);
         }
         setLoading(false);
+
+        // Hydrate live prices, stock & uploaded images from Supabase in the background.
+        // If offline or unreachable, keep the bundled 404-item catalogue silently.
+        if (isSupabaseConfigured) {
+          refreshLiveCatalog().catch(() => {
+            // Silent fallback to local/cached catalogue when offline or unreachable.
+          });
+        }
       })
       .catch((err: unknown) => {
         if (!active) return;
@@ -263,7 +298,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [refreshLiveCatalog]);
 
   useEffect(() => {
     if (loading) return;
@@ -439,6 +474,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       rawProducts: baseProducts,
       inventoryOverrides,
       applyInventoryOverrides,
+      refreshLiveCatalog,
+      liveCatalogSource,
       selections,
       loading,
       error,
@@ -483,6 +520,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       baseProducts,
       inventoryOverrides,
       applyInventoryOverrides,
+      refreshLiveCatalog,
+      liveCatalogSource,
       selections,
       loading,
       error,

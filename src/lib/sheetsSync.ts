@@ -14,6 +14,7 @@ export interface InventoryOverride {
   in_stock: boolean;
   available_stock: number;
   notes?: string;
+  image_url?: string | null;
   updated_at?: string;
 }
 
@@ -636,6 +637,22 @@ export function applyInventoryOverridesToProducts(
     const discountPercentage =
       isConfigured && mrp > 0 ? Math.round((discountAmount / mrp) * 100) : 0;
 
+    const safeOverrideImg =
+      ov.image_url && ov.image_url.startsWith('/assets/aistudio/')
+        ? ov.image_url
+        : toSafeExternalUrl(ov.image_url);
+    const nextImages = safeOverrideImg
+      ? [
+          {
+            id: product.id * 1000 + 99,
+            url: safeOverrideImg,
+            alt_text: product.name,
+            is_primary: true,
+          },
+          ...product.images.map((img) => ({ ...img, is_primary: false })),
+        ]
+      : product.images;
+
     return {
       ...product,
       mrp: isConfigured ? mrp : product.mrp,
@@ -645,6 +662,7 @@ export function applyInventoryOverridesToProducts(
       price_status: isConfigured ? 'configured' : 'price_unavailable',
       in_stock: ov.in_stock,
       available_stock: ov.available_stock,
+      images: nextImages,
       specifications: {
         ...product.specifications,
         ...(ov.notes ? { price_status: ov.notes } : {}),
