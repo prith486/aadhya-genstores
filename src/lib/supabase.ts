@@ -249,3 +249,82 @@ export async function seedAllProductsToSupabase(
 
   return uploaded;
 }
+
+export const STORE_ADMINS_TABLE = 'store_admins';
+
+export async function fetchStoreAdminsFromSupabase(): Promise<
+  Array<{ email: string; role: 'owner' | 'staff'; addedBy: string; addedAt: string }>
+> {
+  const client = getSupabaseAdminClient();
+  if (!client) return [];
+
+  const idToken = await getFirebaseIdToken();
+  if (!idToken) return [];
+
+  const { data, error } = await client
+    .from(STORE_ADMINS_TABLE)
+    .select('email, role, created_at')
+    .order('created_at', { ascending: true });
+
+  if (error || !Array.isArray(data)) {
+    return [];
+  }
+
+  return data
+    .filter((row) => typeof row.email === 'string' && row.email.includes('@'))
+    .map((row) => ({
+      email: row.email.trim().toLowerCase(),
+      role: row.role === 'owner' ? 'owner' : 'staff',
+      addedBy: 'supabase',
+      addedAt: row.created_at
+        ? new Date(row.created_at).toLocaleDateString('en-IN', {
+            dateStyle: 'medium',
+          })
+        : '',
+    }));
+}
+
+export async function upsertStoreAdminToSupabase(
+  email: string,
+  role: 'owner' | 'staff'
+): Promise<void> {
+  const client = getSupabaseAdminClient();
+  if (!client) return;
+
+  const idToken = await getFirebaseIdToken();
+  if (!idToken) {
+    throw new Error('Please sign in first.');
+  }
+
+  const normalized = email.trim().toLowerCase();
+  const { error } = await client
+    .from(STORE_ADMINS_TABLE)
+    .upsert({ email: normalized, role }, { onConflict: 'email' });
+
+  if (error) {
+    throw new Error(error.message || 'Unable to update store admins in Supabase.');
+  }
+}
+
+export async function deleteStoreAdminFromSupabase(
+  email: string
+): Promise<void> {
+  const client = getSupabaseAdminClient();
+  if (!client) return;
+
+  const idToken = await getFirebaseIdToken();
+  if (!idToken) {
+    throw new Error('Please sign in first.');
+  }
+
+  const normalized = email.trim().toLowerCase();
+  const { error } = await client
+    .from(STORE_ADMINS_TABLE)
+    .delete()
+    .eq('email', normalized);
+
+  if (error) {
+    throw new Error(error.message || 'Unable to remove admin from Supabase.');
+  }
+}
+

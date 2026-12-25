@@ -40,6 +40,7 @@ import {
   getCurrentGoogleUser,
   getGoogleAccessToken,
   initGoogleAuth,
+  signInWithGoogleBasic,
   signInWithGoogleSheets,
   signOutGoogle,
 } from '../../lib/googleAuth';
@@ -78,10 +79,13 @@ import {
   type StoreOrderRecord,
 } from '../../lib/sheetsSync';
 import {
+  deleteStoreAdminFromSupabase,
+  fetchStoreAdminsFromSupabase,
   isSupabaseConfigured,
   productRowToInventoryOverride,
   seedAllProductsToSupabase,
   upsertProductToSupabase,
+  upsertStoreAdminToSupabase,
 } from '../../lib/supabase';
 import { uploadProductImage } from '../../lib/uploadProductImage';
 import type { Product } from '../../types/store';
@@ -357,25 +361,68 @@ export function OwnerPanelPage() {
     [applyInventoryOverrides, handleApiError, user?.email, user?.emailVerified]
   );
 
-  // Initialize Firebase Google Auth listener with strict Gmail allowlist check
+  // Initialize Firebase Google Auth listener (no Sheets scope required for login).
   useEffect(() => {
     const unsubscribe = initGoogleAuth(
       (authedUser, token) => {
         const cached = readCachedAdmins();
         setAdmins(cached);
-        let savedId: string | null = null;
-        try {
-          savedId = window.localStorage.getItem(CONNECTED_SHEET_ID_KEY);
-        } catch {
-          savedId = null;
-        }
-        if (
-          !savedId &&
-          !isEmailAuthorized(
-            authedUser.email,
-            authedUser.emailVerified,
-            cached
-          )
+        const email = normalizeEmail(authedUser.email || '');
+        const isPrimary =
+          email === normalizeEmail(DEFAULT_OWNER_EMAIL) &&
+          authedUser.emailVerified !== false;
+
+        setUser(authedUser);
+        setAccessToken(token);
+        setNeedsAuth(false);
+        setAuthError(null);
+        setIsCheckingAuth(false);
+
+        if (isSupabaseConfigured) {
+          void fetchStoreAdminsFromSupabase()
+            .then((remoteAdmins) => {
+              const activeList = remoteAdmins.length > 0 ? remoteAdmins : cached;
+              if (remoteAdmins.length > 0) {
+                setAdmins(remoteAdmins);
+                saveCachedAdmins(remoteAdmins);
+              }
+              if (
+                !isPrimary &&
+                !isEmailAuthorized(
+                  authedUser.email,
+                  authedUser.emailVerified,
+                  activeList
+                )
+              ) {
+                void signOutGoogle();
+                setUser(null);
+                setAccessToken(null);
+                setNeedsAuth(true);
+                setAuthError(
+                  `Access restricted: ${
+                    email || 'This account'
+                  } is not authorized to open the Owner Panel.`
+                );
+              }
+            })
+            .catch(() => {
+              if (
+                !isPrimary &&
+                !isEmailAuthorized(
+                  authedUser.email,
+                  authedUser.emailVerified,
+                  cached
+                )
+              ) {
+                void signOutGoogle();
+                setUser(null);
+                setAccessToken(null);
+                setNeedsAuth(true);
+              }
+            });
+        } else if (
+          !isPrimary &&
+          !isEmailAuthorized(authedUser.email, authedUser.emailVerified, cached)
         ) {
           void signOutGoogle();
           setUser(null);
@@ -383,17 +430,10 @@ export function OwnerPanelPage() {
           setNeedsAuth(true);
           setAuthError(
             `Access restricted: ${
-              normalizeEmail(authedUser.email || '') || 'This account'
+              email || 'This account'
             } is not authorized to open the Owner Panel.`
           );
-          setIsCheckingAuth(false);
-          return;
         }
-        setUser(authedUser);
-        setAccessToken(token);
-        setNeedsAuth(false);
-        setAuthError(null);
-        setIsCheckingAuth(false);
       },
       () => {
         setUser(null);
@@ -404,17 +444,16 @@ export function OwnerPanelPage() {
     );
     const existingToken = getGoogleAccessToken();
     const existingUser = getCurrentGoogleUser();
-    if (existingToken && existingUser) {
+    if (existingUser) {
       const cached = readCachedAdmins();
       setAdmins(cached);
-      let savedId: string | null = null;
-      try {
-        savedId = window.localStorage.getItem(CONNECTED_SHEET_ID_KEY);
-      } catch {
-        savedId = null;
-      }
+      const isPrimary =
+        normalizeEmail(existingUser.email || '') ===
+          normalizeEmail(DEFAULT_OWNER_EMAIL) &&
+        existingUser.emailVerified !== false;
       if (
-        savedId ||
+        isPrimary ||
+        isSupabaseConfigured ||
         isEmailAuthorized(existingUser.email, existingUser.emailVerified, cached)
       ) {
         setUser(existingUser);
@@ -459,57 +498,19 @@ export function OwnerPanelPage() {
         return;
       }
 
-      const result = await signInWithGoogleSheets();
+      // Clean Google Sign-In (basic identity only — NO unverified Sheets warning popup)
+      const result = await signInWithGoogleBasic();
       const email = normalizeEmail(result.user.email || '');
       const isPrimaryOwner =
         email === normalizeEmail(DEFAULT_OWNER_EMAIL) &&
         result.user.emailVerified !== false;
 
-      let savedId: string | null = providedSheetId;
-      if (!savedId) {
-        try {
-          savedId = window.localStorage.getItem(CONNECTED_SHEET_ID_KEY);
-        } catch {
-          savedId = null;
-        }
-      }
-
       let activeAllowlist = readCachedAdmins();
 
-      if (savedId) {
-        try {
-          const sheetAdmins = await fetchAdminsFromSheet(
-            savedId,
-            result.accessToken
-          );
-          if (sheetAdmins.length > 0) {
-            activeAllowlist = sheetAdmins;
-          }
-        } catch (err) {
-          if (
-            err instanceof SheetsApiError &&
-            (err.status === 403 || err.status === 404)
-          ) {
-            if (isPrimaryOwner && !providedSheetId) {
-              // Never lock out the primary owner due to a stale/deleted sheet link
-              try {
-                window.localStorage.removeItem(CONNECTED_SHEET_ID_KEY);
-              } catch {
-                // ignore
-              }
-              setSheetError(
-                'The previously saved Google Sheet could not be opened with this account. Create a new sheet or connect your sheet below.'
-              );
-            } else {
-              await signOutGoogle();
-              setAuthError(
-                `Access denied: ${
-                  email || 'This Gmail'
-                } does not have permission to open that Google Sheet.`
-              );
-              return;
-            }
-          }
+      if (isSupabaseConfigured) {
+        const remoteAdmins = await fetchStoreAdminsFromSupabase().catch(() => []);
+        if (remoteAdmins.length > 0) {
+          activeAllowlist = remoteAdmins;
         }
       }
 
@@ -541,21 +542,20 @@ export function OwnerPanelPage() {
         ];
       }
 
+      if (providedSheetId) {
+        try {
+          window.localStorage.setItem(CONNECTED_SHEET_ID_KEY, providedSheetId);
+          setSheetInput(providedSheetId);
+        } catch {
+          // ignore
+        }
+      }
+
       setAdmins(activeAllowlist);
       saveCachedAdmins(activeAllowlist);
       setUser(result.user);
-      setAccessToken(result.accessToken);
+      setAccessToken(getGoogleAccessToken());
       setNeedsAuth(false);
-      if (providedSheetId) {
-        setSheetInput(providedSheetId);
-        void loadFromConnectedSheet(
-          providedSheetId,
-          result.accessToken,
-          true,
-          email,
-          result.user.emailVerified
-        );
-      }
       showToast(`Signed in as ${email}`);
     } catch (err) {
       setAuthError(
@@ -568,6 +568,23 @@ export function OwnerPanelPage() {
     }
   };
 
+  const ensureSheetsToken = async (): Promise<string | null> => {
+    if (accessToken) return accessToken;
+    try {
+      const sheetAuth = await signInWithGoogleSheets();
+      setAccessToken(sheetAuth.accessToken);
+      setUser(sheetAuth.user);
+      return sheetAuth.accessToken;
+    } catch (err) {
+      setSheetError(
+        err instanceof Error
+          ? err.message
+          : 'Google Sheets permission was cancelled.'
+      );
+      return null;
+    }
+  };
+
   const handleSignOut = async () => {
     await signOutGoogle();
     setUser(null);
@@ -575,16 +592,17 @@ export function OwnerPanelPage() {
     setNeedsAuth(true);
     setSheetMeta(null);
     setOrders([]);
-    showToast('Signed out from Google Sheets');
+    showToast('Signed out');
   };
 
   const handleCreateSheet = async () => {
-    if (!accessToken) return;
+    const token = await ensureSheetsToken();
+    if (!token) return;
     setIsSyncing(true);
     setSheetError(null);
     try {
       const created = await createStoreSpreadsheet(
-        accessToken,
+        token,
         user?.email || undefined
       );
       setSheetMeta(created);
@@ -623,14 +641,15 @@ export function OwnerPanelPage() {
 
   const handleConnectSheet = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!accessToken) return;
     const id = extractSpreadsheetId(sheetInput);
     if (!id) {
       setSheetError('Please paste a valid Google Sheet URL or spreadsheet ID.');
       return;
     }
+    const token = await ensureSheetsToken();
+    if (!token) return;
     const switchingSheet = Boolean(sheetMeta && sheetMeta.spreadsheetId !== id);
-    await loadFromConnectedSheet(id, accessToken, switchingSheet);
+    await loadFromConnectedSheet(id, token, switchingSheet);
     showToast(
       switchingSheet
         ? 'Switched to the new Google Sheet'
@@ -1207,8 +1226,19 @@ export function OwnerPanelPage() {
 
   const persistAdmins = async (
     nextList: OwnerAdminEntry[],
-    successMsg: string
+    successMsg: string,
+    supabaseChange?: { action: 'upsert'; email: string; role: OwnerAccessRole } | { action: 'delete'; email: string }
   ) => {
+    if (isSupabaseConfigured && supabaseChange) {
+      if (supabaseChange.action === 'upsert') {
+        await upsertStoreAdminToSupabase(
+          supabaseChange.email,
+          supabaseChange.role
+        );
+      } else {
+        await deleteStoreAdminFromSupabase(supabaseChange.email);
+      }
+    }
     if (sheetMeta && accessToken) {
       await writeAdminsToSheet(sheetMeta.spreadsheetId, nextList, accessToken);
     }
@@ -1240,12 +1270,20 @@ export function OwnerPanelPage() {
     const nextList = [...admins, nextEntry];
     setPendingConfirm({
       title: `Grant ${newAdminRole} access to ${email}?`,
-      description: sheetMeta
-        ? `Adds ${email} to the "Admins" tab in "${sheetMeta.title}". Remember to also share the Google Sheet with this Gmail in Google Drive so they can sync prices and orders.`
-        : `Adds ${email} to this browser's authorized list. Connect a Google Sheet to sync this list across devices.`,
+      description: isSupabaseConfigured
+        ? `Adds ${email} directly to your live Supabase store allowlist${
+            sheetMeta ? ` and "${sheetMeta.title}" Admins tab` : ''
+          }. They can sign in with Google immediately on any device.`
+        : sheetMeta
+        ? `Adds ${email} to the "Admins" tab in "${sheetMeta.title}".`
+        : `Adds ${email} to this browser's authorized list.`,
       confirmLabel: 'Add Gmail',
       onConfirm: async () => {
-        await persistAdmins(nextList, `Added ${email} as ${newAdminRole}`);
+        await persistAdmins(nextList, `Added ${email} as ${newAdminRole}`, {
+          action: 'upsert',
+          email,
+          role: newAdminRole,
+        });
         setNewAdminEmail('');
         setNewAdminRole('staff');
       },
@@ -1270,7 +1308,11 @@ export function OwnerPanelPage() {
           : 'Staff can manage prices, stock, and orders, but cannot add or remove Gmail accounts.',
       confirmLabel: `Set as ${nextRole}`,
       onConfirm: async () => {
-        await persistAdmins(nextList, `Updated ${entry.email} to ${nextRole}`);
+        await persistAdmins(nextList, `Updated ${entry.email} to ${nextRole}`, {
+          action: 'upsert',
+          email: entry.email,
+          role: nextRole,
+        });
       },
     });
   };
@@ -1289,7 +1331,10 @@ export function OwnerPanelPage() {
       confirmLabel: 'Remove Gmail',
       destructive: true,
       onConfirm: async () => {
-        await persistAdmins(nextList, `Removed ${entry.email}`);
+        await persistAdmins(nextList, `Removed ${entry.email}`, {
+          action: 'delete',
+          email: entry.email,
+        });
       },
     });
   };

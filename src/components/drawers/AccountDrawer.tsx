@@ -16,8 +16,7 @@ import {
 } from '../../data/catalog';
 import {
   getCurrentGoogleUser,
-  getGoogleAccessToken,
-  signInWithGoogleSheets,
+  signInWithGoogleBasic,
   signOutGoogle,
 } from '../../lib/googleAuth';
 import {
@@ -28,10 +27,9 @@ import {
   saveCachedAdmins,
 } from '../../lib/ownerAccess';
 import {
-  CONNECTED_SHEET_ID_KEY,
-  SheetsApiError,
-  fetchAdminsFromSheet,
-} from '../../lib/sheetsSync';
+  fetchStoreAdminsFromSupabase,
+  isSupabaseConfigured,
+} from '../../lib/supabase';
 import { GoogleSignInButton } from '../common/GoogleSignInButton';
 import { ProductImage } from '../common/ProductImage';
 import { PWAInstallButton } from '../common/PWAInstallButton';
@@ -57,11 +55,9 @@ export function AccountDrawer() {
 
   const savedProducts = products.filter((p) => wishlistIds.includes(p.id));
   const activeUser = getCurrentGoogleUser();
-  const activeToken = getGoogleAccessToken();
   const cachedAdmins = readCachedAdmins();
   const isOwnerSessionActive = Boolean(
     activeUser &&
-      activeToken &&
       isEmailAuthorized(
         activeUser.email,
         activeUser.emailVerified,
@@ -79,52 +75,17 @@ export function AccountDrawer() {
 
     setSigningIn(true);
     try {
-      const { user, accessToken } = await signInWithGoogleSheets();
+      const { user } = await signInWithGoogleBasic();
       const email = normalizeEmail(user.email || '');
       const isPrimaryOwner =
         email === normalizeEmail(DEFAULT_OWNER_EMAIL) &&
         user.emailVerified !== false;
       let allowedList = readCachedAdmins();
 
-      let savedSheetId: string | null = null;
-      try {
-        savedSheetId = window.localStorage.getItem(CONNECTED_SHEET_ID_KEY);
-      } catch {
-        savedSheetId = null;
-      }
-
-      if (savedSheetId) {
-        try {
-          const sheetAdmins = await fetchAdminsFromSheet(
-            savedSheetId,
-            accessToken
-          );
-          if (sheetAdmins.length > 0) {
-            allowedList = sheetAdmins;
-          }
-        } catch (err) {
-          if (
-            err instanceof SheetsApiError &&
-            (err.status === 403 || err.status === 404)
-          ) {
-            if (isPrimaryOwner) {
-              // Never lock out the primary owner due to a stale/deleted/other-account sheet ID
-              try {
-                window.localStorage.removeItem(CONNECTED_SHEET_ID_KEY);
-              } catch {
-                // ignore
-              }
-              showToast('Cleared inaccessible sheet link. Create or reconnect a sheet in Sheet Setup.');
-            } else {
-              await signOutGoogle();
-              setOwnerError(
-                `Access denied: ${
-                  email || 'This Google account'
-                } does not have permission to open the connected Store Google Sheet.`
-              );
-              return;
-            }
-          }
+      if (isSupabaseConfigured) {
+        const remoteAdmins = await fetchStoreAdminsFromSupabase().catch(() => []);
+        if (remoteAdmins.length > 0) {
+          allowedList = remoteAdmins;
         }
       }
 
