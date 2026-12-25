@@ -83,9 +83,27 @@ export function AccountDrawer() {
       let allowedList = readCachedAdmins();
 
       if (isSupabaseConfigured) {
-        const remoteAdmins = await fetchStoreAdminsFromSupabase().catch(() => []);
-        if (remoteAdmins.length > 0) {
-          allowedList = remoteAdmins;
+        const freshIdToken = await user.getIdToken();
+        try {
+          const remoteAdmins = await fetchStoreAdminsFromSupabase(freshIdToken);
+          if (remoteAdmins.length > 0) {
+            allowedList = remoteAdmins;
+          }
+        } catch (supaErr) {
+          if (!isPrimaryOwner) {
+            await signOutGoogle();
+            setOwnerError(
+              supaErr instanceof Error
+                ? supaErr.message
+                : 'Unable to verify owner access with Supabase.'
+            );
+            return;
+          }
+          showToast(
+            supaErr instanceof Error
+              ? supaErr.message
+              : 'Supabase admin check failed.'
+          );
         }
       }
 

@@ -252,21 +252,62 @@ export async function seedAllProductsToSupabase(
 
 export const STORE_ADMINS_TABLE = 'store_admins';
 
-export async function fetchStoreAdminsFromSupabase(): Promise<
+export async function fetchStoreAdminsFromSupabase(
+  explicitIdToken?: string | null
+): Promise<
   Array<{ email: string; role: 'owner' | 'staff'; addedBy: string; addedAt: string }>
 > {
   const client = getSupabaseAdminClient();
   if (!client) return [];
 
-  const idToken = await getFirebaseIdToken();
-  if (!idToken) return [];
+  const idToken = explicitIdToken || (await getFirebaseIdToken());
+  if (!idToken) {
+    throw new Error('Could not get a Firebase sign-in token. Please try signing in again.');
+  }
 
-  const { data, error } = await client
+  // If caller supplied a fresh token right after popup sign-in, ensure the
+  // request uses it immediately without waiting for auth state propagation.
+  const requestClient = explicitIdToken
+    ? (() => {
+        if (!safeSupabaseUrl) return client;
+        return createClient(safeSupabaseUrl, rawSupabaseAnonKey, {
+          accessToken: async () => explicitIdToken,
+          auth: {
+            persistSession: false,
+            autoRefreshToken: false,
+            detectSessionInUrl: false,
+          },
+        });
+      })()
+    : client;
+
+  const { data, error } = await requestClient
     .from(STORE_ADMINS_TABLE)
     .select('email, role, created_at')
     .order('created_at', { ascending: true });
 
-  if (error || !Array.isArray(data)) {
+  if (error) {
+    const msg = (error.message || '').toLowerCase();
+    if (msg.includes('does not exist') || error.code === '42P01' || error.code === 'PGRST205') {
+      throw new Error(
+        'Supabase table "store_admins" is not set up yet. Run supabase/schema.sql in your Supabase SQL Editor first.'
+      );
+    }
+    if (
+      msg.includes('jwt') ||
+      msg.includes('invalid') ||
+      msg.includes('signature') ||
+      msg.includes('unauth') ||
+      error.code === 'PGRST301'
+    ) {
+      throw new Error(
+        'Supabase could not verify your Google sign-in token. In Supabase Dashboard → Authentication → Third-Party Auth, enable Firebase with Project ID: gen-lang-client-0036685721.'
+      );
+    }
+    throw new Error(`Supabase admin check failed: ${error.message}`);
+  }
+
+  if (!Array.isArray(data)) {
     return [];
   }
 

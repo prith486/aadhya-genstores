@@ -508,9 +508,27 @@ export function OwnerPanelPage() {
       let activeAllowlist = readCachedAdmins();
 
       if (isSupabaseConfigured) {
-        const remoteAdmins = await fetchStoreAdminsFromSupabase().catch(() => []);
-        if (remoteAdmins.length > 0) {
-          activeAllowlist = remoteAdmins;
+        const freshIdToken = await result.user.getIdToken();
+        try {
+          const remoteAdmins = await fetchStoreAdminsFromSupabase(freshIdToken);
+          if (remoteAdmins.length > 0) {
+            activeAllowlist = remoteAdmins;
+          }
+        } catch (supaErr) {
+          if (!isPrimaryOwner) {
+            await signOutGoogle();
+            setAuthError(
+              supaErr instanceof Error
+                ? supaErr.message
+                : 'Unable to verify owner access with Supabase.'
+            );
+            return;
+          }
+          setSupabaseStatusError(
+            supaErr instanceof Error
+              ? supaErr.message
+              : 'Supabase admin check failed.'
+          );
         }
       }
 
